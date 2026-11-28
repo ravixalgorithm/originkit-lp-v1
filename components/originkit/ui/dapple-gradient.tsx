@@ -679,8 +679,10 @@ function __OriginkitBase_DappleGradient({
         let bufH = 0
         let level = 0
 
+        // A phone's screen (touch, 3x) renders the soft light at 1x: the same look for a ninth of the pixels.
+        const maxDpr = window.matchMedia?.("(pointer: coarse)").matches ? 1 : 2
         function bufferScale(): number {
-            const dpr = Math.min(window.devicePixelRatio || 1, 2)
+            const dpr = Math.min(window.devicePixelRatio || 1, maxDpr)
             const pr = clamp(settingsRef.current.advanced.pixelRatio, 0.25, 1)
             const want = dpr * pr * shown
             return Math.min(want, Math.sqrt(PIXEL_BUDGET / Math.max(1, W * H))) * LADDER[level]
