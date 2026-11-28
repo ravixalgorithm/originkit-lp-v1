@@ -1,0 +1,1365 @@
+{
+  "version": 1,
+  "revision": 282,
+  "boards": [
+    {
+      "id": "b_main",
+      "name": "Canvas",
+      "order": 0
+    },
+    {
+      "id": "b_vt13sft6mu",
+      "name": "Board 2",
+      "order": 1
+    }
+  ],
+  "nodes": [
+    {
+      "_tag": "Group",
+      "id": "n_quzlyqgosr",
+      "board": "b_vt13sft6mu",
+      "x": 6028,
+      "y": 4038,
+      "width": 4104,
+      "height": 936,
+      "order": -16,
+      "name": "Manifesto options"
+    },
+    {
+      "_tag": "Group",
+      "id": "n_223snv67et",
+      "board": "b_vt13sft6mu",
+      "x": 6028,
+      "y": 3302,
+      "width": 2184,
+      "height": 496,
+      "order": -15,
+      "name": "Reference pictures"
+    },
+    {
+      "_tag": "Group",
+      "id": "n_3yr3ogkqcd",
+      "board": "b_vt13sft6mu",
+      "x": 6028,
+      "y": 2126,
+      "width": 4104,
+      "height": 936,
+      "order": -14,
+      "name": "OriginKit motion"
+    },
+    {
+      "_tag": "Group",
+      "id": "n_ttgopfr5jb",
+      "board": "b_vt13sft6mu",
+      "x": 6041,
+      "y": 963,
+      "width": 2724,
+      "height": 936,
+      "order": -13,
+      "name": "Wall headline options"
+    },
+    {
+      "_tag": "Group",
+      "id": "n_b5q34lo73d",
+      "board": "b_vt13sft6mu",
+      "x": 6028,
+      "y": -226,
+      "width": 15144,
+      "height": 936,
+      "order": -12,
+      "name": "Our system web options"
+    },
+    {
+      "_tag": "Group",
+      "id": "n_xu09ctn2x5",
+      "board": "b_vt13sft6mu",
+      "x": 6028,
+      "y": -1402,
+      "width": 6864,
+      "height": 936,
+      "order": -11,
+      "name": "Tag options"
+    },
+    {
+      "_tag": "Group",
+      "id": "n_ao0xyebwos",
+      "board": "b_main",
+      "x": 0,
+      "y": 2576,
+      "width": 4104,
+      "height": 936,
+      "order": -3,
+      "name": "Our system variations"
+    },
+    {
+      "_tag": "Group",
+      "id": "n_rrqvyu64i8",
+      "board": "b_main",
+      "x": 0,
+      "y": 1400,
+      "width": 13764,
+      "height": 936,
+      "order": -2,
+      "name": "Hero variations"
+    },
+    {
+      "_tag": "Group",
+      "id": "n_2lj1qb7ffs",
+      "board": "b_main",
+      "x": 0,
+      "y": 0,
+      "width": 2702,
+      "height": 1160,
+      "order": -1,
+      "name": "Home page frames"
+    },
+    {
+      "_tag": "Frame",
+      "id": "n_d6n1tplhlg",
+      "board": "b_main",
+      "x": 32,
+      "y": 104,
+      "width": 1280,
+      "height": 800,
+      "order": 0,
+      "name": "Home · Desktop",
+      "path": "/",
+      "device": "desktop"
+    },
+    {
+      "_tag": "Media",
+      "id": "n_mcgsyqbw0w",
+      "board": "b_vt13sft6mu",
+      "x": 6800,
+      "y": 3406,
+      "width": 640,
+      "height": 360,
+      "order": 0,
+      "name": "Reference picture 1",
+      "file": "canvas/media/image-df043bd5.png",
+      "kind": "image"
+    },
+    {
+      "_tag": "Group",
+      "id": "n_1a1a8lyiel",
+      "board": "b_main",
+      "x": 3296,
+      "y": -89,
+      "width": 6006,
+      "height": 980,
+      "order": 1,
+      "name": "Navbar options"
+    },
+    {
+      "_tag": "Frame",
+      "id": "n_jffam0ghfx",
+      "board": "b_main",
+      "x": 1412,
+      "y": 104,
+      "width": 768,
+      "height": 1024,
+      "order": 1,
+      "name": "Home · Tablet",
+      "path": "/",
+      "device": "tablet"
+    },
+    {
+      "_tag": "Media",
+      "id": "n_m7pcwgy81a",
+      "board": "b_vt13sft6mu",
+      "x": 6060,
+      "y": 3406,
+      "width": 640,
+      "height": 360,
+      "order": 1,
+      "name": "Reference picture 2",
+      "file": "canvas/media/image-6d90db21.png",
+      "kind": "image"
+    },
+    {
+      "_tag": "Media",
+      "id": "n_df1ucoyvd4",
+      "board": "b_vt13sft6mu",
+      "x": 7540,
+      "y": 3406,
+      "width": 640,
+      "height": 336,
+      "order": 2,
+      "name": "Reference picture 3",
+      "file": "canvas/media/image-deb19593.png",
+      "kind": "image"
+    },
+    {
+      "_tag": "Frame",
+      "id": "n_vckpjgzb8f",
+      "board": "b_main",
+      "x": 2257,
+      "y": 105,
+      "width": 390,
+      "height": 844,
+      "order": 2,
+      "name": "Home · Mobile",
+      "path": "/",
+      "device": "mobile"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_1bb9j5qj8f",
+      "board": "b_main",
+      "x": 32,
+      "y": 1504,
+      "width": 1280,
+      "height": 800,
+      "order": 3,
+      "name": "Hero · Light Bloom",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "a9558c63-27fa-4a96-86f3-2efb8022060f",
+        "slug": "top-section"
+      }
+    },
+    {
+      "_tag": "Design",
+      "id": "n_25wecy1tfv",
+      "board": "b_main",
+      "x": 1412,
+      "y": 1504,
+      "width": 1280,
+      "height": 800,
+      "order": 4,
+      "name": "Hero · Ray Column",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "a9558c63-27fa-4a96-86f3-2efb8022060f",
+        "slug": "top-section"
+      }
+    },
+    {
+      "_tag": "Design",
+      "id": "n_kf9ofs434j",
+      "board": "b_main",
+      "x": 2792,
+      "y": 1504,
+      "width": 1280,
+      "height": 800,
+      "order": 5,
+      "name": "Hero · Ribbon Glow",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "a9558c63-27fa-4a96-86f3-2efb8022060f",
+        "slug": "top-section"
+      }
+    },
+    {
+      "_tag": "Design",
+      "id": "n_653jdb7vpk",
+      "board": "b_main",
+      "x": 4172,
+      "y": 1504,
+      "width": 1280,
+      "height": 800,
+      "order": 6,
+      "name": "Hero · Dot Matrix",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "a9558c63-27fa-4a96-86f3-2efb8022060f",
+        "slug": "top-section"
+      }
+    },
+    {
+      "_tag": "Design",
+      "id": "n_vdh30dc5ah",
+      "board": "b_main",
+      "x": 5552,
+      "y": 1504,
+      "width": 1280,
+      "height": 800,
+      "order": 7,
+      "name": "Hero · Ember Horizon",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "a9558c63-27fa-4a96-86f3-2efb8022060f",
+        "slug": "top-section"
+      }
+    },
+    {
+      "_tag": "Design",
+      "id": "n_gww609h6vh",
+      "board": "b_main",
+      "x": 6932,
+      "y": 1504,
+      "width": 1280,
+      "height": 800,
+      "order": 8,
+      "name": "Hero · Fluid Field",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "a9558c63-27fa-4a96-86f3-2efb8022060f",
+        "slug": "top-section"
+      }
+    },
+    {
+      "_tag": "Design",
+      "id": "n_nxurwr482d",
+      "board": "b_main",
+      "x": 8312,
+      "y": 1504,
+      "width": 1280,
+      "height": 800,
+      "order": 9,
+      "name": "Hero · Lumenwave",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "a9558c63-27fa-4a96-86f3-2efb8022060f",
+        "slug": "top-section"
+      }
+    },
+    {
+      "_tag": "Design",
+      "id": "n_qdwbzqfdz2",
+      "board": "b_main",
+      "x": 0,
+      "y": 3752,
+      "width": 1280,
+      "height": 800,
+      "order": 10,
+      "name": "Image to Component process",
+      "device": "desktop"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_qdlv5apdhp",
+      "board": "b_main",
+      "x": 9692,
+      "y": 1504,
+      "width": 1280,
+      "height": 800,
+      "order": 11,
+      "name": "Hero · Dapple",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "b4d158c8-8721-46fc-bb64-5e3f8623d4a4",
+        "slug": "hero-lumenwave"
+      }
+    },
+    {
+      "_tag": "Design",
+      "id": "n_c2g8uvugd7",
+      "board": "b_main",
+      "x": 11072,
+      "y": 1504,
+      "width": 1280,
+      "height": 800,
+      "order": 12,
+      "name": "Hero · Hourglass",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "b4d158c8-8721-46fc-bb64-5e3f8623d4a4",
+        "slug": "hero-lumenwave"
+      }
+    },
+    {
+      "_tag": "Design",
+      "id": "n_enogodyv3a",
+      "board": "b_main",
+      "x": 12452,
+      "y": 1504,
+      "width": 1280,
+      "height": 800,
+      "order": 13,
+      "name": "Hero · Split layout",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "d3f75604-a4a3-4cff-99e9-886513cafb57",
+        "slug": "hero-dapple"
+      }
+    },
+    {
+      "_tag": "Design",
+      "id": "n_nupeymdsfr",
+      "board": "b_main",
+      "x": 32,
+      "y": 2680,
+      "width": 1280,
+      "height": 800,
+      "order": 14,
+      "name": "Our system: four stages",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "02fe7ca2-6f47-4b17-9abc-d6b89d1e4243",
+        "slug": "our-system"
+      }
+    },
+    {
+      "_tag": "Design",
+      "id": "n_edhrq77cvp",
+      "board": "b_main",
+      "x": 1412,
+      "y": 2680,
+      "width": 1280,
+      "height": 800,
+      "order": 15,
+      "name": "Our system: zigzag line",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "02fe7ca2-6f47-4b17-9abc-d6b89d1e4243",
+        "slug": "our-system"
+      }
+    },
+    {
+      "_tag": "Design",
+      "id": "n_k1sf0nu0st",
+      "board": "b_main",
+      "x": 2792,
+      "y": 2680,
+      "width": 1280,
+      "height": 800,
+      "order": 16,
+      "name": "Our system: big numbers",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "02fe7ca2-6f47-4b17-9abc-d6b89d1e4243",
+        "slug": "our-system"
+      }
+    },
+    {
+      "_tag": "Design",
+      "id": "n_ag747krcqf",
+      "board": "b_vt13sft6mu",
+      "x": 8820,
+      "y": 2230,
+      "width": 1280,
+      "height": 800,
+      "order": 18,
+      "name": "Built with OriginKit · Ring",
+      "device": "desktop",
+      "from": {
+        "_tag": "Design",
+        "id": "n_8xmew04ds9"
+      },
+      "backdrop": "site"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_7wwspo5cq9",
+      "board": "b_vt13sft6mu",
+      "x": 6060,
+      "y": 2230,
+      "width": 1280,
+      "height": 800,
+      "order": 19,
+      "name": "Built with OriginKit · Zoom in",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "5b617cc7-79a4-47b1-9c08-bb0bc4b50274",
+        "slug": "showcase"
+      }
+    },
+    {
+      "_tag": "Design",
+      "id": "n_649ht0ya1d",
+      "board": "b_vt13sft6mu",
+      "x": 7440,
+      "y": 2230,
+      "width": 1280,
+      "height": 800,
+      "order": 20,
+      "name": "Built with OriginKit · Zoom out",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "5b617cc7-79a4-47b1-9c08-bb0bc4b50274",
+        "slug": "showcase"
+      }
+    },
+    {
+      "_tag": "Design",
+      "id": "n_gsmpvolmf2",
+      "board": "b_vt13sft6mu",
+      "x": 6073,
+      "y": 1067,
+      "width": 1280,
+      "height": 800,
+      "order": 24,
+      "name": "Wall · B2 Fluid fill",
+      "device": "desktop",
+      "from": {
+        "_tag": "Design",
+        "id": "n_l97qk96l56"
+      },
+      "backdrop": "site"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_tbynu0duus",
+      "board": "b_vt13sft6mu",
+      "x": 7453,
+      "y": 1067,
+      "width": 1280,
+      "height": 800,
+      "order": 25,
+      "name": "Wall · C Magnetic letters",
+      "device": "desktop",
+      "from": {
+        "_tag": "Design",
+        "id": "n_gsmpvolmf2"
+      },
+      "backdrop": "site"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_2m2jfl6al0",
+      "board": "b_vt13sft6mu",
+      "x": 7440,
+      "y": -122,
+      "width": 1280,
+      "height": 800,
+      "order": 26,
+      "name": "Our System section copy",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "02fe7ca2-6f47-4b17-9abc-d6b89d1e4243",
+        "slug": "our-system"
+      }
+    },
+    {
+      "_tag": "Design",
+      "id": "n_3koji8i3ek",
+      "board": "b_vt13sft6mu",
+      "x": 10168,
+      "y": 5214,
+      "width": 1280,
+      "height": 800,
+      "order": 27,
+      "name": "Our Goal section copy",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "507da794-68cc-4b37-9817-0eb5860570cf",
+        "slug": "our-goal"
+      }
+    },
+    {
+      "_tag": "Design",
+      "id": "n_9zqmn3662h",
+      "board": "b_vt13sft6mu",
+      "x": 8820,
+      "y": -122,
+      "width": 1280,
+      "height": 800,
+      "order": 28,
+      "name": "Our system · Web A (orbit)",
+      "device": "desktop",
+      "from": {
+        "_tag": "Design",
+        "id": "n_2m2jfl6al0"
+      },
+      "backdrop": "site"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_ukzgnsy2qi",
+      "board": "b_vt13sft6mu",
+      "x": 19860,
+      "y": -122,
+      "width": 1280,
+      "height": 800,
+      "order": 29,
+      "name": "Our system · Web B (spider web)",
+      "device": "desktop",
+      "from": {
+        "_tag": "Design",
+        "id": "n_2m2jfl6al0"
+      },
+      "backdrop": "site"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_ucl5p1rgbv",
+      "board": "b_vt13sft6mu",
+      "x": 10200,
+      "y": -122,
+      "width": 1280,
+      "height": 800,
+      "order": 30,
+      "name": "Our system · Web C (circuit)",
+      "device": "desktop",
+      "from": {
+        "_tag": "Design",
+        "id": "n_9zqmn3662h"
+      },
+      "backdrop": "site"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_vtzv7efn4b",
+      "board": "b_vt13sft6mu",
+      "x": 15720,
+      "y": -122,
+      "width": 1280,
+      "height": 800,
+      "order": 31,
+      "name": "Our system · Web D (steady current)",
+      "device": "desktop",
+      "from": {
+        "_tag": "Design",
+        "id": "n_ucl5p1rgbv"
+      },
+      "backdrop": "site"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_kipbi52757",
+      "board": "b_vt13sft6mu",
+      "x": 11580,
+      "y": -122,
+      "width": 1280,
+      "height": 800,
+      "order": 32,
+      "name": "Our system · Web E (converge)",
+      "device": "desktop",
+      "from": {
+        "_tag": "Design",
+        "id": "n_ucl5p1rgbv"
+      },
+      "backdrop": "site"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_3072efrjuf",
+      "board": "b_vt13sft6mu",
+      "x": 12960,
+      "y": -122,
+      "width": 1280,
+      "height": 800,
+      "order": 34,
+      "name": "Our system · Web F (soft map)",
+      "device": "desktop",
+      "from": {
+        "_tag": "Design",
+        "id": "n_ucl5p1rgbv"
+      },
+      "backdrop": "site"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_4cxww3bxei",
+      "board": "b_vt13sft6mu",
+      "x": 6060,
+      "y": -122,
+      "width": 1280,
+      "height": 800,
+      "order": 36,
+      "name": "Our system · Web G (hero light)",
+      "device": "desktop",
+      "from": {
+        "_tag": "Design",
+        "id": "n_7rz9ge5kus"
+      },
+      "backdrop": "site"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_bde2rlcfsa",
+      "board": "b_vt13sft6mu",
+      "x": 14340,
+      "y": -122,
+      "width": 1280,
+      "height": 800,
+      "order": 37,
+      "name": "Our system · Web H (circuit board)",
+      "device": "desktop",
+      "from": {
+        "_tag": "Design",
+        "id": "n_ucl5p1rgbv"
+      },
+      "backdrop": "site"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_okn8qqa70q",
+      "board": "b_vt13sft6mu",
+      "x": 17100,
+      "y": -122,
+      "width": 1280,
+      "height": 800,
+      "order": 38,
+      "name": "Our system · Web C2 (outbound)",
+      "device": "desktop",
+      "from": {
+        "_tag": "Design",
+        "id": "n_ucl5p1rgbv"
+      },
+      "backdrop": "site"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_opyd5t4onv",
+      "board": "b_vt13sft6mu",
+      "x": 18480,
+      "y": -122,
+      "width": 1280,
+      "height": 800,
+      "order": 41,
+      "name": "Our system · C2 + amber ribbons",
+      "device": "desktop",
+      "from": {
+        "_tag": "Design",
+        "id": "n_okn8qqa70q"
+      },
+      "backdrop": "site"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_151f7xfrrk",
+      "board": "b_vt13sft6mu",
+      "x": 8860,
+      "y": 5277,
+      "width": 1280,
+      "height": 800,
+      "order": 43,
+      "name": "C2 bloom · A top",
+      "device": "desktop",
+      "from": {
+        "_tag": "Design",
+        "id": "n_fwtzpi7n83"
+      },
+      "backdrop": "site"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_fckw6kbo9d",
+      "board": "b_vt13sft6mu",
+      "x": 6060,
+      "y": -1298,
+      "width": 1280,
+      "height": 800,
+      "order": 44,
+      "name": "Tag A · orbiting light",
+      "device": "desktop"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_5sx170ius6",
+      "board": "b_vt13sft6mu",
+      "x": 7440,
+      "y": -1298,
+      "width": 1280,
+      "height": 800,
+      "order": 45,
+      "name": "Tag B · engine console",
+      "device": "desktop"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_72dv78ezl5",
+      "board": "b_vt13sft6mu",
+      "x": 8820,
+      "y": -1298,
+      "width": 1280,
+      "height": 800,
+      "order": 46,
+      "name": "Tag C · serif light sweep",
+      "device": "desktop"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_e8ebine6m4",
+      "board": "b_vt13sft6mu",
+      "x": 10200,
+      "y": -1298,
+      "width": 1280,
+      "height": 800,
+      "order": 47,
+      "name": "Tag D · the chip",
+      "device": "desktop"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_dsxv8lbb9m",
+      "board": "b_vt13sft6mu",
+      "x": 11580,
+      "y": -1298,
+      "width": 1280,
+      "height": 800,
+      "order": 48,
+      "name": "Tag E · ignition scramble",
+      "device": "desktop"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_96zi26bq12",
+      "board": "b_vt13sft6mu",
+      "x": 6060,
+      "y": 4142,
+      "width": 1280,
+      "height": 800,
+      "order": 49,
+      "name": "Manifesto A · inline tiles",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "507da794-68cc-4b37-9817-0eb5860570cf",
+        "slug": "our-goal"
+      }
+    },
+    {
+      "_tag": "Design",
+      "id": "n_d64f2qlas0",
+      "board": "b_vt13sft6mu",
+      "x": 7440,
+      "y": 4142,
+      "width": 1280,
+      "height": 800,
+      "order": 55,
+      "name": "Manifesto A2 · opening capsules",
+      "device": "desktop",
+      "from": {
+        "_tag": "Design",
+        "id": "n_96zi26bq12"
+      },
+      "backdrop": "site"
+    },
+    {
+      "_tag": "Group",
+      "id": "n_ufmet7k2u7",
+      "board": "b_vt13sft6mu",
+      "x": 10505,
+      "y": 3953,
+      "width": 5516,
+      "height": 936,
+      "order": 55,
+      "name": "Our goal backgrounds"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_4yrziyzilm",
+      "board": "b_vt13sft6mu",
+      "x": 10537,
+      "y": 4057,
+      "width": 1280,
+      "height": 800,
+      "order": 56,
+      "name": "Manifesto A3 · drawn marks",
+      "device": "desktop",
+      "from": {
+        "_tag": "Design",
+        "id": "n_96zi26bq12"
+      },
+      "backdrop": "site"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_gnuwozlu50",
+      "board": "b_vt13sft6mu",
+      "x": 6028,
+      "y": 5214,
+      "width": 1280,
+      "height": 800,
+      "order": 59,
+      "name": "Footer E1 · final call",
+      "device": "desktop",
+      "from": {
+        "_tag": "Design",
+        "id": "n_c7gqp7zolm"
+      }
+    },
+    {
+      "_tag": "Design",
+      "id": "n_73jn3i823x",
+      "board": "b_vt13sft6mu",
+      "x": 7408,
+      "y": 5214,
+      "width": 1280,
+      "height": 800,
+      "order": 60,
+      "name": "Our system orange · smooth curves",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "9330c2ce-5653-47b8-8a58-ea27277299e1",
+        "slug": "our-system-orange"
+      }
+    },
+    {
+      "_tag": "Design",
+      "id": "n_zzsv13wtol",
+      "board": "b_vt13sft6mu",
+      "x": 21272,
+      "y": -1402,
+      "width": 1280,
+      "height": 800,
+      "order": 61,
+      "name": "Hero · Perspective A (rising desk)",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "5687049f-d1e4-4b9d-8c80-e8b1fcc4b7d6",
+        "slug": "inbox-hero"
+      }
+    },
+    {
+      "_tag": "Design",
+      "id": "n_vmbaxsmwh2",
+      "board": "b_vt13sft6mu",
+      "x": 22652,
+      "y": -1402,
+      "width": 1280,
+      "height": 800,
+      "order": 62,
+      "name": "Hero · Perspective B (side angle)",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "5687049f-d1e4-4b9d-8c80-e8b1fcc4b7d6",
+        "slug": "inbox-hero"
+      }
+    },
+    {
+      "_tag": "Design",
+      "id": "n_gc5raovvgu",
+      "board": "b_vt13sft6mu",
+      "x": 24032,
+      "y": -1402,
+      "width": 1280,
+      "height": 800,
+      "order": 63,
+      "name": "Hero · Perspective C (isometric stack)",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "5687049f-d1e4-4b9d-8c80-e8b1fcc4b7d6",
+        "slug": "inbox-hero"
+      }
+    },
+    {
+      "_tag": "Group",
+      "id": "n_qvk9rv7rt5",
+      "board": "b_vt13sft6mu",
+      "x": 25380,
+      "y": -1506,
+      "width": 6986,
+      "height": 980,
+      "order": 63,
+      "name": "More hero versions"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_l3geck4ezn",
+      "board": "b_vt13sft6mu",
+      "x": 25412,
+      "y": -1402,
+      "width": 1280,
+      "height": 800,
+      "order": 64,
+      "name": "Hero · Perspective D (above the clouds)",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "5687049f-d1e4-4b9d-8c80-e8b1fcc4b7d6",
+        "slug": "inbox-hero"
+      }
+    },
+    {
+      "_tag": "Design",
+      "id": "n_s0sjh7y5x0",
+      "board": "b_vt13sft6mu",
+      "x": 11949,
+      "y": 4057,
+      "width": 1280,
+      "height": 800,
+      "order": 65,
+      "name": "Our goal · Formula stream",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "7cc115d2-e69f-4b2d-9acc-a571c058a607",
+        "slug": "manifesto-a-inline-tiles"
+      }
+    },
+    {
+      "_tag": "Design",
+      "id": "n_saubtbyxkw",
+      "board": "b_vt13sft6mu",
+      "x": 13329,
+      "y": 4057,
+      "width": 1280,
+      "height": 800,
+      "order": 66,
+      "name": "Our goal · Frond burst",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "7cc115d2-e69f-4b2d-9acc-a571c058a607",
+        "slug": "manifesto-a-inline-tiles"
+      }
+    },
+    {
+      "_tag": "Design",
+      "id": "n_tckgbfjzfr",
+      "board": "b_vt13sft6mu",
+      "x": 26824,
+      "y": -1402,
+      "width": 1280,
+      "height": 800,
+      "order": 68,
+      "name": "Hero · Centred sunrise",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "5687049f-d1e4-4b9d-8c80-e8b1fcc4b7d6",
+        "slug": "inbox-hero"
+      }
+    },
+    {
+      "_tag": "Design",
+      "id": "n_stna9w5r57",
+      "board": "b_vt13sft6mu",
+      "x": 28204,
+      "y": -1402,
+      "width": 1280,
+      "height": 800,
+      "order": 69,
+      "name": "Hero · Prompt first",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "5687049f-d1e4-4b9d-8c80-e8b1fcc4b7d6",
+        "slug": "inbox-hero"
+      }
+    },
+    {
+      "_tag": "Design",
+      "id": "n_zzw3su9vjv",
+      "board": "b_vt13sft6mu",
+      "x": 29584,
+      "y": -1402,
+      "width": 1280,
+      "height": 800,
+      "order": 70,
+      "name": "Hero · Window off the edge",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "5687049f-d1e4-4b9d-8c80-e8b1fcc4b7d6",
+        "slug": "inbox-hero"
+      }
+    },
+    {
+      "_tag": "Design",
+      "id": "n_poaj4ontjj",
+      "board": "b_vt13sft6mu",
+      "x": 30964,
+      "y": -1402,
+      "width": 390,
+      "height": 844,
+      "order": 71,
+      "name": "Centred sunrise · Mobile",
+      "device": "mobile",
+      "from": {
+        "_tag": "Design",
+        "id": "n_tckgbfjzfr"
+      },
+      "backdrop": "site"
+    },
+    {
+      "_tag": "Group",
+      "id": "n_bwiq6fugg7",
+      "board": "b_vt13sft6mu",
+      "x": 31912,
+      "y": -1506,
+      "width": 4626,
+      "height": 980,
+      "order": 72,
+      "name": "Hero ideas · round 3"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_vyvjts0gyu",
+      "board": "b_vt13sft6mu",
+      "x": 31454,
+      "y": -1402,
+      "width": 390,
+      "height": 844,
+      "order": 72,
+      "name": "Prompt first · Mobile",
+      "device": "mobile",
+      "from": {
+        "_tag": "Design",
+        "id": "n_stna9w5r57"
+      },
+      "backdrop": "site"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_kf3cqrsl80",
+      "board": "b_vt13sft6mu",
+      "x": 31944,
+      "y": -1402,
+      "width": 390,
+      "height": 844,
+      "order": 73,
+      "name": "Window off the edge · Mobile",
+      "device": "mobile",
+      "from": {
+        "_tag": "Design",
+        "id": "n_zzw3su9vjv"
+      },
+      "backdrop": "site"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_mdn50rapms",
+      "board": "b_vt13sft6mu",
+      "x": 32466,
+      "y": -1402,
+      "width": 1280,
+      "height": 800,
+      "order": 74,
+      "name": "Hero · Click to change",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "5687049f-d1e4-4b9d-8c80-e8b1fcc4b7d6",
+        "slug": "inbox-hero"
+      }
+    },
+    {
+      "_tag": "Design",
+      "id": "n_5cc4wi3zkg",
+      "board": "b_vt13sft6mu",
+      "x": 33846,
+      "y": -1402,
+      "width": 1280,
+      "height": 800,
+      "order": 75,
+      "name": "Hero · Fan of real sites",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "5687049f-d1e4-4b9d-8c80-e8b1fcc4b7d6",
+        "slug": "inbox-hero"
+      }
+    },
+    {
+      "_tag": "Design",
+      "id": "n_5qch6tz8gk",
+      "board": "b_vt13sft6mu",
+      "x": 35226,
+      "y": -1402,
+      "width": 1280,
+      "height": 800,
+      "order": 76,
+      "name": "Hero · Going live",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "5687049f-d1e4-4b9d-8c80-e8b1fcc4b7d6",
+        "slug": "inbox-hero"
+      }
+    },
+    {
+      "_tag": "Group",
+      "id": "n_atk3y6lf1a",
+      "board": "b_vt13sft6mu",
+      "x": 36606,
+      "y": -1610,
+      "width": 5484,
+      "height": 936,
+      "order": 76,
+      "name": "Hero tag options"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_z5ubfebdxu",
+      "board": "b_vt13sft6mu",
+      "x": 36638,
+      "y": -1506,
+      "width": 1280,
+      "height": 800,
+      "order": 77,
+      "name": "Hero tag A · drawn in light",
+      "device": "desktop"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_mwsc4lkhb0",
+      "board": "b_vt13sft6mu",
+      "x": 38018,
+      "y": -1506,
+      "width": 1280,
+      "height": 800,
+      "order": 78,
+      "name": "Hero tag B · ember fuse",
+      "device": "desktop"
+    },
+    {
+      "_tag": "Group",
+      "id": "n_6idoc2g91v",
+      "board": "b_vt13sft6mu",
+      "x": 40856,
+      "y": 0,
+      "width": 5516,
+      "height": 936,
+      "order": 79,
+      "name": "Invite popup options"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_wwhvpivsry",
+      "board": "b_vt13sft6mu",
+      "x": 39398,
+      "y": -1506,
+      "width": 1280,
+      "height": 800,
+      "order": 79,
+      "name": "Hero tag C · glass lens",
+      "device": "desktop"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_vf2rrversy",
+      "board": "b_vt13sft6mu",
+      "x": 40888,
+      "y": 104,
+      "width": 1280,
+      "height": 800,
+      "order": 80,
+      "name": "Hero tag D · sunrise",
+      "device": "desktop"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_1j64facv0n",
+      "board": "b_vt13sft6mu",
+      "x": 42300,
+      "y": 104,
+      "width": 1280,
+      "height": 800,
+      "order": 81,
+      "name": "Invite popup A · ember key",
+      "device": "desktop"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_wxfaxk2iwd",
+      "board": "b_vt13sft6mu",
+      "x": 43680,
+      "y": 104,
+      "width": 1280,
+      "height": 800,
+      "order": 82,
+      "name": "Invite popup B · beta pass",
+      "device": "desktop"
+    },
+    {
+      "_tag": "Group",
+      "id": "n_gubq24wjjx",
+      "board": "b_vt13sft6mu",
+      "x": 47649,
+      "y": -43,
+      "width": 4136,
+      "height": 936,
+      "order": 83,
+      "name": "Invite C light options"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_234e844xbz",
+      "board": "b_main",
+      "x": 3850,
+      "y": 15,
+      "width": 1280,
+      "height": 800,
+      "order": 84,
+      "name": "Navbar A · floating pill",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "5687049f-d1e4-4b9d-8c80-e8b1fcc4b7d6",
+        "slug": "inbox-hero"
+      }
+    },
+    {
+      "_tag": "Design",
+      "id": "n_zb1wf4tcv6",
+      "board": "b_main",
+      "x": 5188,
+      "y": 12,
+      "width": 1280,
+      "height": 800,
+      "order": 86,
+      "name": "Navbar F · ember-rim pill",
+      "device": "desktop",
+      "from": {
+        "_tag": "Design",
+        "id": "n_234e844xbz"
+      },
+      "backdrop": "site"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_aj8mw3gprr",
+      "board": "b_main",
+      "x": 6584,
+      "y": 31,
+      "width": 1280,
+      "height": 800,
+      "order": 87,
+      "name": "Navbar F · ember-rim pill copy",
+      "device": "desktop",
+      "from": {
+        "_tag": "Design",
+        "id": "n_zb1wf4tcv6"
+      },
+      "backdrop": "site"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_hp8hjh8v7f",
+      "board": "b_vt13sft6mu",
+      "x": 47681,
+      "y": 61,
+      "width": 1280,
+      "height": 800,
+      "order": 84,
+      "name": "Invite C · sunrise light",
+      "device": "desktop",
+      "from": {
+        "_tag": "Design",
+        "id": "n_vn2niv2y6g"
+      }
+    },
+    {
+      "_tag": "Design",
+      "id": "n_bmdavxslzm",
+      "board": "b_vt13sft6mu",
+      "x": 49061,
+      "y": 61,
+      "width": 1280,
+      "height": 800,
+      "order": 85,
+      "name": "Invite C · light opens",
+      "device": "desktop",
+      "from": {
+        "_tag": "Design",
+        "id": "n_vn2niv2y6g"
+      }
+    }
+  ]
+}

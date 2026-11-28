@@ -1,0 +1,89 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-c391-960.jpg",
+   "files": [
+    "photo-c391-500.jpg",
+    "photo-c391-960.jpg"
+   ],
+   "id": "c391",
+   "alt": "Lofoten harbour bay with red fishing cabins on stilts below snowy peaks under brooding storm cloud",
+   "where": "Lofoten, Norway",
+   "by": "Ximonic (Simo Räsänen)",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:View_over_Reinev%C3%A5gen_towards_north,_Moskenes,_Nordland,_Norway,_2017_April.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-m61713028.jpg",
+   "files": [
+    "photo-m61713028-500.jpg",
+    "photo-m61713028-960.jpg",
+    "photo-m61713028.jpg"
+   ],
+   "id": "m61713028",
+   "alt": "Espresso running from a bottomless portafilter at a chrome machine",
+   "by": "Blake Richard Verdoorn",
+   "licence": "CC0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Latte_in_a_coffee_machine_(Unsplash).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-m33603672-1200.webp",
+   "files": [
+    "photo-m33603672-1200.webp"
+   ],
+   "id": "m33603672",
+   "alt": "Rye loaves seeded with caraway on the stone floor of an open bread oven, iron doors either side",
+   "by": "Johann Jaritz",
+   "licence": "CC BY-SA 3.0 AT",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/at/deed.en/",
+   "page": "https://commons.wikimedia.org/wiki/File:Stabentheiner_Hof_Brotbackstube_Brotbacken_12062014_224.JPG",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-m138226685-1200.webp",
+   "files": [
+    "photo-m138226685-1200.webp"
+   ],
+   "id": "m138226685",
+   "alt": "A florist's hands trimming the stems of a bunch of foliage with red-handled scissors over a kraft-papered workbench, striped apron and flower buckets behind",
+   "by": "direct2Florist",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Florist_cutting_stems_with_floristry_scissors.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-m183016636-1200.webp",
+   "files": [
+    "photo-m183016636-1200.webp"
+   ],
+   "id": "m183016636",
+   "alt": "Close-up of leucadendron buds opening, fluffy and striped copper and green, standing in a black florist's bucket",
+   "by": "Leo219",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Buds_and_flowers_of_Leucadendron_Plumosum_in_a_black_bucket.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-m147143963.jpg",
+   "files": [
+    "photo-m147143963-500.jpg",
+    "photo-m147143963-960.jpg",
+    "photo-m147143963.jpg"
+   ],
+   "id": "m147143963",
+   "alt": "Freshly roasted beans pouring from the drum into the cooling tray, steam rising",
+   "by": "Jameswasswa",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Fresh_hot_roasted_coffee_beans.jpg",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}
