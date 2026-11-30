@@ -27,6 +27,7 @@ function Curtain() {
         background="#1b1b1c" baseColor="#8a2808" accentColor="#e2501a" highlight="#ffad2f"
         density={70} speed={100} hover={100} reach={30}
         curtain={{ spread: 30, striation: 40, curtainWidth: 150 }}
+        startAt={450}
         paused={!active}
         onReady={() => setReady(true)}
       />

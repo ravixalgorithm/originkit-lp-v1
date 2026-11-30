@@ -224,6 +224,8 @@ interface LightCurtainProps {
     paused?: boolean
     /** Called once the first frame is on screen. */
     onReady?: () => void
+    /** Where the slow drift starts, in the clock's seconds: picks the pattern the curtain opens on. */
+    startAt?: number
 }
 
 const CURTAIN_DEFAULTS: Required<CurtainGroup> = {
@@ -248,10 +250,12 @@ function __OriginkitBase_LightCurtain(props: LightCurtainProps) {
         height,
         paused = false,
         onReady,
+        startAt = 0,
     } = props
 
     const pausedRef = useRef(paused)
     pausedRef.current = paused
+    const startRef = useRef(startAt)
     const readyRef = useRef(onReady)
     readyRef.current = onReady
     const kickRef = useRef<() => void>(() => {})
@@ -354,7 +358,7 @@ function __OriginkitBase_LightCurtain(props: LightCurtainProps) {
 
         let raf = 0
         let last = performance.now()
-        let clock = 0
+        let clock = num(startRef.current, 0)
 
         const render = (now: number) => {
             const dt = Math.min(0.05, (now - last) / 1000)
