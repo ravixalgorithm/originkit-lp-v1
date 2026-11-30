@@ -41,7 +41,7 @@ const css = `
   .ih>.nav li,.ih>.nav:not(.dl) li{transition:opacity .2s ease,visibility 0s}
   .ih>.nav:not(.dl) li:last-child{transform:none}
 }
-.ih-menu{display:none;margin-left:auto;width:38px;height:38px;border:1px solid var(--line-2);border-radius:var(--r-btn);background:rgba(255,255,255,.04);color:var(--ink);cursor:pointer;place-items:center}
+.ih-menu{display:none;margin-left:auto;width:38px;height:38px;border:1px solid #fff;border-radius:var(--r-btn);background:rgba(255,255,255,.04);color:var(--ink);cursor:pointer;place-items:center}
 .ih-menu svg{width:18px;height:18px}
 @media (max-width:900px){
   .ih-menu{display:grid}
