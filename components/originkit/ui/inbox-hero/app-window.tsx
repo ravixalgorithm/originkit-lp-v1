@@ -19,13 +19,47 @@ const css = `
 .aw-in .blk.go{opacity:1;transform:none}
 .aw-in .m{opacity:0;transform:translateY(8px);max-height:0}
 .aw-in .m.go{opacity:1;transform:none;max-height:240px}
-.aw-in .body{grid-template-columns:52px 200px 1fr 292px}
-.aw-in .rail{gap:7px;padding-top:12px}
-.aw-in .rail .logo{margin-bottom:2px}
-.aw-in .rail .sep{width:22px;height:1px;background:#2e2e30;margin-bottom:4px}
-.aw-in .ri{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;border:1px solid transparent;transition:background .25s,color .25s,border-color .25s}
+.aw-in .body{grid-template-columns:56px 220px 1fr 300px}
+.aw-in .rail{gap:6px;padding:8px 0 10px;color:#8a8c90}
+.aw-in .rail .logo{margin-bottom:6px}
+.aw-in .rail .sep{width:24px;height:1px;background:#303032;margin:2px 0}
+.aw-in .ri{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;transition:background .25s,color .25s}
 .aw-in .ri svg{width:18px;height:18px}
-.aw-in .ri.on{background:#202022;border-color:#38383b;color:#f2f1ee}
+.aw-in .ri.on{background:#29292b;color:#ebebeb}
+.aw-in .rail .me{margin-top:auto;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:600;color:#141414;background:linear-gradient(135deg,#ffad2f,#fd3801)}
+
+/* The top bar, as the app draws it now: GitHub as an icon, Export, Share and Publish. */
+.aw-in .bar-r{gap:6px}
+.aw-in .bb{height:28px;padding:0 10px;border-radius:10px;background:#1e1e1f;box-shadow:0 0 0 1px #303032;color:#ebebeb;font-size:12.5px;display:flex;align-items:center;gap:6px;position:relative}
+.aw-in .bb svg{width:15px;height:15px}
+.aw-in .bb.ico{width:28px;padding:0;justify-content:center}
+.aw-in .bb .dot{position:absolute;top:5px;right:5px;width:6px;height:6px;border-radius:50%;background:#e8b04a}
+.aw-in .faces{display:flex}
+.aw-in .faces img{width:18px;height:18px;border-radius:50%;border:2px solid #1e1e1f;margin-left:-6px;object-fit:cover;background:#2f2f31;display:block}
+.aw-in .faces img:first-child{margin-left:0}
+.aw-in .live{flex:none;display:block;width:6px !important;height:6px !important;padding:0 !important;margin:0 !important;border-radius:50%;background:#2e9e5e}
+.aw-in .bar .pub{height:28px;border-radius:10px;background:#f2f2f2;color:#141414;gap:7px;font-size:12.5px}
+.aw-in .bar .pub .live{background:#2e9e5e}
+
+/* The preview's toolbar: layers toggle, device, address, open and full preview, more, chat. */
+.aw-in .tools{gap:6px;color:#d3d3d5}
+.aw-in .tb{height:26px;min-width:26px;padding:0 7px;border-radius:8px;background:#242426;display:flex;align-items:center;justify-content:center;gap:6px;color:#d3d3d5}
+.aw-in .tb.bare{background:none}
+.aw-in .tb svg{width:14px;height:14px}
+.aw-in .mid{margin:0 auto;display:flex;align-items:center;gap:6px}
+.aw-in .addr{width:200px;justify-content:space-between;padding:0 8px;color:#ebebeb;font-size:12px}
+.aw-in .addr span{display:flex;align-items:center;gap:6px}
+.aw-in .addr em{font-style:normal;color:#8a8c90}
+.aw-in .pair{display:flex;gap:1px;border-radius:8px;overflow:hidden}
+.aw-in .pair .tb{border-radius:0}
+.aw-in .compose .ph.c{display:none}
+.aw-in .app.cv .compose .ph.p{display:none}
+.aw-in .app.cv .compose .ph.c{display:inline}
+.aw-in .chat-h{gap:4px;padding:0 10px}
+.aw-in .chat-h .tab{display:flex;align-items:center;gap:6px;background:none;border:0;border-radius:8px;padding:5px 9px;color:#8a8c90;font-weight:400;font-size:12px}
+.aw-in .chat-h .tab.on{background:#29292b;color:#ebebeb;font-weight:500}
+.aw-in .chat-h .tab i{width:6px;height:6px;border-radius:50%;background:#5cc98a}
+.aw-in .compose{border-radius:20px;background:#242426;border-color:#303032}
 
 /* The Outline panel beside the rail: the page and its sections. */
 .aw-in .ol{background:#1f1f21;border:1px solid #2a2a2c;border-right:0;border-bottom:0;border-radius:14px 0 0 0;display:flex;flex-direction:column;min-height:0;font-size:12px;color:#c9c7c2}
@@ -208,23 +242,30 @@ const css = `
 // The app's rail and outline icons, as the app draws them now.
 const icon = (d: string) =>
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-const canvasIcon = icon('<path d="M8 3v18M16 3v18M3 8h18M3 16h18"/>');
-const pagesIcon = icon('<path d="M9 7.5V6a2 2 0 0 1 2-2h4.5L20 8.5V16a2 2 0 0 1-2 2h-1.5"/><path d="M4 10a2 2 0 0 1 2-2h4.5L15 12.5V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/>');
-const dataIcon = icon('<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h1M10.5 7.5h3M7 16.5h1M10.5 16.5h3"/>');
-const statsIcon = icon('<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 16v-2M12 16v-4M16 16V9M7 11l4-3 2 2 4-4"/>');
+const layersIcon = icon('<path d="M12.8 2.2a2 2 0 0 0-1.6 0L2.6 6.1a1 1 0 0 0 0 1.8l8.6 3.9a2 2 0 0 0 1.6 0l8.6-3.9a1 1 0 0 0 0-1.8z"/><path d="m22 17.6-9.2 4.2a2 2 0 0 1-1.6 0L2 17.6"/><path d="m22 12.6-9.2 4.2a2 2 0 0 1-1.6 0L2 12.6"/>');
+const canvasIcon = icon('<path d="M22 6H2M22 18H2M6 2v20M18 2v20"/>');
+const dataIcon = icon('<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>');
+const assetsIcon = icon('<path d="M18 22H4a2 2 0 0 1-2-2V6"/><path d="m22 13-1.3-1.3a2.4 2.4 0 0 0-3.4 0L11 18"/><circle cx="12" cy="8" r="2"/><rect width="16" height="16" x="6" y="2" rx="2"/>');
+const statsIcon = icon('<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/>');
+const gearIcon = icon('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>');
 const pageIcon = icon('<path d="M14 3H7a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V9z"/><path d="M14 3v3a3 3 0 0 0 3 3h3"/>');
-const chevR = icon('<path d="m9 6 6 6-6 6"/>');
+const shareIcon = icon('<path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>');
+const panelL = icon('<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/>');
+const panelR = icon('<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/>');
+const monitor = icon('<rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/>');
+const reload = icon('<path d="M21 12a9 9 0 1 1-9-9c2.5 0 4.9 1 6.7 2.7L21 8"/><path d="M21 3v5h-5"/>');
+const openIcon = icon('<path d="M21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6"/><path d="m21 3-9 9M15 3h6v6"/>');
+const fullIcon = icon('<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>');
+const moreIcon = icon('<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>');
+const playIcon = icon('<path d="M6 4v16l13-8z"/>');
+const importIcon = icon('<path d="M12 15V3"/><path d="m7 10 5 5 5-5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>');
 const tidyIcon = icon('<path d="M5 3l14 7-6 2-2 6z"/>');
 const canvasTools = [
-  '<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/>',
-  '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
-  '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M10 13l-2 2 2 2M14 13l2 2-2 2"/>',
-  '<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>',
-  '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  '<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/>',
+  '<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="8" y="8" width="8" height="8" rx="1"/>',
   null,
-  '<circle cx="9" cy="10" r="5"/><circle cx="15" cy="10" r="5"/><circle cx="12" cy="15" r="5"/>',
-  '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><rect x="8" y="8" width="8" height="8" rx="2"/>',
-  '<rect x="4" y="6" width="14" height="14" rx="3"/><path d="M8 3h10a3 3 0 0 1 3 3v10"/>',
+  '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
+  '<path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/>',
 ].map((d) => (d ? icon(d) : "<i></i>")).join("");
 
 // One part of a frame, appearing in its turn.
@@ -315,37 +356,39 @@ const app = `
     <div class="dots"><i></i><i></i><i></i></div>
     <div class="proj">Tidewell ${ic.chev}</div>
     <div class="bar-r">
-      <div class="livepill"><b></b>tidewell.originkit.site</div>
-      <span class="pill">${ic.github}Connect GitHub</span>
-      <span class="pill">${ic.export}Export</span>
-      <div class="pub"><span>Publish</span></div>
+      <span class="bb ico">${ic.github}<b class="dot"></b></span>
+      <span class="bb">${shareIcon}Export</span>
+      <span class="bb"><span class="faces"><img src="/avatars/maya-lin.svg" alt="" width="18" height="18"><img src="/avatars/kofi-adu.svg" alt="" width="18" height="18"></span><b class="live"></b>Share</span>
+      <div class="pub"><b class="live"></b><span>Publish</span></div>
     </div>
   </div>
   <div class="body">
-    <div class="rail">${ic.logo}<span class="sep"></span><span class="ri on" data-k="rPage">${ic.sections}</span><span class="ri">${pagesIcon}</span><span class="ri" data-k="rCanvas">${canvasIcon}</span><span class="ri">${dataIcon}</span><span class="ri">${statsIcon}</span><span class="plug">${ic.plug}</span></div>
+    <div class="rail">${ic.logo}<span class="ri on" data-k="rPage">${layersIcon}</span><span class="ri" data-k="rCanvas">${canvasIcon}</span><span class="ri">${dataIcon}</span><span class="ri">${assetsIcon}</span><span class="ri">${statsIcon}</span><span class="sep"></span><span class="ri">${gearIcon}</span><span class="me">S</span></div>
     <div class="ol">
-      <div class="ol-h">Outline${ic.plus}</div>
-      <div class="ol-l">Pages</div>
+      <div class="ol-h">Layers${panelL}</div>
+      <div class="ol-l" style="display:flex;justify-content:space-between;padding-right:14px">Pages${ic.plus}</div>
       <div class="ol-pg">${ic.chev}${pageIcon}Home</div>
       <div class="ol-ss">
         ${frames.map(([n], i) => `<span class="ol-s${i ? "" : " on"}"><i>${String(i + 1).padStart(2, "0")}</i>${n}</span>`).join("")}
         <span class="ol-s add"><i>+</i>Add section</span>
       </div>
-      <div class="ol-g">${chevR}Images <em>12</em></div>
-      <div class="ol-g">${chevR}Forms</div>
     </div>
     <div class="main" data-k="main">
       <div class="tools">
-        <span class="pg-sel">${ic.file}<b data-k="pg">Home</b> ${ic.chev}</span>
-        <div class="seg"><span class="on">${ic.desk}Desktop</span><span>${ic.tab}Tablet</span><span>${ic.mob}Mobile</span></div>
-        <div class="modes"><span>${ic.pen}Edit <kbd>V</kbd></span><span>${ic.ask}Ask <kbd>⌘</kbd><kbd>K</kbd></span></div>
-        <div class="ticons">${ic.cols}${ic.expand}${ic.refresh}${ic.ext}</div>
+        <span class="tb bare">${panelL}</span>
+        <div class="mid">
+          <span class="tb">${monitor}</span>
+          <span class="tb addr"><span>${ic.file}<b data-k="pg" style="font-weight:inherit">Home</b><em>/</em></span>${reload}</span>
+          <span class="pair"><span class="tb">${openIcon}</span><span class="tb">${fullIcon}</span></span>
+        </div>
+        <span class="tb bare">${moreIcon}</span>
+        <span class="tb bare">${panelR}</span>
         <div class="ct">
           <span class="ct-t">Canvas</span>
-          <span class="cp">${ic.grid}Canvas ${ic.chev}</span>
+          <span class="cp">${playIcon}Always playing</span>
           <div class="ct-r">
             <span class="cp">${ic.plus}Add frame</span>
-            <span class="cp">All devices</span>
+            <span class="cp">${importIcon}Import</span>
             <span class="cp">${tidyIcon}Tidy</span>
             <div class="ct-i">${canvasTools}</div>
           </div>
@@ -390,7 +433,7 @@ const app = `
       </div>
     </div>
     <aside class="chat">
-      <div class="chat-h"><span class="tab">Company: Tidewell</span>${ic.plus}<span class="end">${ic.list}</span></div>
+      <div class="chat-h"><span class="tab on"><i></i>Tidewell page</span><span class="tab">Pricing ideas</span>${ic.plus}<span class="end">${ic.list}</span></div>
       <div class="msgs">
         <div class="m u go">An AI support desk that answers customers on chat, email and WhatsApp.</div>
         <div class="m a" data-m="1">
@@ -404,7 +447,7 @@ const app = `
           <ul class="steps" data-k="steps2">${frames.map(([n]) => `<li>${n}</li>`).join("")}</ul>
         </div>
       </div>
-      <div class="compose"><span class="ph">Describe a change to the page</span><div class="row">${ic.plus}${ic.grid}<span class="model">${ic.star}Default High ${ic.chev}</span><span class="mic">${ic.mic}</span></div></div>
+      <div class="compose"><span class="ph p">Describe a change to the page</span><span class="ph c">Describe a design for the canvas</span><div class="row">${ic.plus}${ic.grid}<span class="model">${ic.star}Default High ${ic.chev}</span><span class="mic">${ic.mic}</span></div></div>
     </aside>
   </div>
 </div>
@@ -527,7 +570,7 @@ export default function AppWindow({ shown = 600 }: { shown?: number }) {
   }, []);
 
   return (
-    <div className="aw-fit" ref={fitRef} aria-hidden="true" style={{ aspectRatio: `1120 / ${shown}`, maxHeight: shown }}>
+    <div className="aw-fit" ref={fitRef} aria-hidden="true">
       <style>{css}</style>
       <div className="aw-in" ref={innRef} dangerouslySetInnerHTML={{ __html: app }} />
     </div>

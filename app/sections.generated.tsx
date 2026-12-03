@@ -5,7 +5,7 @@ export const sectionLoaders: Readonly<Record<string, () => Promise<{ readonly de
   "inbox-hero": () => import("@/components/originkit/inbox-hero"),
   "join-silk": () => import("@/components/originkit/join-silk"),
   "manifesto-a-inline-tiles": () => import("@/components/originkit/manifesto-a-inline-tiles"),
-  "our-system-orange-smooth-curves": () => import("@/components/originkit/our-system-orange-smooth-curves"),
   "site-footer": () => import("@/components/originkit/site-footer"),
+  "softer-more-dark": () => import("@/components/originkit/softer-more-dark"),
   "wall-c-magnetic-letters": () => import("@/components/originkit/wall-c-magnetic-letters"),
 };

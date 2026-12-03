@@ -11,7 +11,8 @@ import { sectionLoaders } from "@/app/sections.generated";
 
 // OriginKit Builder manages this file: a page of site.json with a Canvas design tried on it (the Canvas's Try on page),
 // for the builder's preview only, at /originkit-canvas/try/<design>/<page id>/<place>: the design in place of one of
-// the page's sections (`replace-<instance id>`) or put among them (`at-<position>`, 0 the top). Nothing is written: the
+// the page's sections (`replace-<instance id>`) or put among them (`at-<position>`, 0 the top), or a design variation
+// (`take`) in its own sections' places, each of them drawn by the part of it that varies it. Nothing is written: the
 // page drawn as the site's route draws it, the design swapped in. Its wrapper is `originkit-trial`, so the builder can
 // scroll to it. An export and a publish leave it out, as they do every file under app/originkit-canvas/.
 
@@ -62,7 +63,11 @@ const pagesOf = (): ReadonlyArray<SitePage> => {
   return site?.pages ?? [];
 };
 
-type SavedNode = { readonly id?: unknown; readonly props?: unknown; readonly name?: unknown };
+type SavedNode = { readonly id?: unknown; readonly props?: unknown; readonly name?: unknown; readonly varies?: unknown };
+
+/** The slugs of the sections a design varies, as the Canvas saved them (none: it isn't a design variation). */
+const variedBy = (node: SavedNode | undefined): ReadonlySet<string> =>
+  new Set((Array.isArray(node?.varies) ? node.varies : []).flatMap((each: { slug?: unknown }) => (typeof each?.slug === "string" ? [each.slug] : [])));
 
 const savedNode = (design: string): SavedNode | undefined =>
   (readJson("originkit-canvas.json") as { nodes?: ReadonlyArray<SavedNode> } | undefined)?.nodes?.find((node) => node.id === design);
@@ -83,6 +88,10 @@ const mainAttributes = (): Record<string, string> => {
   );
 };
 
+type Loaded = { readonly default: ComponentType<Record<string, unknown>> };
+/** A design variation's module: the sections it varies, by their slugs. */
+type Take = { readonly sections?: Readonly<Record<string, ComponentType<Record<string, unknown>>>> };
+
 /** What the page shows with the design tried on it, in order: its sections, and the design where `place` says. */
 const tried = (page: SitePage, place: string): ReadonlyArray<SectionInstance | typeof TRIAL> | undefined => {
   if (place.startsWith("replace-")) {
@@ -96,21 +105,36 @@ const tried = (page: SitePage, place: string): ReadonlyArray<SectionInstance | t
   return [...page.sections.slice(0, at), TRIAL, ...page.sections.slice(at)];
 };
 
-async function Load({ load, props }: { readonly load: () => Promise<{ readonly default: ComponentType<Record<string, unknown>> }>; readonly props: Record<string, unknown> }) {
+async function Load({ load, props }: { readonly load: () => Promise<Loaded>; readonly props: Record<string, unknown> }) {
   const { default: Component } = await load();
   return <Component {...props} />;
 }
+
+/** A design variation's part that varies the section `slug`. */
+async function LoadPart({ load, slug }: { readonly load: () => Promise<unknown>; readonly slug: string }) {
+  const Component = ((await load()) as Take).sections?.[slug];
+  return Component === undefined ? null : <Component />;
+}
+
+/** The frame and the name over what's tried. */
+const Edge = ({ name }: { readonly name: string | undefined }) => (
+  <div aria-hidden="true" style={TRIAL_EDGE}>
+    {name !== undefined && <span style={TRIAL_TAG}>{name}</span>}
+  </div>
+);
 
 export default async function TryOnPage({ params }: Props) {
   const { design, page: pageId, place } = await params;
   const loadDesign = Object.hasOwn(designLoaders, design) ? designLoaders[design] : undefined;
   const page = pagesOf().find((each) => each.id === pageId);
-  const entries = page === undefined ? undefined : tried(page, decodeURIComponent(place));
-  if (loadDesign === undefined || entries === undefined) notFound();
-  const { class: mainClass, ...main } = mainAttributes();
   const node = savedNode(design);
+  const varied = place === "take" ? variedBy(node) : undefined;
+  const entries = page === undefined ? undefined : varied === undefined ? tried(page, decodeURIComponent(place)) : page.sections;
+  if (loadDesign === undefined || entries === undefined || varied?.size === 0) notFound();
+  const { class: mainClass, ...main } = mainAttributes();
   const name = typeof node?.name === "string" && node.name.trim() !== "" ? node.name : "Design";
   const seen = new Map<string, number>();
+  const firstVaried = varied === undefined ? undefined : page?.sections.find(({ slug }) => varied.has(slug))?.id;
   return (
     <main className={mainClass === undefined ? "min-h-screen" : `min-h-screen ${mainClass}`} {...main}>
       {entries.map((entry) => {
@@ -122,20 +146,30 @@ export default async function TryOnPage({ params }: Props) {
                 <Load load={loadDesign} props={savedProps(node)} />
               </KeepSection>
               {/* Where the tried design starts and ends, and its name: the builder's marks over it, never the site's. */}
-              <div aria-hidden="true" style={TRIAL_EDGE}>
-                <span style={TRIAL_TAG}>{name}</span>
-              </div>
+              <Edge name={name} />
             </div>
           );
         }
         const load = sectionLoaders[entry.slug];
         const count = (seen.get(entry.slug) ?? 0) + 1;
         seen.set(entry.slug, count);
+        if (varied?.has(entry.slug) === true) {
+          // In the section's own wrapper, so its anchor and what the site's styles say of it hold.
+          const first = entry.id === firstVaried;
+          return (
+            <div key={entry.id} id={count === 1 ? entry.slug : `${entry.slug}-${count}`} className="relative scroll-mt-24" data-section-id={first ? TRIAL : entry.id} data-section-slug={entry.slug}>
+              <KeepSection id={entry.id}>
+                <LoadPart load={loadDesign} slug={entry.slug} />
+              </KeepSection>
+              <Edge name={first ? name : undefined} />
+            </div>
+          );
+        }
         return (
           <div key={entry.id} id={count === 1 ? entry.slug : `${entry.slug}-${count}`} className="scroll-mt-24" data-section-id={entry.id} data-section-slug={entry.slug}>
             {load !== undefined && (
               <KeepSection id={entry.id}>
-                <Load load={load as () => Promise<{ readonly default: ComponentType<Record<string, unknown>> }>} props={{}} />
+                <Load load={load as () => Promise<Loaded>} props={{}} />
               </KeepSection>
             )}
           </div>

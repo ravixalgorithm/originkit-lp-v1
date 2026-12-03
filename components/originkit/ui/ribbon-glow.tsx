@@ -378,7 +378,9 @@ export default function RibbonGlow(props: RibbonGlowProps) {
         }
         const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, depth: false, stencil: false })
         if (!gl || gl.isContextLost()) {
-            setLost(true)
+            // a context this canvas gave back on an earlier unmount stays lost: start on a new canvas
+            if (gl && gen < 2) setGen((g) => g + 1)
+            else setLost(true)
             return unlisten
         }
         const field = link(gl, FIELD_SRC, "field")
@@ -387,6 +389,7 @@ export default function RibbonGlow(props: RibbonGlowProps) {
             setLost(true)
             return unlisten
         }
+        setLost(false)
         const uf = locations(gl, field, ["uRes", "uTime", "uC1", "uC2", "uSize", "uAngle", "uMouse", "uOn", "uReach", "uVel"])
         const un = locations(gl, finish, ["uField", "uRes", "uTime", "uBg", "uPaper"])
         const vao = gl.createVertexArray()
@@ -404,8 +407,6 @@ export default function RibbonGlow(props: RibbonGlowProps) {
         let last = -1
         let clock = 0
 
-        // A phone's screen (touch, 3x) draws the soft field at 1x: the same look for a ninth of the pixels.
-        const maxDpr = window.matchMedia?.("(pointer: coarse)").matches ? 1 : MAX_DPR
         const render = (now: number) => {
             raf = requestAnimationFrame(render)
             const dt = last < 0 ? 0 : clampN((now - last) / 1000, 0, 0.05)
@@ -413,7 +414,7 @@ export default function RibbonGlow(props: RibbonGlowProps) {
             const v = vRef.current
             clock = (clock + dt * v.speed) % 3600
 
-            const dpr = Math.min(window.devicePixelRatio || 1, maxDpr)
+            const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR)
             const cw = canvas.clientWidth || 1200
             const ch = canvas.clientHeight || 800
             const bw = Math.max(1, Math.round(cw * dpr))

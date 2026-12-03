@@ -1,0 +1,10 @@
+.os-sweep .wc-bg:where([data-originkit-take="n_7r798kouso"] *){opacity:1!important}
+.os-sweep .wc-bg:where([data-originkit-take="n_7r798kouso"] *)::after{display:none}
+.os-sweep-bg:where([data-originkit-take="n_7r798kouso"] *){position:absolute;inset:0;overflow:hidden;background:var(--bg)}
+.os-sweep-bg:where([data-originkit-take="n_7r798kouso"] *)::before{content:"";position:absolute;left:-60%;top:-60%;width:220%;height:220%;
+  background:linear-gradient(45deg,transparent 34%,rgba(253,90,30,.16) 42%,rgba(253,110,35,.42) 48%,rgba(255,173,47,.34) 52%,rgba(255,173,47,.1) 58%,transparent 66%);
+  filter:blur(40px);animation:os-sweep-drift 22s var(--ease) infinite alternate;will-change:transform}
+.os-sweep-bg:where([data-originkit-take="n_7r798kouso"] *)::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(120% 90% at 50% 50%,transparent 45%,rgba(0,0,0,.55) 100%)}
+@keyframes os-sweep-drift{from{transform:translate(-8%,8%)}to{transform:translate(8%,-8%)}}
+@media (max-width:640px){.os-sweep-bg:where([data-originkit-take="n_7r798kouso"] *)::before{filter:blur(28px)}}

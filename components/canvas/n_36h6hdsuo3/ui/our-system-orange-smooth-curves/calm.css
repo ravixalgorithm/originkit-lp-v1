@@ -1,0 +1,3 @@
+.osc-calm-wrap .wc-bg:where([data-originkit-take="n_36h6hdsuo3"] *) { opacity: 1 !important; }
+.osc-calm-wrap .wc-bg:where([data-originkit-take="n_36h6hdsuo3"] *)::after { display: none; }
+.osc-calm:where([data-originkit-take="n_36h6hdsuo3"] *) { position: absolute; inset: 0; overflow: hidden; }

@@ -2,6 +2,7 @@
 
 import { Fragment, useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import dynamic from "next/dynamic";
+import { usePathname } from "next/navigation";
 // The WebGL light loads after the first paint, off the headline's critical path.
 const LightBloom = dynamic(() => import("@/components/originkit/ui/light-bloom"), { ssr: false });
 import AppWindow from "@/components/originkit/ui/inbox-hero/app-window";
@@ -41,8 +42,15 @@ const css = `
   .ih>.nav li,.ih>.nav:not(.dl) li{transition:opacity .2s ease,visibility 0s}
   .ih>.nav:not(.dl) li:last-child{transform:none}
 }
-.ih-menu{display:none;margin-left:auto;width:38px;height:38px;border:1px solid #fff;border-radius:var(--r-btn);background:rgba(255,255,255,.04);color:var(--ink);cursor:pointer;place-items:center}
-.ih-menu svg{width:18px;height:18px}
+.ih-menu{display:none;position:relative;margin-left:auto;margin-right:-10px;width:44px;height:44px;border:0;border-radius:999px;background:none;color:#fff;cursor:pointer;transition:background .2s}
+@media (hover:hover){.ih-menu:hover{background:rgba(255,255,255,.08)}}
+.ih-menu:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.ih-menu i{position:absolute;right:11px;top:calc(50% - .8px);height:1.6px;border-radius:2px;background:currentColor;transition:transform .3s cubic-bezier(.33,1,.68,1),width .3s cubic-bezier(.33,1,.68,1)}
+.ih-menu i:first-child{width:22px;transform:translateY(-4px)}
+.ih-menu i:last-child{width:14px;transform:translateY(4px)}
+.ih-menu[aria-expanded="true"] i:first-child{width:20px;transform:rotate(45deg)}
+.ih-menu[aria-expanded="true"] i:last-child{width:20px;transform:rotate(-45deg)}
+@media (prefers-reduced-motion:reduce){.ih-menu i{transition:none}}
 @media (max-width:900px){
   .ih-menu{display:grid}
   .ih>.nav ul{display:flex;position:absolute;left:0;right:0;top:64px;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:8px var(--gut) 20px;background:var(--bg);box-shadow:0 30px 60px -20px rgba(0,0,0,.8);border-bottom:1px solid var(--line);font-size:17px}
@@ -50,8 +58,42 @@ const css = `
   .ih>.nav ul li:last-child a{display:flex;border:0;margin-top:16px;padding:0;justify-content:center;height:46px}
   .ih>.nav:not(.open) ul{display:none}
 }
+.ih-ml,.ih-ar{display:none}
+/* phones: the floating pill. A dark glass capsule 12px off the edges, so the orange flame sits on
+   near-black; a quiet "Menu" on the right; the links open in a matching dark card under it. */
+@media (max-width:900px){
+  .ih>.nav{top:12px;left:12px;right:12px;border-radius:999px;background:rgba(11,10,9,.8);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);
+    border:1px solid rgba(255,255,255,.1);box-shadow:0 18px 40px -18px rgba(0,0,0,.85),0 2px 8px -2px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06)}
+  .ih>.nav .wrap{max-width:none;height:52px;padding:0 6px 0 16px;gap:12px}
+  .ih>.nav .brand{gap:9px;font-size:16px;letter-spacing:-.015em;color:#fff}
+  .ih>.nav .brand img{width:22px;height:auto;filter:drop-shadow(0 0 8px rgba(253,90,30,.35))}
+  .ih-menu{display:inline-flex;align-items:center;gap:10px;width:auto;height:40px;margin-right:0;padding:0 15px 0 16px;background:rgba(255,255,255,.06);font:500 13px/1 var(--sans);letter-spacing:.01em}
+  .ih-ml{display:inline}
+  .ih-ic{position:relative;width:16px;height:10px;flex:none}
+  .ih-menu i{right:0;height:1.5px;transform:none;transition:transform .3s cubic-bezier(.33,1,.68,1),width .3s cubic-bezier(.33,1,.68,1),top .3s cubic-bezier(.33,1,.68,1)}
+  .ih-menu i:first-child{top:1.5px;width:16px;transform:none}
+  .ih-menu i:last-child{top:7px;width:10px;transform:none}
+  .ih-menu[aria-expanded="true"] i{top:4.25px;width:14px}
+  .ih-menu[aria-expanded="true"] i:first-child{transform:rotate(45deg)}
+  .ih-menu[aria-expanded="true"] i:last-child{transform:rotate(-45deg)}
+  .ih>.nav ul{top:calc(100% + 8px);left:0;right:0;gap:2px;padding:8px;border:1px solid rgba(255,255,255,.1);border-radius:22px;
+    background:#0b0a09;-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);
+    box-shadow:0 30px 60px -20px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.06);font-size:15px}
+  .ih>.nav ul li a:not(.btn){display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border:0;border-radius:14px;color:#fff;text-shadow:none}
+  .ih>.nav ul li a:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+  .ih-ar{display:inline;color:var(--muted)}
+  .ih>.nav ul li:last-child{margin-top:6px;padding-top:8px;border-top:1px solid rgba(255,255,255,.08)}
+  .ih>.nav ul li:last-child a{margin-top:0;height:46px;border-radius:14px}
+}
+/* tablets: the menu card hangs from the right end of the pill instead of spanning it */
+@media (min-width:641px) and (max-width:900px){
+  .ih>.nav ul{left:auto;width:320px}
+}
 .ih-bg{position:absolute;inset:0;pointer-events:none;opacity:.75;
   -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 40%,transparent 75%);mask-image:linear-gradient(180deg,#000 0%,#000 40%,transparent 75%)}
+/* film grain over the light, like the footer's */
+.ih--grain .ih-bg::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.55;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:180px 180px}
 .ih-in{position:relative;padding-top:168px}
 .ih-top{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:end}
 .ih-tag{display:inline-flex;align-items:center;gap:8px;margin-bottom:24px;padding:7px 14px 7px 10px;border:1px solid rgba(255,255,255,.18);border-radius:999px;
@@ -129,6 +171,8 @@ const NOTE = "For Mac with Apple silicon";
 
 export default function InboxHero() {
   const [open, setOpen] = useState(false);
+  // the film grain shows on Home 2 only
+  const grain = /^\/home-2/.test(usePathname() ?? "");
   // the invite popup: mounted on the first Download click, then opened and closed
   const [invite, setInvite] = useState(false);
   const [inviteLoaded, setInviteLoaded] = useState(false);
@@ -165,8 +209,18 @@ export default function InboxHero() {
     return () => io.disconnect();
   }, []);
 
+  // The menu closes on Escape or a tap anywhere outside the nav.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    const onDown = (e: PointerEvent) => { if (navRef.current && !navRef.current.contains(e.target as Node)) setOpen(false); };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    return () => { document.removeEventListener("keydown", onKey); document.removeEventListener("pointerdown", onDown); };
+  }, [open]);
+
   return (
-    <section id="inbox" className="ih">
+    <section id="inbox" className={`ih${grain ? " ih--grain" : ""}`}>
       <style>{css}</style>
       <nav ref={navRef} className={`nav nv-a${open ? " open" : ""}${past ? " dl" : ""}`} aria-label="Main">
         <div className="wrap wide">
@@ -175,14 +229,13 @@ export default function InboxHero() {
             OriginKit
           </a>
           <button className="ih-menu" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-              {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 8h16M4 16h16" />}
-            </svg>
+            <span className="ih-ml" aria-hidden="true">{open ? "Close" : "Menu"}</span>
+            <span className="ih-ic" aria-hidden="true"><i /><i /></span>
           </button>
           <ul>
-            <li><a href="#wall-c-magnetic-letters" onClick={close}>Showcase</a></li>
-            <li><a href="#our-system-orange-smooth-curves" onClick={close}>Our system</a></li>
-            <li><a href="#join-silk" onClick={close}>Get started</a></li>
+            <li><a href="#wall-c-magnetic-letters" onClick={close}>Showcase<span className="ih-ar" aria-hidden="true">→</span></a></li>
+            <li><a href="#softer-more-dark" onClick={close}>Our system<span className="ih-ar" aria-hidden="true">→</span></a></li>
+            <li><a href="#join-silk" onClick={close}>Get started<span className="ih-ar" aria-hidden="true">→</span></a></li>
             <li><a className="btn" href="#join-silk" aria-haspopup="dialog" onClick={openInvite}>{apple}Download for Mac</a></li>
           </ul>
         </div>
@@ -197,6 +250,7 @@ export default function InboxHero() {
           accentColor="#ffcf8a"
           speed={110}
           shafts={{ drift: 100 }}
+          finish={{ grain: grain ? 100 : 12 }}
           style={{ position: "absolute", inset: 0, minWidth: 0, minHeight: 0 }}
         />
       </div>

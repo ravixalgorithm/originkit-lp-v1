@@ -86,6 +86,10 @@ ${COMET_KEYS}
 .wc-core::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:260%;height:260%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,transparent 30%,hsl(var(--h) 90% 58% / .2) 42%,hsl(var(--h) 90% 55% / .05) 65%,transparent);pointer-events:none}
 .wc-rim{position:absolute;inset:0;border-radius:24%;padding:6%;background:linear-gradient(160deg,hsl(var(--h) 40% 88% / .75),rgba(255,255,255,.12) 30%,rgba(255,255,255,.04) 60%,hsl(var(--h) 60% 70% / .4));box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 34px hsl(var(--h) 90% 60% / .35),0 40px 70px -24px #000}
 .wc-well{position:relative;display:grid;place-items:center;width:100%;height:100%;border-radius:20%;overflow:hidden;background:radial-gradient(110% 80% at 50% 0%,#2a2428 0%,#121014 45%,#0a0a0b 100%),#0a0a0b;box-shadow:inset 0 3px 12px rgba(0,0,0,.85),inset 0 0 0 1px rgba(255,255,255,.06)}
+/* the watermark is too big for the small tile on phones only */
+.wc-wm{white-space:nowrap}
+@media (max-width:900px){.wc-wm{font-size:8px!important;letter-spacing:.08em!important;bottom:9%!important}}
+@media (max-width:600px){.wc-wm{display:none}}
 .wc-well > svg{grid-area:1/1;width:44%;height:44%;overflow:visible}
 .wc-lg-a{stop-color:hsl(calc(var(--h) + 22) 100% 74%)}
 .wc-lg-b{stop-color:hsl(var(--h) 95% 58%)}
@@ -121,6 +125,7 @@ ${COMET_KEYS}
 .wc-g::after{content:"";position:absolute;inset:0;border-radius:10px;pointer-events:none;opacity:0;transition:opacity var(--t) var(--e);background:radial-gradient(100% 90% at 50% 110%,hsl(var(--c) 85% 60% / .85),hsl(var(--c) 80% 45% / .25) 70%,transparent)}
 .wc-i{position:relative;z-index:1;width:16px;height:16px;fill:none;stroke:rgba(236,236,240,.62);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:stroke var(--t) var(--e),filter var(--t) var(--e)}
 .wc-nm{min-width:0;font:450 13px/1.25 var(--sans);letter-spacing:-.005em;color:rgba(222,222,228,.72);transition:color var(--t) var(--e)}
+.wc-ds{display:none}
 .wc-nm small{margin-left:6px;font:400 9px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;border:1px dashed var(--line-2);border-radius:999px;padding:2px 5px;vertical-align:1px}
 .wc-n:hover .wc-nm{color:var(--ink)}
 .wc-n.on{--t:.1s;--e:cubic-bezier(.2,.8,.3,1);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 18px 36px -18px #000,0 0 34px -4px hsl(var(--c) 85% 60% / .6)}
@@ -181,6 +186,16 @@ ${COMET_KEYS}
   .wc-core{position:relative;left:auto;top:auto;width:150px;transform:none;margin-top:16px}
   .wc-nodes{display:grid;grid-template-columns:1fr;gap:10px;width:100%}
   .wc-n,.wc-n.a-r,.wc-n.a-l{position:relative;left:auto!important;top:auto!important;width:auto;transform:none}
+  /* phones: one calm, still list in a single glass panel, a hairline between rows */
+  .wc-nodes{gap:0;border:1px solid rgba(255,255,255,.1);border-radius:18px;overflow:hidden;background:rgba(10,9,8,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  .wc-n,.wc-n.on{align-items:flex-start;gap:14px;min-height:0;padding:16px 18px;white-space:normal;border:0;border-radius:0;background:none;box-shadow:none;cursor:default}
+  .wc-n + .wc-n{border-top:1px solid rgba(255,255,255,.07)}
+  .wc-n::before,.wc-n::after,.wc-g::after{display:none}
+  .wc-g{width:38px;height:38px;border-radius:11px;border:1px solid rgba(255,154,92,.24);background:rgba(255,128,64,.09);box-shadow:none}
+  .wc-i,.wc-n.on .wc-i{width:19px;height:19px;stroke:#ffb685;stroke-width:1.5;filter:none}
+  .wc-nm,.wc-n.on .wc-nm,.wc-n:hover .wc-nm{display:flex;flex-direction:column;gap:4px;padding-top:1px;font:500 16px/1.3 var(--sans);letter-spacing:-.01em;color:#f4f0ea}
+  .wc-n,.wc-n.on{align-items:center;padding:14px 18px}
+  .wc-nm,.wc-n.on .wc-nm,.wc-n:hover .wc-nm{padding-top:0}
   .wc-foot{flex-direction:column;align-items:center;gap:10px;margin:32px -18px 0;padding:20px 18px}
 }
 @media (prefers-reduced-motion:reduce){.wc-pl{display:none}.wc-hit .wc-rim,.wc-now p{animation:none}}
@@ -355,11 +370,12 @@ function EngineTag() {
 
 // mono: every card, line and signal lights in the OriginKit orange instead of its own colour
 // smooth: the lines bend in soft curves instead of sharp 45° corners
-export default function OurSystemWebC({ mono = false, smooth = false }: { mono?: boolean; smooth?: boolean } = {}) {
+export default function OurSystemWebC({ mono = false, smooth = false, bg, logoSrc }: { mono?: boolean; smooth?: boolean; bg?: ReactNode; logoSrc?: string } = {}) {
   const hues = mono ? HUES.map(() => 18) : HUES;
   const links = smooth ? LINKS_SMOOTH : LINKS;
   const [live, setLive] = useState(false);
   const [still, setStill] = useState(false);
+  const [small, setSmall] = useState(false);
   // The tag and headline rise in once, the first time the section shows, and never replay.
   const [shown, setShown] = useState(false);
   useEffect(() => { if (live) setShown(true); }, [live]);
@@ -410,8 +426,14 @@ export default function OurSystemWebC({ mono = false, smooth = false }: { mono?:
     io.observe(el);
     const unwatch = (window as any).originkitMotion?.watch(el, ({ active: a }: { active: boolean }) => { active = a; sync(); });
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setStill(true);
+    // on phones the list stays still: no cards lighting up in turn
+    const phone = window.matchMedia("(max-width:760px)");
+    const onPhone = () => setSmall(phone.matches);
+    onPhone();
+    phone.addEventListener("change", onPhone);
     const ts = timers.current;
     return () => {
+      phone.removeEventListener("change", onPhone);
       io.disconnect();
       unwatch?.();
       ts.forEach(clearTimeout);
@@ -421,7 +443,7 @@ export default function OurSystemWebC({ mono = false, smooth = false }: { mono?:
   // The traffic: single signals at uneven gaps, and now and then a burst of two to four from different
   // systems, timed so they land on the chip one right after another.
   useEffect(() => {
-    if (!live || still) return;
+    if (!live || still || small) return;
     let stop = false;
     let t = 0;
     const pick = (not: Set<number>) => {
@@ -448,7 +470,7 @@ export default function OurSystemWebC({ mono = false, smooth = false }: { mono?:
     return () => { stop = true; clearTimeout(t); };
     // sending is read only to avoid a busy card; the loop needn't restart when it changes
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [live, still, fire, later]);
+  }, [live, still, small, fire, later]);
 
   const inFlight = new Set(signals.map((s) => s.k));
   return (
@@ -466,8 +488,8 @@ export default function OurSystemWebC({ mono = false, smooth = false }: { mono?:
         </div>
 
         <div className="wc-stage">
-          <div className="wc-bg" aria-hidden="true">
-            {live && !still && (
+          <div className="wc-bg" aria-hidden="true" style={bg ? { opacity: 0.85 } : undefined}>
+            {bg ?? (live && !still && (
               <RibbonGlow
                 background="#080706"
                 color1="#FF9A4D"
@@ -478,7 +500,7 @@ export default function OurSystemWebC({ mono = false, smooth = false }: { mono?:
                 hover={0}
                 style={{ minWidth: 0, minHeight: 0 }}
               />
-            )}
+            ))}
           </div>
           <div className="wc-map">
             <svg className="wc-svg" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
@@ -513,7 +535,14 @@ export default function OurSystemWebC({ mono = false, smooth = false }: { mono?:
             <div className="wc-core">
               <div className="wc-rim">
                 <div className="wc-well">
-                  <Logo className="c" label="OriginKit engine" />
+                  {logoSrc ? (
+                    <img className="c" src={logoSrc} alt="OriginKit engine" width="26" height="25" style={{ gridArea: "1/1", width: "44%", height: "auto" }} />
+                  ) : (
+                    <Logo className="c" label="OriginKit engine" />
+                  )}
+                  <span className="wc-wm" aria-hidden="true" style={{ position: "absolute", left: 0, right: 0, bottom: "16%", textAlign: "center", font: "500 11px/1 var(--mono)", letterSpacing: ".14em", textTransform: "uppercase", color: "rgba(255,255,255,.22)", pointerEvents: "none" }}>
+                    OriginKit Systems
+                  </span>
                 </div>
               </div>
             </div>
@@ -525,11 +554,11 @@ export default function OurSystemWebC({ mono = false, smooth = false }: { mono?:
                   type="button"
                   className={`wc-n a-${SLOTS[k].a}${sending[k] ? " on" : ""}`}
                   style={{ left: `${(SLOTS[k].x / W) * 100}%`, top: `${(SLOTS[k].y / H) * 100}%`, "--c": hues[k] } as CSSProperties}
-                  onClick={() => !still && fire(k)}
+                  onClick={() => !still && !small && fire(k)}
                   title="Send a signal"
                 >
                   <span className="wc-g">{I(s.ic)}</span>
-                  <span className="wc-nm">{s.name}</span>
+                  <span className="wc-nm">{s.name}<span className="wc-ds">{s.made}</span></span>
                 </button>
               ))}
             </div>

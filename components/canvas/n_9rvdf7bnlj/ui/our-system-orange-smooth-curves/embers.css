@@ -1,0 +1,10 @@
+.os-embers .wc-bg:where([data-originkit-take="n_9rvdf7bnlj"] *){opacity:1!important}
+.os-embers .wc-bg:where([data-originkit-take="n_9rvdf7bnlj"] *)::after{display:none}
+.os-embers-bg:where([data-originkit-take="n_9rvdf7bnlj"] *){position:absolute;inset:0;overflow:hidden;background:var(--bg);pointer-events:none}
+.os-embers-bg span:where([data-originkit-take="n_9rvdf7bnlj"] *){position:absolute;border-radius:50%;filter:blur(60px);mix-blend-mode:screen;will-change:transform;animation:os-ember-drift var(--d,40s) ease-in-out infinite alternate}
+@keyframes os-ember-drift{
+  0%{transform:translate(0,0) scale(1) rotate(0deg)}
+  50%{transform:translate(var(--x1,3%),var(--y1,-4%)) scale(1.08) rotate(12deg)}
+  100%{transform:translate(var(--x2,-4%),var(--y2,3%)) scale(.94) rotate(-8deg)}
+}
+@media (max-width:767px){.os-embers-bg span:where([data-originkit-take="n_9rvdf7bnlj"] *){filter:blur(40px)}}

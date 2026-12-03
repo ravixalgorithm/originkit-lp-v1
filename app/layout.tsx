@@ -9,6 +9,7 @@ import { preload } from "react-dom";
 import site from "../site.json";
 import { OriginkitBridge } from "./originkit-bridge";
 import { MotionGate } from "./originkit-motion-gate";
+import { CALM_MOTION_CSS, calmMotion, googleTag, metaPixel, readSeoSite, siteDirection, siteLanguage } from "./originkit-seo";
 import { fontsHref } from "./theme.generated";
 import "./globals.css";
 import "./site.css";
@@ -16,12 +17,22 @@ import "./site.css";
 // OriginKit Builder manages this file: it loads the site theme's fonts (app/theme.generated.ts) for a site with no
 // stylesheets of its own, and the faces a publish self-hosted (site-meta.json's `fonts`); globals.css imports
 // app/theme.css, which puts the body on the theme's colours and font; site.css, after it, is the site's own stylesheet
-// (never rewritten by the builder), so what it says wins.
+// (never rewritten by the builder), so what it says wins. The site's language, direction and calm motion are its
+// Site settings (site.json's "settings", app/originkit-seo.ts), read per request.
 
 // The site's visits, for the builder's Analytics: public/originkit-analytics.js, which the app writes once the site is in
-// its database. Only a production build (a published site) loads it, so the preview is never counted.
+// its database. Only a production build (a published site) loads it, so the preview is never counted; none with Site
+// settings' visitor analytics off.
 const countsVisits =
-  process.env.NODE_ENV === "production" && existsSync(path.join(process.cwd(), "public", "originkit-analytics.js"));
+  process.env.NODE_ENV === "production" &&
+  existsSync(path.join(process.cwd(), "public", "originkit-analytics.js")) &&
+  readSeoSite().settings?.visits !== false;
+
+// Site settings' Google Analytics or Tag Manager and Meta Pixel, on a production build alone for the same reason. Each
+// ID is checked (originkit-seo.ts) before it's written into a script.
+const google = process.env.NODE_ENV === "production" ? googleTag(readSeoSite()) : undefined;
+const pixel = process.env.NODE_ENV === "production" ? metaPixel(readSeoSite()) : undefined;
+const tagManager = google?.startsWith("GTM-") === true;
 
 // A design system's runtime the site carries in public/taste/ (a build's design-taste-frontend): its page behaviour
 // (system.js) and motion layer, loaded once for every page, as its own pages load them.
@@ -104,19 +115,23 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { readonly children: ReactNode }) {
   const meta = siteMeta();
-  const { class: htmlClass, ...html } = meta.html;
+  // The language is siteLanguage()'s (Site settings, then site-meta.json's), so site-meta's lang isn't spread again.
+  const { class: htmlClass, lang: _lang, ...html } = meta.html;
   const { class: bodyClass, ...body } = meta.body;
   // The legacy theme's fonts are for a site that brings none of its own (an older project set in the theme's fonts): a
   // site with its own stylesheets sets its fonts in them, and the theme's would be one more render-blocking request.
   // ponytail: "has its own stylesheets" stands for "doesn't use the theme's fonts"; read the CSS if one turns up that does both.
-  const themeFonts = fontsHref !== "" && meta.stylesheets.length === 0 ? [fontsHref] : [];
+  // A string, not the one its module says: compared with "" as that, an exported site's build fails its type check.
+  const themeHref: string = fontsHref;
+  const themeFonts = themeHref !== "" && meta.stylesheets.length === 0 ? [themeHref] : [];
   const remote = [...themeFonts, ...meta.stylesheets];
   // The faces a publish self-hosted, fetched first. React's own preload: a <link rel="preload"> in the head is hoisted
   // and kept as well, so each one went out twice.
   for (const href of meta.fonts) preload(href, { as: "font", type: "font/woff2", crossOrigin: "" });
   return (
-    <html lang="en" className={htmlClass} {...html}>
+    <html lang={siteLanguage()} dir={siteDirection()} className={htmlClass} {...html}>
       <head>
+        {calmMotion() && <style id="originkit-calm-motion">{CALM_MOTION_CSS}</style>}
         {/* OriginKit Builder's motion gate (public/originkit-motion.js): before any of the page's own code, so every
             animation frame goes through it. It holds what's out of view and caps frames at 60fps. MotionGate also
             loads it on a page React draws on the client (after a section throws), where a script tag can't go. */}
@@ -131,7 +146,32 @@ export default function RootLayout({ children }: { readonly children: ReactNode 
         ))}
       </head>
       <body className={bodyClass === undefined ? "antialiased" : `antialiased ${bodyClass}`} {...body}>
+        {google !== undefined && tagManager && (
+          <noscript>
+            {/* Google's own snippet: a sandbox would stop it. */}
+            {/* oxlint-disable-next-line react/iframe-missing-sandbox */}
+            <iframe title="Google Tag Manager" src={`https://www.googletagmanager.com/ns.html?id=${google}`} height="0" width="0" style={{ display: "none", visibility: "hidden" }} />
+          </noscript>
+        )}
         {children}
+        {google !== undefined && tagManager && (
+          <Script id="originkit-google" strategy="afterInteractive">
+            {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({"gtm.start":new Date().getTime(),event:"gtm.js"});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src="https://www.googletagmanager.com/gtm.js?id="+i;f.parentNode.insertBefore(j,f)})(window,document,"script","dataLayer","${google}")`}
+          </Script>
+        )}
+        {google !== undefined && !tagManager && (
+          <Script id="originkit-google-tag" src={`https://www.googletagmanager.com/gtag/js?id=${google}`} strategy="afterInteractive" />
+        )}
+        {google !== undefined && !tagManager && (
+          <Script id="originkit-google" strategy="afterInteractive">
+            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","${google}")`}
+          </Script>
+        )}
+        {pixel !== undefined && (
+          <Script id="originkit-meta-pixel" strategy="afterInteractive">
+            {`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init","${pixel}");fbq("track","PageView")`}
+          </Script>
+        )}
         {countsVisits && <Script src="/originkit-analytics.js" strategy="afterInteractive" />}
         {meta.scripts.length > 0 && (
           <Script id="originkit-site-scripts" strategy="afterInteractive">
@@ -143,6 +183,8 @@ export default function RootLayout({ children }: { readonly children: ReactNode 
         ))}
         {/* OriginKit Builder's preview link: section picking, outlines and annotating. Dev server only. */}
         {process.env.NODE_ENV === "development" && <OriginkitBridge appName={site.name} />}
+        {/* OriginKit Builder's way back to the app, in a tab its Open in browser opened (public/originkit-back.js). Dev server only. */}
+        {process.env.NODE_ENV === "development" && <Script id="originkit-back" src="/originkit-back.js" strategy="afterInteractive" />}
       </body>
     </html>
   );

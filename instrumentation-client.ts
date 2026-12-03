@@ -12,6 +12,8 @@
 // In the frame Next's own overlay is hidden (its badge would sit on the founder's site and read as their bug): the
 // builder shows the count as its own pill, with Ask Claude to fix.
 
+import { startScreen } from "./app/originkit-screen";
+
 const overlayIssues = () => {
   // Next's dev overlay is a <nextjs-portal> with an open shadow root; its badge counts the page's issues.
   const root = document.querySelector("nextjs-portal")?.shadowRoot;
@@ -21,6 +23,10 @@ const overlayIssues = () => {
   return root.querySelector("[data-nextjs-dialog]") === null ? 0 : 1;
 };
 
+// A page Next answered with its not-found (an address the site has no page for) isn't broken: under `next dev` its
+// <main> (app/not-found.tsx's) is only drawn once the page's code runs, and a 404 of the site's own may have none.
+const notFound = () => document.querySelector('template[data-next-error-digest^="NEXT_HTTP_ERROR_FALLBACK;404"]') !== null;
+
 // An error's first line, as the builder shows it.
 const firstLine = (value: unknown) =>
   (value instanceof Error ? value.message : typeof value === "string" ? value : "").split("\n")[0]?.trim().slice(0, 300) ?? "";
@@ -29,6 +35,10 @@ if (process.env.NODE_ENV === "development" && window.parent !== window) {
   const hide = document.createElement("style");
   hide.textContent = "nextjs-portal{display:none!important}";
   document.head.append(hide);
+
+  // The screen the page is taken to be on (app/originkit-screen.ts), before any of it is drawn.
+  const native = (window as { originkitMotion?: { native?: Partial<Parameters<typeof startScreen>[0]> } }).originkitMotion?.native;
+  startScreen({ setInterval: native?.setInterval ?? window.setInterval.bind(window), setTimeout: native?.setTimeout ?? window.setTimeout.bind(window) });
 
   // The last error the page threw, rejected or logged: what Next's overlay counts. And each different one since the
   // page was last clean: Next counts a client section's error twice (the server render's copy, "Runtime Error", beside
@@ -56,7 +66,7 @@ if (process.env.NODE_ENV === "development" && window.parent !== window) {
   let hadCounted = false;
   const report = () => {
     const counted = overlayIssues();
-    const broken = document.readyState !== "loading" && document.querySelector("main") === null;
+    const broken = document.readyState !== "loading" && document.querySelector("main") === null && !notFound();
     // The overlay counts an error a moment after it's thrown, so what's remembered is forgotten only once the overlay
     // had counted and counts none again: not as the page's <main> comes back before the overlay has counted (a reload
     // onto a section that throws), which forgot the error just caught and left the count Next's and the error unnamed.

@@ -1,0 +1,16 @@
+.os-topglow .wc-bg:where([data-originkit-take="n_bek243o2t4"] *) { opacity: 1 !important; }
+.os-topglow .wc-bg:where([data-originkit-take="n_bek243o2t4"] *)::after { display: none; }
+.os-topglow-light:where([data-originkit-take="n_bek243o2t4"] *) {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(90% 65% at 50% -8%, rgba(253, 90, 30, 0.55) 0%, rgba(255, 173, 47, 0.22) 38%, rgba(0, 0, 0, 0) 72%),
+    linear-gradient(180deg, rgba(253, 90, 30, 0.14) 0%, rgba(10, 6, 4, 0.9) 48%, #050403 70%, var(--bg) 100%);
+}
+@media (max-width: 767px) {
+  .os-topglow-light:where([data-originkit-take="n_bek243o2t4"] *) {
+    background:
+      radial-gradient(140% 50% at 50% -6%, rgba(253, 90, 30, 0.5) 0%, rgba(255, 173, 47, 0.2) 40%, rgba(0, 0, 0, 0) 75%),
+      linear-gradient(180deg, rgba(253, 90, 30, 0.12) 0%, #050403 55%, var(--bg) 100%);
+  }
+}

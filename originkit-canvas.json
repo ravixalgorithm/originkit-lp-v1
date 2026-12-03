@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": 282,
+  "revision": 354,
   "boards": [
     {
       "id": "b_main",
@@ -43,7 +43,7 @@
       "x": 6028,
       "y": 2126,
       "width": 4104,
-      "height": 936,
+      "height": 1160,
       "order": -14,
       "name": "OriginKit motion"
     },
@@ -54,7 +54,7 @@
       "x": 6041,
       "y": 963,
       "width": 2724,
-      "height": 936,
+      "height": 1416,
       "order": -13,
       "name": "Wall headline options"
     },
@@ -65,7 +65,7 @@
       "x": 6028,
       "y": -226,
       "width": 15144,
-      "height": 936,
+      "height": 1540,
       "order": -12,
       "name": "Our system web options"
     },
@@ -85,9 +85,9 @@
       "id": "n_ao0xyebwos",
       "board": "b_main",
       "x": 0,
-      "y": 2576,
+      "y": 3600,
       "width": 4104,
-      "height": 936,
+      "height": 1352,
       "order": -3,
       "name": "Our system variations"
     },
@@ -96,9 +96,9 @@
       "id": "n_rrqvyu64i8",
       "board": "b_main",
       "x": 0,
-      "y": 1400,
+      "y": 2424,
       "width": 13764,
-      "height": 936,
+      "height": 1231,
       "order": -2,
       "name": "Hero variations"
     },
@@ -108,8 +108,8 @@
       "board": "b_main",
       "x": 0,
       "y": 0,
-      "width": 2702,
-      "height": 1160,
+      "width": 4149,
+      "height": 2264,
       "order": -1,
       "name": "Home page frames"
     },
@@ -143,10 +143,10 @@
       "_tag": "Group",
       "id": "n_1a1a8lyiel",
       "board": "b_main",
-      "x": 3296,
+      "x": 4249,
       "y": -89,
       "width": 6006,
-      "height": 980,
+      "height": 1149,
       "order": 1,
       "name": "Navbar options"
     },
@@ -154,7 +154,7 @@
       "_tag": "Frame",
       "id": "n_jffam0ghfx",
       "board": "b_main",
-      "x": 1412,
+      "x": 2882,
       "y": 104,
       "width": 768,
       "height": 1024,
@@ -193,7 +193,7 @@
       "_tag": "Frame",
       "id": "n_vckpjgzb8f",
       "board": "b_main",
-      "x": 2257,
+      "x": 3727,
       "y": 105,
       "width": 390,
       "height": 844,
@@ -207,9 +207,9 @@
       "id": "n_1bb9j5qj8f",
       "board": "b_main",
       "x": 32,
-      "y": 1504,
+      "y": 2528,
       "width": 1280,
-      "height": 800,
+      "height": 972,
       "order": 3,
       "name": "Hero · Light Bloom",
       "device": "desktop",
@@ -224,9 +224,9 @@
       "id": "n_25wecy1tfv",
       "board": "b_main",
       "x": 1412,
-      "y": 1504,
+      "y": 2528,
       "width": 1280,
-      "height": 800,
+      "height": 972,
       "order": 4,
       "name": "Hero · Ray Column",
       "device": "desktop",
@@ -241,9 +241,9 @@
       "id": "n_kf9ofs434j",
       "board": "b_main",
       "x": 2792,
-      "y": 1504,
+      "y": 2528,
       "width": 1280,
-      "height": 800,
+      "height": 972,
       "order": 5,
       "name": "Hero · Ribbon Glow",
       "device": "desktop",
@@ -258,9 +258,9 @@
       "id": "n_653jdb7vpk",
       "board": "b_main",
       "x": 4172,
-      "y": 1504,
+      "y": 2528,
       "width": 1280,
-      "height": 800,
+      "height": 972,
       "order": 6,
       "name": "Hero · Dot Matrix",
       "device": "desktop",
@@ -275,9 +275,9 @@
       "id": "n_vdh30dc5ah",
       "board": "b_main",
       "x": 5552,
-      "y": 1504,
+      "y": 2528,
       "width": 1280,
-      "height": 800,
+      "height": 972,
       "order": 7,
       "name": "Hero · Ember Horizon",
       "device": "desktop",
@@ -292,9 +292,9 @@
       "id": "n_gww609h6vh",
       "board": "b_main",
       "x": 6932,
-      "y": 1504,
+      "y": 2528,
       "width": 1280,
-      "height": 800,
+      "height": 972,
       "order": 8,
       "name": "Hero · Fluid Field",
       "device": "desktop",
@@ -309,9 +309,9 @@
       "id": "n_nxurwr482d",
       "board": "b_main",
       "x": 8312,
-      "y": 1504,
+      "y": 2528,
       "width": 1280,
-      "height": 800,
+      "height": 886,
       "order": 9,
       "name": "Hero · Lumenwave",
       "device": "desktop",
@@ -326,9 +326,9 @@
       "id": "n_qdwbzqfdz2",
       "board": "b_main",
       "x": 0,
-      "y": 3752,
+      "y": 4776,
       "width": 1280,
-      "height": 800,
+      "height": 5452,
       "order": 10,
       "name": "Image to Component process",
       "device": "desktop"
@@ -338,9 +338,9 @@
       "id": "n_qdlv5apdhp",
       "board": "b_main",
       "x": 9692,
-      "y": 1504,
+      "y": 2528,
       "width": 1280,
-      "height": 800,
+      "height": 1088,
       "order": 11,
       "name": "Hero · Dapple",
       "device": "desktop",
@@ -355,9 +355,9 @@
       "id": "n_c2g8uvugd7",
       "board": "b_main",
       "x": 11072,
-      "y": 1504,
+      "y": 2528,
       "width": 1280,
-      "height": 800,
+      "height": 1095,
       "order": 12,
       "name": "Hero · Hourglass",
       "device": "desktop",
@@ -372,9 +372,9 @@
       "id": "n_enogodyv3a",
       "board": "b_main",
       "x": 12452,
-      "y": 1504,
+      "y": 2528,
       "width": 1280,
-      "height": 800,
+      "height": 975,
       "order": 13,
       "name": "Hero · Split layout",
       "device": "desktop",
@@ -389,9 +389,9 @@
       "id": "n_nupeymdsfr",
       "board": "b_main",
       "x": 32,
-      "y": 2680,
+      "y": 3704,
       "width": 1280,
-      "height": 800,
+      "height": 1023,
       "order": 14,
       "name": "Our system: four stages",
       "device": "desktop",
@@ -406,9 +406,9 @@
       "id": "n_edhrq77cvp",
       "board": "b_main",
       "x": 1412,
-      "y": 2680,
+      "y": 3704,
       "width": 1280,
-      "height": 800,
+      "height": 2073,
       "order": 15,
       "name": "Our system: zigzag line",
       "device": "desktop",
@@ -423,9 +423,9 @@
       "id": "n_k1sf0nu0st",
       "board": "b_main",
       "x": 2792,
-      "y": 2680,
+      "y": 3704,
       "width": 1280,
-      "height": 800,
+      "height": 1216,
       "order": 16,
       "name": "Our system: big numbers",
       "device": "desktop",
@@ -442,7 +442,7 @@
       "x": 8820,
       "y": 2230,
       "width": 1280,
-      "height": 800,
+      "height": 944,
       "order": 18,
       "name": "Built with OriginKit · Ring",
       "device": "desktop",
@@ -459,7 +459,7 @@
       "x": 6060,
       "y": 2230,
       "width": 1280,
-      "height": 800,
+      "height": 1024,
       "order": 19,
       "name": "Built with OriginKit · Zoom in",
       "device": "desktop",
@@ -476,7 +476,7 @@
       "x": 7440,
       "y": 2230,
       "width": 1280,
-      "height": 800,
+      "height": 1024,
       "order": 20,
       "name": "Built with OriginKit · Zoom out",
       "device": "desktop",
@@ -493,7 +493,7 @@
       "x": 6073,
       "y": 1067,
       "width": 1280,
-      "height": 800,
+      "height": 1280,
       "order": 24,
       "name": "Wall · B2 Fluid fill",
       "device": "desktop",
@@ -510,7 +510,7 @@
       "x": 7453,
       "y": 1067,
       "width": 1280,
-      "height": 800,
+      "height": 1280,
       "order": 25,
       "name": "Wall · C Magnetic letters",
       "device": "desktop",
@@ -527,7 +527,7 @@
       "x": 7440,
       "y": -122,
       "width": 1280,
-      "height": 800,
+      "height": 1160,
       "order": 26,
       "name": "Our System section copy",
       "device": "desktop",
@@ -544,7 +544,7 @@
       "x": 10168,
       "y": 5214,
       "width": 1280,
-      "height": 800,
+      "height": 1067,
       "order": 27,
       "name": "Our Goal section copy",
       "device": "desktop",
@@ -561,7 +561,7 @@
       "x": 8820,
       "y": -122,
       "width": 1280,
-      "height": 800,
+      "height": 1348,
       "order": 28,
       "name": "Our system · Web A (orbit)",
       "device": "desktop",
@@ -595,7 +595,7 @@
       "x": 10200,
       "y": -122,
       "width": 1280,
-      "height": 800,
+      "height": 1356,
       "order": 30,
       "name": "Our system · Web C (circuit)",
       "device": "desktop",
@@ -612,7 +612,7 @@
       "x": 15720,
       "y": -122,
       "width": 1280,
-      "height": 800,
+      "height": 1404,
       "order": 31,
       "name": "Our system · Web D (steady current)",
       "device": "desktop",
@@ -629,7 +629,7 @@
       "x": 11580,
       "y": -122,
       "width": 1280,
-      "height": 800,
+      "height": 1404,
       "order": 32,
       "name": "Our system · Web E (converge)",
       "device": "desktop",
@@ -646,7 +646,7 @@
       "x": 12960,
       "y": -122,
       "width": 1280,
-      "height": 800,
+      "height": 1222,
       "order": 34,
       "name": "Our system · Web F (soft map)",
       "device": "desktop",
@@ -663,7 +663,7 @@
       "x": 6060,
       "y": -122,
       "width": 1280,
-      "height": 800,
+      "height": 1226,
       "order": 36,
       "name": "Our system · Web G (hero light)",
       "device": "desktop",
@@ -680,7 +680,7 @@
       "x": 14340,
       "y": -122,
       "width": 1280,
-      "height": 800,
+      "height": 1412,
       "order": 37,
       "name": "Our system · Web H (circuit board)",
       "device": "desktop",
@@ -697,7 +697,7 @@
       "x": 17100,
       "y": -122,
       "width": 1280,
-      "height": 800,
+      "height": 1356,
       "order": 38,
       "name": "Our system · Web C2 (outbound)",
       "device": "desktop",
@@ -731,7 +731,7 @@
       "x": 8860,
       "y": 5277,
       "width": 1280,
-      "height": 800,
+      "height": 1356,
       "order": 43,
       "name": "C2 bloom · A top",
       "device": "desktop",
@@ -886,7 +886,7 @@
       "x": 7408,
       "y": 5214,
       "width": 1280,
-      "height": 800,
+      "height": 1392,
       "order": 60,
       "name": "Our system orange · smooth curves",
       "device": "desktop",
@@ -954,7 +954,7 @@
       "x": 25380,
       "y": -1506,
       "width": 6986,
-      "height": 980,
+      "height": 1384,
       "order": 63,
       "name": "More hero versions"
     },
@@ -1033,7 +1033,7 @@
       "x": 28204,
       "y": -1402,
       "width": 1280,
-      "height": 800,
+      "height": 1248,
       "order": 69,
       "name": "Hero · Prompt first",
       "device": "desktop",
@@ -1050,7 +1050,7 @@
       "x": 29584,
       "y": -1402,
       "width": 1280,
-      "height": 800,
+      "height": 805,
       "order": 70,
       "name": "Hero · Window off the edge",
       "device": "desktop",
@@ -1084,7 +1084,7 @@
       "x": 31912,
       "y": -1506,
       "width": 4626,
-      "height": 980,
+      "height": 1123,
       "order": 72,
       "name": "Hero ideas · round 3"
     },
@@ -1129,7 +1129,7 @@
       "x": 32466,
       "y": -1402,
       "width": 1280,
-      "height": 800,
+      "height": 906,
       "order": 74,
       "name": "Hero · Click to change",
       "device": "desktop",
@@ -1146,7 +1146,7 @@
       "x": 33846,
       "y": -1402,
       "width": 1280,
-      "height": 800,
+      "height": 987,
       "order": 75,
       "name": "Hero · Fan of real sites",
       "device": "desktop",
@@ -1163,7 +1163,7 @@
       "x": 35226,
       "y": -1402,
       "width": 1280,
-      "height": 800,
+      "height": 867,
       "order": 76,
       "name": "Hero · Going live",
       "device": "desktop",
@@ -1282,10 +1282,10 @@
       "_tag": "Design",
       "id": "n_234e844xbz",
       "board": "b_main",
-      "x": 3850,
+      "x": 4803,
       "y": 15,
       "width": 1280,
-      "height": 800,
+      "height": 1013,
       "order": 84,
       "name": "Navbar A · floating pill",
       "device": "desktop",
@@ -1294,40 +1294,6 @@
         "instanceId": "5687049f-d1e4-4b9d-8c80-e8b1fcc4b7d6",
         "slug": "inbox-hero"
       }
-    },
-    {
-      "_tag": "Design",
-      "id": "n_zb1wf4tcv6",
-      "board": "b_main",
-      "x": 5188,
-      "y": 12,
-      "width": 1280,
-      "height": 800,
-      "order": 86,
-      "name": "Navbar F · ember-rim pill",
-      "device": "desktop",
-      "from": {
-        "_tag": "Design",
-        "id": "n_234e844xbz"
-      },
-      "backdrop": "site"
-    },
-    {
-      "_tag": "Design",
-      "id": "n_aj8mw3gprr",
-      "board": "b_main",
-      "x": 6584,
-      "y": 31,
-      "width": 1280,
-      "height": 800,
-      "order": 87,
-      "name": "Navbar F · ember-rim pill copy",
-      "device": "desktop",
-      "from": {
-        "_tag": "Design",
-        "id": "n_zb1wf4tcv6"
-      },
-      "backdrop": "site"
     },
     {
       "_tag": "Design",
@@ -1360,6 +1326,1763 @@
         "_tag": "Design",
         "id": "n_vn2niv2y6g"
       }
+    },
+    {
+      "_tag": "Design",
+      "id": "n_3kycr0inev",
+      "board": "b_main",
+      "x": 1744,
+      "y": 6006,
+      "width": 1280,
+      "height": 1350,
+      "order": 86,
+      "name": "Wall · C Magnetic letters copy",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "db958298-ef0c-4e10-8b99-a466f865765f",
+        "slug": "wall-c-magnetic-letters"
+      }
+    },
+    {
+      "_tag": "Design",
+      "id": "n_zb1wf4tcv6",
+      "board": "b_main",
+      "x": 6141,
+      "y": 12,
+      "width": 1280,
+      "height": 1013,
+      "order": 86,
+      "name": "Navbar F · ember-rim pill",
+      "device": "desktop",
+      "from": {
+        "_tag": "Design",
+        "id": "n_234e844xbz"
+      },
+      "backdrop": "site"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_aj8mw3gprr",
+      "board": "b_main",
+      "x": 7537,
+      "y": 31,
+      "width": 1280,
+      "height": 1013,
+      "order": 87,
+      "name": "Navbar F · ember-rim pill copy",
+      "device": "desktop",
+      "from": {
+        "_tag": "Design",
+        "id": "n_zb1wf4tcv6"
+      },
+      "backdrop": "site"
+    },
+    {
+      "_tag": "Frame",
+      "id": "n_6uqrsrl22u",
+      "board": "b_main",
+      "x": 13864,
+      "y": 3507,
+      "width": 1280,
+      "height": 800,
+      "order": 88,
+      "name": "Home 3 · Desktop",
+      "path": "/home-3",
+      "device": "desktop"
+    },
+    {
+      "_tag": "Group",
+      "id": "n_v9c0ejhli9",
+      "board": "b_main",
+      "x": 3092,
+      "y": 5902,
+      "width": 1344,
+      "height": 1626,
+      "order": 88,
+      "name": "Fire headline"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_chag6ggrc9",
+      "board": "b_main",
+      "x": 3124,
+      "y": 6006,
+      "width": 1280,
+      "height": 1350,
+      "order": 89,
+      "name": "Fire inside letters",
+      "device": "desktop",
+      "from": {
+        "_tag": "Design",
+        "id": "n_3kycr0inev"
+      },
+      "backdrop": "site"
+    },
+    {
+      "_tag": "Group",
+      "id": "n_ke3siz7b98",
+      "board": "b_main",
+      "x": 15212,
+      "y": 3403,
+      "width": 12384,
+      "height": 2628,
+      "order": 89,
+      "name": "Systems background versions"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_9rvdf7bnlj",
+      "board": "b_main",
+      "x": 15244,
+      "y": 3507,
+      "width": 1280,
+      "height": 1392,
+      "order": 90,
+      "name": "Scattered embers",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "75d8cfe4-8a45-408c-a3fa-b74a2b5b6f42",
+        "slug": "our-system-orange-smooth-curves"
+      },
+      "varies": [
+        {
+          "instanceId": "75d8cfe4-8a45-408c-a3fa-b74a2b5b6f42",
+          "slug": "our-system-orange-smooth-curves",
+          "base": "c7f08b58f003ba79387bd47f7106c704d01c12cd1fbfbf819d4f22f387891ca1"
+        }
+      ]
+    },
+    {
+      "_tag": "Design",
+      "id": "n_nq1zhslhqm",
+      "board": "b_main",
+      "x": 4536,
+      "y": 6006,
+      "width": 1280,
+      "height": 1013,
+      "order": 90,
+      "name": "Inbox Hero copy",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "5687049f-d1e4-4b9d-8c80-e8b1fcc4b7d6",
+        "slug": "inbox-hero"
+      }
+    },
+    {
+      "_tag": "Design",
+      "id": "n_bek243o2t4",
+      "board": "b_main",
+      "x": 16624,
+      "y": 3507,
+      "width": 1280,
+      "height": 1392,
+      "order": 91,
+      "name": "Top glow, dark floor",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "75d8cfe4-8a45-408c-a3fa-b74a2b5b6f42",
+        "slug": "our-system-orange-smooth-curves"
+      },
+      "varies": [
+        {
+          "instanceId": "75d8cfe4-8a45-408c-a3fa-b74a2b5b6f42",
+          "slug": "our-system-orange-smooth-curves",
+          "base": "c7f08b58f003ba79387bd47f7106c704d01c12cd1fbfbf819d4f22f387891ca1"
+        }
+      ]
+    },
+    {
+      "_tag": "Design",
+      "id": "n_tga2a0q3f6",
+      "board": "b_main",
+      "x": 15244,
+      "y": 4607,
+      "width": 1280,
+      "height": 1392,
+      "order": 92,
+      "name": "Edge light",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "75d8cfe4-8a45-408c-a3fa-b74a2b5b6f42",
+        "slug": "our-system-orange-smooth-curves"
+      },
+      "varies": [
+        {
+          "instanceId": "75d8cfe4-8a45-408c-a3fa-b74a2b5b6f42",
+          "slug": "our-system-orange-smooth-curves",
+          "base": "c7f08b58f003ba79387bd47f7106c704d01c12cd1fbfbf819d4f22f387891ca1"
+        }
+      ]
+    },
+    {
+      "_tag": "Design",
+      "id": "n_oncztap635",
+      "board": "b_main",
+      "x": 16624,
+      "y": 4607,
+      "width": 1280,
+      "height": 1392,
+      "order": 93,
+      "name": "Grain ember",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "75d8cfe4-8a45-408c-a3fa-b74a2b5b6f42",
+        "slug": "our-system-orange-smooth-curves"
+      },
+      "varies": [
+        {
+          "instanceId": "75d8cfe4-8a45-408c-a3fa-b74a2b5b6f42",
+          "slug": "our-system-orange-smooth-curves",
+          "base": "c7f08b58f003ba79387bd47f7106c704d01c12cd1fbfbf819d4f22f387891ca1"
+        }
+      ]
+    },
+    {
+      "_tag": "Design",
+      "id": "n_yp3u0unh7z",
+      "board": "b_main",
+      "x": 18004,
+      "y": 3507,
+      "width": 1280,
+      "height": 1392,
+      "order": 96,
+      "name": "Sunset gradient",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "75d8cfe4-8a45-408c-a3fa-b74a2b5b6f42",
+        "slug": "our-system-orange-smooth-curves"
+      },
+      "varies": [
+        {
+          "instanceId": "75d8cfe4-8a45-408c-a3fa-b74a2b5b6f42",
+          "slug": "our-system-orange-smooth-curves",
+          "base": "c7f08b58f003ba79387bd47f7106c704d01c12cd1fbfbf819d4f22f387891ca1"
+        }
+      ]
+    },
+    {
+      "_tag": "Design",
+      "id": "n_36h6hdsuo3",
+      "board": "b_main",
+      "x": 19384,
+      "y": 3507,
+      "width": 1280,
+      "height": 1392,
+      "order": 99,
+      "name": "Calmer dapple",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "75d8cfe4-8a45-408c-a3fa-b74a2b5b6f42",
+        "slug": "our-system-orange-smooth-curves"
+      },
+      "varies": [
+        {
+          "instanceId": "75d8cfe4-8a45-408c-a3fa-b74a2b5b6f42",
+          "slug": "our-system-orange-smooth-curves",
+          "base": "c7f08b58f003ba79387bd47f7106c704d01c12cd1fbfbf819d4f22f387891ca1"
+        }
+      ]
+    },
+    {
+      "_tag": "Design",
+      "id": "n_wwlbp8ebme",
+      "board": "b_main",
+      "x": 20764,
+      "y": 3507,
+      "width": 1280,
+      "height": 1392,
+      "order": 100,
+      "name": "Ember mist",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "75d8cfe4-8a45-408c-a3fa-b74a2b5b6f42",
+        "slug": "our-system-orange-smooth-curves"
+      },
+      "varies": [
+        {
+          "instanceId": "75d8cfe4-8a45-408c-a3fa-b74a2b5b6f42",
+          "slug": "our-system-orange-smooth-curves",
+          "base": "c7f08b58f003ba79387bd47f7106c704d01c12cd1fbfbf819d4f22f387891ca1"
+        }
+      ]
+    },
+    {
+      "_tag": "Design",
+      "id": "n_7r798kouso",
+      "board": "b_main",
+      "x": 19384,
+      "y": 4607,
+      "width": 1280,
+      "height": 1392,
+      "order": 101,
+      "name": "Diagonal sweep",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "75d8cfe4-8a45-408c-a3fa-b74a2b5b6f42",
+        "slug": "our-system-orange-smooth-curves"
+      },
+      "varies": [
+        {
+          "instanceId": "75d8cfe4-8a45-408c-a3fa-b74a2b5b6f42",
+          "slug": "our-system-orange-smooth-curves",
+          "base": "c7f08b58f003ba79387bd47f7106c704d01c12cd1fbfbf819d4f22f387891ca1"
+        }
+      ]
+    },
+    {
+      "_tag": "Design",
+      "id": "n_hlvy8z2bvf",
+      "board": "b_main",
+      "x": 20764,
+      "y": 4607,
+      "width": 1280,
+      "height": 1392,
+      "order": 102,
+      "name": "Radiant core",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "75d8cfe4-8a45-408c-a3fa-b74a2b5b6f42",
+        "slug": "our-system-orange-smooth-curves"
+      },
+      "varies": [
+        {
+          "instanceId": "75d8cfe4-8a45-408c-a3fa-b74a2b5b6f42",
+          "slug": "our-system-orange-smooth-curves",
+          "base": "c7f08b58f003ba79387bd47f7106c704d01c12cd1fbfbf819d4f22f387891ca1"
+        }
+      ]
+    },
+    {
+      "_tag": "Design",
+      "id": "n_4dff9czmq0",
+      "board": "b_main",
+      "x": 22144,
+      "y": 3507,
+      "width": 1280,
+      "height": 1392,
+      "order": 105,
+      "name": "Lava flow",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "75d8cfe4-8a45-408c-a3fa-b74a2b5b6f42",
+        "slug": "our-system-orange-smooth-curves"
+      },
+      "varies": [
+        {
+          "instanceId": "75d8cfe4-8a45-408c-a3fa-b74a2b5b6f42",
+          "slug": "our-system-orange-smooth-curves",
+          "base": "c7f08b58f003ba79387bd47f7106c704d01c12cd1fbfbf819d4f22f387891ca1"
+        }
+      ]
+    },
+    {
+      "_tag": "Design",
+      "id": "n_kfz8yo07s2",
+      "board": "b_main",
+      "x": 23524,
+      "y": 3507,
+      "width": 1280,
+      "height": 1392,
+      "order": 108,
+      "name": "Softer, more dark",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "75d8cfe4-8a45-408c-a3fa-b74a2b5b6f42",
+        "slug": "our-system-orange-smooth-curves"
+      },
+      "varies": [
+        {
+          "instanceId": "75d8cfe4-8a45-408c-a3fa-b74a2b5b6f42",
+          "slug": "our-system-orange-smooth-curves",
+          "base": "c7f08b58f003ba79387bd47f7106c704d01c12cd1fbfbf819d4f22f387891ca1"
+        }
+      ]
+    },
+    {
+      "_tag": "Design",
+      "id": "n_gt0qcssy4a",
+      "board": "b_main",
+      "x": 24904,
+      "y": 3507,
+      "width": 1280,
+      "height": 1392,
+      "order": 109,
+      "name": "Bigger patches",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "75d8cfe4-8a45-408c-a3fa-b74a2b5b6f42",
+        "slug": "our-system-orange-smooth-curves"
+      },
+      "varies": [
+        {
+          "instanceId": "75d8cfe4-8a45-408c-a3fa-b74a2b5b6f42",
+          "slug": "our-system-orange-smooth-curves",
+          "base": "c7f08b58f003ba79387bd47f7106c704d01c12cd1fbfbf819d4f22f387891ca1"
+        }
+      ]
+    },
+    {
+      "_tag": "Design",
+      "id": "n_x9j0j5mlai",
+      "board": "b_main",
+      "x": 23524,
+      "y": 4607,
+      "width": 1280,
+      "height": 1392,
+      "order": 110,
+      "name": "Slow & glowy",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "75d8cfe4-8a45-408c-a3fa-b74a2b5b6f42",
+        "slug": "our-system-orange-smooth-curves"
+      },
+      "varies": [
+        {
+          "instanceId": "75d8cfe4-8a45-408c-a3fa-b74a2b5b6f42",
+          "slug": "our-system-orange-smooth-curves",
+          "base": "c7f08b58f003ba79387bd47f7106c704d01c12cd1fbfbf819d4f22f387891ca1"
+        }
+      ]
+    },
+    {
+      "_tag": "Design",
+      "id": "n_ws7fpgqf7i",
+      "board": "b_main",
+      "x": 24904,
+      "y": 4607,
+      "width": 1280,
+      "height": 1392,
+      "order": 111,
+      "name": "Crisp contrast",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "75d8cfe4-8a45-408c-a3fa-b74a2b5b6f42",
+        "slug": "our-system-orange-smooth-curves"
+      },
+      "varies": [
+        {
+          "instanceId": "75d8cfe4-8a45-408c-a3fa-b74a2b5b6f42",
+          "slug": "our-system-orange-smooth-curves",
+          "base": "c7f08b58f003ba79387bd47f7106c704d01c12cd1fbfbf819d4f22f387891ca1"
+        }
+      ]
+    },
+    {
+      "_tag": "Group",
+      "id": "n_4xqf4g8rrs",
+      "board": "b_main",
+      "x": -32,
+      "y": 10364,
+      "width": 1344,
+      "height": 1149,
+      "order": 114,
+      "name": "Hero background explorations"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_qfh23yfkis",
+      "board": "b_main",
+      "x": 26284,
+      "y": 3507,
+      "width": 1280,
+      "height": 1392,
+      "order": 114,
+      "name": "Long streaks, less yellow",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "75d8cfe4-8a45-408c-a3fa-b74a2b5b6f42",
+        "slug": "our-system-orange-smooth-curves"
+      },
+      "varies": [
+        {
+          "instanceId": "75d8cfe4-8a45-408c-a3fa-b74a2b5b6f42",
+          "slug": "our-system-orange-smooth-curves",
+          "base": "c7f08b58f003ba79387bd47f7106c704d01c12cd1fbfbf819d4f22f387891ca1"
+        }
+      ]
+    },
+    {
+      "_tag": "Design",
+      "id": "n_6jp71yjauc",
+      "board": "b_main",
+      "x": 0,
+      "y": 10468,
+      "width": 1280,
+      "height": 1013,
+      "order": 115,
+      "name": "Triangle Halftone Hero",
+      "device": "desktop",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "5687049f-d1e4-4b9d-8c80-e8b1fcc4b7d6",
+        "slug": "inbox-hero"
+      }
+    },
+    {
+      "_tag": "Group",
+      "id": "n_u77pjhbskn",
+      "board": "b_main",
+      "x": 5884,
+      "y": 5902,
+      "width": 5484,
+      "height": 1289,
+      "order": 117,
+      "name": "Hero copy variations"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_vylfswvuag",
+      "board": "b_main",
+      "x": 5916,
+      "y": 6006,
+      "width": 1280,
+      "height": 1059,
+      "order": 118,
+      "name": "Switch the view",
+      "device": "desktop",
+      "from": {
+        "_tag": "Design",
+        "id": "n_nq1zhslhqm"
+      },
+      "backdrop": "site"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_o80yaslu0w",
+      "board": "b_main",
+      "x": 7296,
+      "y": 6006,
+      "width": 1280,
+      "height": 1013,
+      "order": 119,
+      "name": "Tabs beside the window",
+      "device": "desktop",
+      "from": {
+        "_tag": "Design",
+        "id": "n_nq1zhslhqm"
+      },
+      "backdrop": "site"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_dfzck0bxak",
+      "board": "b_main",
+      "x": 8676,
+      "y": 6006,
+      "width": 1280,
+      "height": 1013,
+      "order": 120,
+      "name": "Rail drives it",
+      "device": "desktop",
+      "from": {
+        "_tag": "Design",
+        "id": "n_nq1zhslhqm"
+      },
+      "backdrop": "site"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_2nnw66ag7f",
+      "board": "b_main",
+      "x": 10056,
+      "y": 6006,
+      "width": 1280,
+      "height": 1013,
+      "order": 123,
+      "name": "Rail with labels",
+      "device": "desktop",
+      "from": {
+        "_tag": "Design",
+        "id": "n_dfzck0bxak"
+      },
+      "backdrop": "site"
+    },
+    {
+      "_tag": "Design",
+      "id": "n_jfuy9efbe1",
+      "board": "b_main",
+      "x": 1412,
+      "y": 104,
+      "width": 390,
+      "height": 844,
+      "order": 126,
+      "name": "Dark glass bar",
+      "device": "mobile",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "5687049f-d1e4-4b9d-8c80-e8b1fcc4b7d6",
+        "slug": "inbox-hero"
+      },
+      "varies": [
+        {
+          "instanceId": "5687049f-d1e4-4b9d-8c80-e8b1fcc4b7d6",
+          "slug": "inbox-hero",
+          "base": "3d5e29f9e6e5524f5b8817cfd18389eee98fff47f76aac403804d0086f387e1c"
+        }
+      ]
+    },
+    {
+      "_tag": "Design",
+      "id": "n_cmurrp8gb7",
+      "board": "b_main",
+      "x": 1902,
+      "y": 104,
+      "width": 390,
+      "height": 844,
+      "order": 127,
+      "name": "Logo in a dark tile",
+      "device": "mobile",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "5687049f-d1e4-4b9d-8c80-e8b1fcc4b7d6",
+        "slug": "inbox-hero"
+      },
+      "varies": [
+        {
+          "instanceId": "5687049f-d1e4-4b9d-8c80-e8b1fcc4b7d6",
+          "slug": "inbox-hero",
+          "base": "3d5e29f9e6e5524f5b8817cfd18389eee98fff47f76aac403804d0086f387e1c"
+        }
+      ]
+    },
+    {
+      "_tag": "Design",
+      "id": "n_lod40iwwog",
+      "board": "b_main",
+      "x": 1412,
+      "y": 1248,
+      "width": 390,
+      "height": 844,
+      "order": 128,
+      "name": "Floating pill",
+      "device": "mobile",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "5687049f-d1e4-4b9d-8c80-e8b1fcc4b7d6",
+        "slug": "inbox-hero"
+      },
+      "varies": [
+        {
+          "instanceId": "5687049f-d1e4-4b9d-8c80-e8b1fcc4b7d6",
+          "slug": "inbox-hero",
+          "base": "3d5e29f9e6e5524f5b8817cfd18389eee98fff47f76aac403804d0086f387e1c"
+        }
+      ]
+    },
+    {
+      "_tag": "Design",
+      "id": "n_3ehfe1no17",
+      "board": "b_main",
+      "x": 1902,
+      "y": 1248,
+      "width": 390,
+      "height": 844,
+      "order": 129,
+      "name": "White logo, quiet bar",
+      "device": "mobile",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "5687049f-d1e4-4b9d-8c80-e8b1fcc4b7d6",
+        "slug": "inbox-hero"
+      },
+      "varies": [
+        {
+          "instanceId": "5687049f-d1e4-4b9d-8c80-e8b1fcc4b7d6",
+          "slug": "inbox-hero",
+          "base": "3d5e29f9e6e5524f5b8817cfd18389eee98fff47f76aac403804d0086f387e1c"
+        }
+      ]
+    },
+    {
+      "_tag": "Design",
+      "id": "n_0mb3j66ekr",
+      "board": "b_main",
+      "x": 2392,
+      "y": 104,
+      "width": 390,
+      "height": 844,
+      "order": 132,
+      "name": "Solid black, download in bar",
+      "device": "mobile",
+      "from": {
+        "_tag": "Section",
+        "instanceId": "5687049f-d1e4-4b9d-8c80-e8b1fcc4b7d6",
+        "slug": "inbox-hero"
+      },
+      "varies": [
+        {
+          "instanceId": "5687049f-d1e4-4b9d-8c80-e8b1fcc4b7d6",
+          "slug": "inbox-hero",
+          "base": "3d5e29f9e6e5524f5b8817cfd18389eee98fff47f76aac403804d0086f387e1c"
+        }
+      ]
+    }
+  ],
+  "rooms": [
+    {
+      "takes": [
+        "n_9rvdf7bnlj",
+        "n_bek243o2t4",
+        "n_tga2a0q3f6",
+        "n_oncztap635"
+      ],
+      "moved": []
+    },
+    {
+      "takes": [
+        "n_yp3u0unh7z"
+      ],
+      "moved": [
+        {
+          "id": "n_ke3siz7b98",
+          "from": {
+            "x": 15212,
+            "y": 2379,
+            "width": 2724,
+            "height": 2176
+          },
+          "to": {
+            "x": 15212,
+            "y": 2379,
+            "width": 4104,
+            "height": 2176
+          }
+        }
+      ]
+    },
+    {
+      "takes": [
+        "n_36h6hdsuo3",
+        "n_wwlbp8ebme",
+        "n_7r798kouso",
+        "n_hlvy8z2bvf"
+      ],
+      "moved": [
+        {
+          "id": "n_ke3siz7b98",
+          "from": {
+            "x": 15212,
+            "y": 2379,
+            "width": 4104,
+            "height": 2628
+          },
+          "to": {
+            "x": 15212,
+            "y": 2379,
+            "width": 6864,
+            "height": 2628
+          }
+        }
+      ]
+    },
+    {
+      "takes": [
+        "n_4dff9czmq0"
+      ],
+      "moved": [
+        {
+          "id": "n_ke3siz7b98",
+          "from": {
+            "x": 15212,
+            "y": 2379,
+            "width": 6864,
+            "height": 2628
+          },
+          "to": {
+            "x": 15212,
+            "y": 2379,
+            "width": 8244,
+            "height": 2628
+          }
+        }
+      ]
+    },
+    {
+      "takes": [
+        "n_kfz8yo07s2",
+        "n_gt0qcssy4a",
+        "n_x9j0j5mlai",
+        "n_ws7fpgqf7i"
+      ],
+      "moved": [
+        {
+          "id": "n_ke3siz7b98",
+          "from": {
+            "x": 15212,
+            "y": 2379,
+            "width": 8244,
+            "height": 2628
+          },
+          "to": {
+            "x": 15212,
+            "y": 2379,
+            "width": 11004,
+            "height": 2628
+          }
+        }
+      ]
+    },
+    {
+      "takes": [
+        "n_qfh23yfkis"
+      ],
+      "moved": [
+        {
+          "id": "n_ke3siz7b98",
+          "from": {
+            "x": 15212,
+            "y": 2379,
+            "width": 11004,
+            "height": 2628
+          },
+          "to": {
+            "x": 15212,
+            "y": 2379,
+            "width": 12384,
+            "height": 2628
+          }
+        }
+      ]
+    },
+    {
+      "takes": [
+        "n_chag6ggrc9"
+      ],
+      "moved": []
+    },
+    {
+      "takes": [
+        "n_vylfswvuag",
+        "n_o80yaslu0w",
+        "n_dfzck0bxak"
+      ],
+      "moved": []
+    },
+    {
+      "takes": [
+        "n_2nnw66ag7f"
+      ],
+      "moved": [
+        {
+          "id": "n_u77pjhbskn",
+          "from": {
+            "x": 5884,
+            "y": 4878,
+            "width": 4104,
+            "height": 1289
+          },
+          "to": {
+            "x": 5884,
+            "y": 4878,
+            "width": 5484,
+            "height": 1289
+          }
+        }
+      ]
+    },
+    {
+      "takes": [
+        "n_jfuy9efbe1",
+        "n_cmurrp8gb7",
+        "n_lod40iwwog",
+        "n_3ehfe1no17"
+      ],
+      "moved": [
+        {
+          "id": "n_ao0xyebwos",
+          "from": {
+            "x": 0,
+            "y": 2576,
+            "width": 4104,
+            "height": 1352
+          },
+          "to": {
+            "x": 0,
+            "y": 3600,
+            "width": 4104,
+            "height": 1352
+          }
+        },
+        {
+          "id": "n_rrqvyu64i8",
+          "from": {
+            "x": 0,
+            "y": 1400,
+            "width": 13764,
+            "height": 1231
+          },
+          "to": {
+            "x": 0,
+            "y": 2424,
+            "width": 13764,
+            "height": 1231
+          }
+        },
+        {
+          "id": "n_2lj1qb7ffs",
+          "from": {
+            "x": 0,
+            "y": 0,
+            "width": 2702,
+            "height": 1160
+          },
+          "to": {
+            "x": 0,
+            "y": 0,
+            "width": 3659,
+            "height": 2264
+          }
+        },
+        {
+          "id": "n_1a1a8lyiel",
+          "from": {
+            "x": 3296,
+            "y": -89,
+            "width": 6006,
+            "height": 1149
+          },
+          "to": {
+            "x": 3759,
+            "y": -89,
+            "width": 6006,
+            "height": 1149
+          }
+        },
+        {
+          "id": "n_jffam0ghfx",
+          "from": {
+            "x": 1412,
+            "y": 104,
+            "width": 768,
+            "height": 1024
+          },
+          "to": {
+            "x": 2392,
+            "y": 104,
+            "width": 768,
+            "height": 1024
+          }
+        },
+        {
+          "id": "n_vckpjgzb8f",
+          "from": {
+            "x": 2257,
+            "y": 105,
+            "width": 390,
+            "height": 844
+          },
+          "to": {
+            "x": 3237,
+            "y": 105,
+            "width": 390,
+            "height": 844
+          }
+        },
+        {
+          "id": "n_1bb9j5qj8f",
+          "from": {
+            "x": 32,
+            "y": 1504,
+            "width": 1280,
+            "height": 972
+          },
+          "to": {
+            "x": 32,
+            "y": 2528,
+            "width": 1280,
+            "height": 972
+          }
+        },
+        {
+          "id": "n_25wecy1tfv",
+          "from": {
+            "x": 1412,
+            "y": 1504,
+            "width": 1280,
+            "height": 972
+          },
+          "to": {
+            "x": 1412,
+            "y": 2528,
+            "width": 1280,
+            "height": 972
+          }
+        },
+        {
+          "id": "n_kf9ofs434j",
+          "from": {
+            "x": 2792,
+            "y": 1504,
+            "width": 1280,
+            "height": 972
+          },
+          "to": {
+            "x": 2792,
+            "y": 2528,
+            "width": 1280,
+            "height": 972
+          }
+        },
+        {
+          "id": "n_653jdb7vpk",
+          "from": {
+            "x": 4172,
+            "y": 1504,
+            "width": 1280,
+            "height": 972
+          },
+          "to": {
+            "x": 4172,
+            "y": 2528,
+            "width": 1280,
+            "height": 972
+          }
+        },
+        {
+          "id": "n_vdh30dc5ah",
+          "from": {
+            "x": 5552,
+            "y": 1504,
+            "width": 1280,
+            "height": 972
+          },
+          "to": {
+            "x": 5552,
+            "y": 2528,
+            "width": 1280,
+            "height": 972
+          }
+        },
+        {
+          "id": "n_gww609h6vh",
+          "from": {
+            "x": 6932,
+            "y": 1504,
+            "width": 1280,
+            "height": 972
+          },
+          "to": {
+            "x": 6932,
+            "y": 2528,
+            "width": 1280,
+            "height": 972
+          }
+        },
+        {
+          "id": "n_nxurwr482d",
+          "from": {
+            "x": 8312,
+            "y": 1504,
+            "width": 1280,
+            "height": 886
+          },
+          "to": {
+            "x": 8312,
+            "y": 2528,
+            "width": 1280,
+            "height": 886
+          }
+        },
+        {
+          "id": "n_qdwbzqfdz2",
+          "from": {
+            "x": 0,
+            "y": 3752,
+            "width": 1280,
+            "height": 5452
+          },
+          "to": {
+            "x": 0,
+            "y": 4776,
+            "width": 1280,
+            "height": 5452
+          }
+        },
+        {
+          "id": "n_qdlv5apdhp",
+          "from": {
+            "x": 9692,
+            "y": 1504,
+            "width": 1280,
+            "height": 1088
+          },
+          "to": {
+            "x": 9692,
+            "y": 2528,
+            "width": 1280,
+            "height": 1088
+          }
+        },
+        {
+          "id": "n_c2g8uvugd7",
+          "from": {
+            "x": 11072,
+            "y": 1504,
+            "width": 1280,
+            "height": 1095
+          },
+          "to": {
+            "x": 11072,
+            "y": 2528,
+            "width": 1280,
+            "height": 1095
+          }
+        },
+        {
+          "id": "n_enogodyv3a",
+          "from": {
+            "x": 12452,
+            "y": 1504,
+            "width": 1280,
+            "height": 975
+          },
+          "to": {
+            "x": 12452,
+            "y": 2528,
+            "width": 1280,
+            "height": 975
+          }
+        },
+        {
+          "id": "n_nupeymdsfr",
+          "from": {
+            "x": 32,
+            "y": 2680,
+            "width": 1280,
+            "height": 1023
+          },
+          "to": {
+            "x": 32,
+            "y": 3704,
+            "width": 1280,
+            "height": 1023
+          }
+        },
+        {
+          "id": "n_edhrq77cvp",
+          "from": {
+            "x": 1412,
+            "y": 2680,
+            "width": 1280,
+            "height": 2073
+          },
+          "to": {
+            "x": 1412,
+            "y": 3704,
+            "width": 1280,
+            "height": 2073
+          }
+        },
+        {
+          "id": "n_k1sf0nu0st",
+          "from": {
+            "x": 2792,
+            "y": 2680,
+            "width": 1280,
+            "height": 1216
+          },
+          "to": {
+            "x": 2792,
+            "y": 3704,
+            "width": 1280,
+            "height": 1216
+          }
+        },
+        {
+          "id": "n_234e844xbz",
+          "from": {
+            "x": 3850,
+            "y": 15,
+            "width": 1280,
+            "height": 1013
+          },
+          "to": {
+            "x": 4313,
+            "y": 15,
+            "width": 1280,
+            "height": 1013
+          }
+        },
+        {
+          "id": "n_3kycr0inev",
+          "from": {
+            "x": 1744,
+            "y": 4982,
+            "width": 1280,
+            "height": 1350
+          },
+          "to": {
+            "x": 1744,
+            "y": 6006,
+            "width": 1280,
+            "height": 1350
+          }
+        },
+        {
+          "id": "n_zb1wf4tcv6",
+          "from": {
+            "x": 5188,
+            "y": 12,
+            "width": 1280,
+            "height": 1013
+          },
+          "to": {
+            "x": 5651,
+            "y": 12,
+            "width": 1280,
+            "height": 1013
+          }
+        },
+        {
+          "id": "n_aj8mw3gprr",
+          "from": {
+            "x": 6584,
+            "y": 31,
+            "width": 1280,
+            "height": 1013
+          },
+          "to": {
+            "x": 7047,
+            "y": 31,
+            "width": 1280,
+            "height": 1013
+          }
+        },
+        {
+          "id": "n_6uqrsrl22u",
+          "from": {
+            "x": 13864,
+            "y": 2483,
+            "width": 1280,
+            "height": 800
+          },
+          "to": {
+            "x": 13864,
+            "y": 3507,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "id": "n_v9c0ejhli9",
+          "from": {
+            "x": 3092,
+            "y": 4878,
+            "width": 1344,
+            "height": 1626
+          },
+          "to": {
+            "x": 3092,
+            "y": 5902,
+            "width": 1344,
+            "height": 1626
+          }
+        },
+        {
+          "id": "n_chag6ggrc9",
+          "from": {
+            "x": 3124,
+            "y": 4982,
+            "width": 1280,
+            "height": 1350
+          },
+          "to": {
+            "x": 3124,
+            "y": 6006,
+            "width": 1280,
+            "height": 1350
+          }
+        },
+        {
+          "id": "n_ke3siz7b98",
+          "from": {
+            "x": 15212,
+            "y": 2379,
+            "width": 12384,
+            "height": 2628
+          },
+          "to": {
+            "x": 15212,
+            "y": 3403,
+            "width": 12384,
+            "height": 2628
+          }
+        },
+        {
+          "id": "n_9rvdf7bnlj",
+          "from": {
+            "x": 15244,
+            "y": 2483,
+            "width": 1280,
+            "height": 1392
+          },
+          "to": {
+            "x": 15244,
+            "y": 3507,
+            "width": 1280,
+            "height": 1392
+          }
+        },
+        {
+          "id": "n_nq1zhslhqm",
+          "from": {
+            "x": 4536,
+            "y": 4982,
+            "width": 1280,
+            "height": 1013
+          },
+          "to": {
+            "x": 4536,
+            "y": 6006,
+            "width": 1280,
+            "height": 1013
+          }
+        },
+        {
+          "id": "n_bek243o2t4",
+          "from": {
+            "x": 16624,
+            "y": 2483,
+            "width": 1280,
+            "height": 1392
+          },
+          "to": {
+            "x": 16624,
+            "y": 3507,
+            "width": 1280,
+            "height": 1392
+          }
+        },
+        {
+          "id": "n_tga2a0q3f6",
+          "from": {
+            "x": 15244,
+            "y": 3583,
+            "width": 1280,
+            "height": 1392
+          },
+          "to": {
+            "x": 15244,
+            "y": 4607,
+            "width": 1280,
+            "height": 1392
+          }
+        },
+        {
+          "id": "n_oncztap635",
+          "from": {
+            "x": 16624,
+            "y": 3583,
+            "width": 1280,
+            "height": 1392
+          },
+          "to": {
+            "x": 16624,
+            "y": 4607,
+            "width": 1280,
+            "height": 1392
+          }
+        },
+        {
+          "id": "n_yp3u0unh7z",
+          "from": {
+            "x": 18004,
+            "y": 2483,
+            "width": 1280,
+            "height": 1392
+          },
+          "to": {
+            "x": 18004,
+            "y": 3507,
+            "width": 1280,
+            "height": 1392
+          }
+        },
+        {
+          "id": "n_36h6hdsuo3",
+          "from": {
+            "x": 19384,
+            "y": 2483,
+            "width": 1280,
+            "height": 1392
+          },
+          "to": {
+            "x": 19384,
+            "y": 3507,
+            "width": 1280,
+            "height": 1392
+          }
+        },
+        {
+          "id": "n_wwlbp8ebme",
+          "from": {
+            "x": 20764,
+            "y": 2483,
+            "width": 1280,
+            "height": 1392
+          },
+          "to": {
+            "x": 20764,
+            "y": 3507,
+            "width": 1280,
+            "height": 1392
+          }
+        },
+        {
+          "id": "n_7r798kouso",
+          "from": {
+            "x": 19384,
+            "y": 3583,
+            "width": 1280,
+            "height": 1392
+          },
+          "to": {
+            "x": 19384,
+            "y": 4607,
+            "width": 1280,
+            "height": 1392
+          }
+        },
+        {
+          "id": "n_hlvy8z2bvf",
+          "from": {
+            "x": 20764,
+            "y": 3583,
+            "width": 1280,
+            "height": 1392
+          },
+          "to": {
+            "x": 20764,
+            "y": 4607,
+            "width": 1280,
+            "height": 1392
+          }
+        },
+        {
+          "id": "n_4dff9czmq0",
+          "from": {
+            "x": 22144,
+            "y": 2483,
+            "width": 1280,
+            "height": 1392
+          },
+          "to": {
+            "x": 22144,
+            "y": 3507,
+            "width": 1280,
+            "height": 1392
+          }
+        },
+        {
+          "id": "n_kfz8yo07s2",
+          "from": {
+            "x": 23524,
+            "y": 2483,
+            "width": 1280,
+            "height": 1392
+          },
+          "to": {
+            "x": 23524,
+            "y": 3507,
+            "width": 1280,
+            "height": 1392
+          }
+        },
+        {
+          "id": "n_gt0qcssy4a",
+          "from": {
+            "x": 24904,
+            "y": 2483,
+            "width": 1280,
+            "height": 1392
+          },
+          "to": {
+            "x": 24904,
+            "y": 3507,
+            "width": 1280,
+            "height": 1392
+          }
+        },
+        {
+          "id": "n_x9j0j5mlai",
+          "from": {
+            "x": 23524,
+            "y": 3583,
+            "width": 1280,
+            "height": 1392
+          },
+          "to": {
+            "x": 23524,
+            "y": 4607,
+            "width": 1280,
+            "height": 1392
+          }
+        },
+        {
+          "id": "n_ws7fpgqf7i",
+          "from": {
+            "x": 24904,
+            "y": 3583,
+            "width": 1280,
+            "height": 1392
+          },
+          "to": {
+            "x": 24904,
+            "y": 4607,
+            "width": 1280,
+            "height": 1392
+          }
+        },
+        {
+          "id": "n_4xqf4g8rrs",
+          "from": {
+            "x": -32,
+            "y": 9340,
+            "width": 1344,
+            "height": 1149
+          },
+          "to": {
+            "x": -32,
+            "y": 10364,
+            "width": 1344,
+            "height": 1149
+          }
+        },
+        {
+          "id": "n_qfh23yfkis",
+          "from": {
+            "x": 26284,
+            "y": 2483,
+            "width": 1280,
+            "height": 1392
+          },
+          "to": {
+            "x": 26284,
+            "y": 3507,
+            "width": 1280,
+            "height": 1392
+          }
+        },
+        {
+          "id": "n_6jp71yjauc",
+          "from": {
+            "x": 0,
+            "y": 9444,
+            "width": 1280,
+            "height": 1013
+          },
+          "to": {
+            "x": 0,
+            "y": 10468,
+            "width": 1280,
+            "height": 1013
+          }
+        },
+        {
+          "id": "n_u77pjhbskn",
+          "from": {
+            "x": 5884,
+            "y": 4878,
+            "width": 5484,
+            "height": 1289
+          },
+          "to": {
+            "x": 5884,
+            "y": 5902,
+            "width": 5484,
+            "height": 1289
+          }
+        },
+        {
+          "id": "n_vylfswvuag",
+          "from": {
+            "x": 5916,
+            "y": 4982,
+            "width": 1280,
+            "height": 1059
+          },
+          "to": {
+            "x": 5916,
+            "y": 6006,
+            "width": 1280,
+            "height": 1059
+          }
+        },
+        {
+          "id": "n_o80yaslu0w",
+          "from": {
+            "x": 7296,
+            "y": 4982,
+            "width": 1280,
+            "height": 1013
+          },
+          "to": {
+            "x": 7296,
+            "y": 6006,
+            "width": 1280,
+            "height": 1013
+          }
+        },
+        {
+          "id": "n_dfzck0bxak",
+          "from": {
+            "x": 8676,
+            "y": 4982,
+            "width": 1280,
+            "height": 1013
+          },
+          "to": {
+            "x": 8676,
+            "y": 6006,
+            "width": 1280,
+            "height": 1013
+          }
+        },
+        {
+          "id": "n_2nnw66ag7f",
+          "from": {
+            "x": 10056,
+            "y": 4982,
+            "width": 1280,
+            "height": 1013
+          },
+          "to": {
+            "x": 10056,
+            "y": 6006,
+            "width": 1280,
+            "height": 1013
+          }
+        }
+      ]
+    },
+    {
+      "takes": [
+        "n_0mb3j66ekr"
+      ],
+      "moved": [
+        {
+          "id": "n_2lj1qb7ffs",
+          "from": {
+            "x": 0,
+            "y": 0,
+            "width": 3659,
+            "height": 2264
+          },
+          "to": {
+            "x": 0,
+            "y": 0,
+            "width": 4149,
+            "height": 2264
+          }
+        },
+        {
+          "id": "n_1a1a8lyiel",
+          "from": {
+            "x": 3759,
+            "y": -89,
+            "width": 6006,
+            "height": 1149
+          },
+          "to": {
+            "x": 4249,
+            "y": -89,
+            "width": 6006,
+            "height": 1149
+          }
+        },
+        {
+          "id": "n_jffam0ghfx",
+          "from": {
+            "x": 2392,
+            "y": 104,
+            "width": 768,
+            "height": 1024
+          },
+          "to": {
+            "x": 2882,
+            "y": 104,
+            "width": 768,
+            "height": 1024
+          }
+        },
+        {
+          "id": "n_vckpjgzb8f",
+          "from": {
+            "x": 3237,
+            "y": 105,
+            "width": 390,
+            "height": 844
+          },
+          "to": {
+            "x": 3727,
+            "y": 105,
+            "width": 390,
+            "height": 844
+          }
+        },
+        {
+          "id": "n_234e844xbz",
+          "from": {
+            "x": 4313,
+            "y": 15,
+            "width": 1280,
+            "height": 1013
+          },
+          "to": {
+            "x": 4803,
+            "y": 15,
+            "width": 1280,
+            "height": 1013
+          }
+        },
+        {
+          "id": "n_zb1wf4tcv6",
+          "from": {
+            "x": 5651,
+            "y": 12,
+            "width": 1280,
+            "height": 1013
+          },
+          "to": {
+            "x": 6141,
+            "y": 12,
+            "width": 1280,
+            "height": 1013
+          }
+        },
+        {
+          "id": "n_aj8mw3gprr",
+          "from": {
+            "x": 7047,
+            "y": 31,
+            "width": 1280,
+            "height": 1013
+          },
+          "to": {
+            "x": 7537,
+            "y": 31,
+            "width": 1280,
+            "height": 1013
+          }
+        }
+      ]
     }
   ]
 }

@@ -6,7 +6,8 @@
 // more, and in Edit a picked text typed over in place, asks about areas of the page, and moves between the site's
 // pages. The builder manages this file.
 //
-// Builder → page: { source: "originkit-builder", type: "highlight", instanceId|null }
+// Builder → page: { source: "originkit-builder", type: "highlight", instanceId|null, also? } (also: more sections
+//                   outlined with it)
 //                 | { …, type: "navigate", path } (a page's path: "/", "/about")
 //                 | { …, type: "edit-mode", on, blocked, kind? } (blocked: { [instanceId]: why it can't be edited now };
 //                   kind "select" picks only, "edit" (the default) also types text over on a double-click or Enter)
@@ -25,23 +26,48 @@
 //                 | { …, type: "area-mode", on } (Ask about an area on: the capture's library and fonts load ahead)
 //                 | { …, type: "capture-area", id, rect, scale } (a PNG of the area drawn from the DOM, when the builder
 //                   can't capture its window: app/originkit-capture.ts, a stub without modern-screenshot)
-//                 | { …, type: "working", sections } (sections: { [instanceId]: what it says }: the sections a theme
-//                   match is restyling, veiled so a half-restyled one isn't taken for the result)
+//                 | { …, type: "working", sections, live? } (sections: { [instanceId]: what it says }: the sections a
+//                   theme match is restyling, veiled so a half-restyled one isn't taken for the result; those in live,
+//                   the ones Claude is writing, show as they're written with a ring and a corner tag instead)
 //                 | { …, type: "scroll-to", y } (after the builder reloaded the frame: where the page was)
 //                 | { …, type: "arrived", instanceIds, follow } (sections just put on the page: each is uncovered with a
 //                   short reveal once it renders; follow: Claude is building, so the page scrolls to it unless the visitor
-//                   scrolled in the last 4s)
-//                 | { …, type: "scroll-to-section", instanceId } (the builder's page plan: bring that section into view)
+//                   scrolled in the last 4s; while a build's blueprint is drawn, its section takes the blueprint's place)
+//                 | { …, type: "build-status", says, slug, done, scale } (a first build's copy: what Claude is doing now,
+//                   the section it's writing, whether the build ended, the frame's scale; the first one starts the
+//                   blueprint of app/originkit-build.ts over the page, which takes the arrivals from then on)
+//                 | { …, type: "claude-status", says, slug, about, done, scale } (a chat send changing the project's page:
+//                   what Claude is doing, the section it's writing now, else the one it's about or last wrote; Claude's cursor of app/originkit-build.ts shows each
+//                   part of the "working" live sections that changes, changing; done: the send ended)
+//                 | { …, type: "scroll-to-section", instanceId, bring?, follow? } (the builder's page plan and Layers: bring
+//                   that section into view; "show" only if it's out of it; follow: Claude is at work on it, so to the
+//                   middle of the screen when it's out of sight, unless the visitor scrolled in the last 4s)
 //                 | { …, type: "motion-replay", instanceId, remount } (the Motion panel's Replay: the section's entrance
 //                   again; remount when its motion is React's (motion's props), done by app/originkit-section.tsx)
 //                 | { …, type: "slow-motion", on } (the Motion panel's 0.25×: the page's animations at a quarter speed)
+//                 | { …, type: "layers-watch", on } (the builder's Layers: while on, "layers" now and as the page changes)
+//                 | { …, type: "layer-show", layers, bring } (the layers picked there, [{ instanceId, id }]: outlined, and
+//                   the last brought into view: "show" only if it's out of it, "centre" to the middle, "stay" not)
+//                 | { …, type: "layer-hover", instanceId|null, id? } (a row pointed at there: outlined, thin)
+//                 | { …, type: "layer-marks", hidden, locked } (its eye and lock, [{ instanceId, id? }], no id the whole
+//                   section: hidden isn't shown in this frame, locked can't be picked in it; the code is never changed)
+//                 | { …, type: "pick-layers", layers, bring } (layers picked there while a tool picks: they're its picks)
+//                 | { …, type: "draw", on, fresh?, now? } (a Canvas design being built: each save's new parts appear one
+//                   after another, answered by "drawing"; fresh: its frame is still empty, so the next change draws all;
+//                   now: all of them at once)
 //                 | { …, type: "motion-pause", paused, hold? } (no one is watching the preview: the page's frames, endless
 //                   animations and videos hold until it's false; public/originkit-motion.js, the page's motion gate,
 //                   which layout.tsx loads before the page's own code; hold, a Canvas frame's: its first seconds run a
 //                   frame a second at most before it freezes)
+//                 | { …, type: "screen", height } (how tall a screen the page takes its vh from, null the frame's own:
+//                   app/originkit-screen.ts listens, not this file)
 //                 | { …, type: "clear-selection" } (the builder used the selected text: the page's selection goes)
-//                 | { …, type: "replace-copy", text } (a rewrite picked for the selected words: written over them at once,
-//                   only the text nodes' data changed, so React keeps its nodes; the code's edit follows by HMR)
+//                 | { …, type: "replace-copy", text } (a rewrite tried on the selected words: written over them at once,
+//                   in place of the one tried before, only the text nodes' data changed, so React keeps its nodes;
+//                   "text-selected" says the rewrite's new rect, and again as the page scrolls; a press in the page puts
+//                   the words back, as clear-selection does)
+//                 | { …, type: "copy-untry" } (the builder let the popup go: the tried words put back)
+//                 | { …, type: "copy-keep" } (the tried rewrite is being written into the code: it stays on the page)
 //                 | { …, type: "copy-revert" } (the code couldn't take it: the words put back)
 //                 | { …, type: "copy-settle" } (the code took it: the nodes the section's re-render leaves alone
 //                   are put back, see watchCopy)
@@ -49,9 +75,13 @@
 //                   design: the Canvas design the page draws (/originkit-canvas/<id>), null on any other page, Next's 404
 //                   for a design the route doesn't know yet included)
 //                 | { …, type: "navigated", path } (a client navigation to another path: a link, or "navigate")
+//                 | { …, type: "drawing", design, marks } (the parts being drawn: { x, y, width, height, delay })
+//                 | { …, type: "design-size", design, width, height } (a Canvas design's page: how big what it draws is,
+//                   its scroll size in CSS px, on load and whenever it changes, settled for 400ms: the Canvas grows the
+//                   design's frame to show all of it)
 //                 | { …, type: "board-zoom", x, y, deltaY, deltaMode, pinch } (a Canvas frame's page, its address's
-//                   flag, only: a pinch or ⌘-scroll over it, which zooms the board around that point, in the page's
-//                   viewport px, never this page; a plain scroll still scrolls the page)
+//                   flag, or one a design is tried on, only: a pinch or ⌘-scroll over it, which zooms the board around
+//                   that point, in the page's viewport px, never this page; a plain scroll still scrolls the page)
 //                 | { …, type: "scrolled", y } (where the page is scrolled, after it settles; kept for a reload)
 //                 | { …, type: "in-view", instanceId } (the section under the line a third of the way down the
 //                   viewport, or the nearest one; null with none; sent on load and whenever it changes as the page
@@ -61,23 +91,29 @@
 //                   style the computed { fontSize, fontWeight, textAlign }; computed the inspector's computed values by
 //                   CSS property; parentable whether Select parent has a parent to go to; src the image's own, not
 //                   next/image's URL; motion its computed transition-* and animation-* values; others the other picks
-//                   of a Shift-click, in the order picked, each { instanceId, slug, tag, classes, text, src?, rect })
+//                   of a Shift-click, in the order picked, each { instanceId, slug, tag, classes, text, src?, rect }; layer each one's place under its section, as
+//                   "layers" has it)
 //                 | { …, type: "element-deselected" }
+//                 | { …, type: "picked-again" } (a plain click on what's picked already: the bar's field takes the keyboard)
+//                 | { …, type: "element-hovered", instanceId|null, layer? } (what the pointer is over while a tool picks)
 //                 | { …, type: "text-edit", instanceId, slug, tag, before, after, index, count } (a typed-over text, committed with
 //                   Enter or by leaving it, whitespace-normalised; Escape puts the old text back and sends nothing)
 //                 | { …, type: "edit-cancelled" } (Escape in edit mode, nothing being typed)
+//                 | { …, type: "typing-started" } (a picked text is being typed over: the keyboard is the page's)
 //                 | { …, type: "shift-down" } / { …, type: "shift-up" } (Shift pressed / let go in pick mode: the
 //                   builder's Select bar lets a Shift-click through to the page while Shift is held)
 //                 | { …, type: "area-info", id, instanceIds, scrollX, scrollY } (the answer to "area-query": the distinct
 //                   data-section-ids whose boxes the area overlaps, top first)
 //                 | { …, type: "area-shot", id, data } (the answer to "capture-area": a PNG data URL, or null)
-//                 | { …, type: "shortcut", name } (pressed in the page, not in a field, Figma's keys: "ask-area" for C, an
-//                   area; "palette" for ⌘K, its command menu; "toggle-sidebar" for ⌘B, its Files sidebar; "select" for V, its
+//                 | { …, type: "shortcut", name } (pressed in the page, not in a field, the builder's keys: "ask-area" for A, an
+//                   area; "palette" for ⌘K, its command menu; "toggle-sidebar" for ⌘B, its Files sidebar; "toggle-chat" for ⌥⌘B, its Claude panel; "database" for ⌘⇧B, its Database view; "select" for S, its
 //                   Select tool; "edit" for T, its Edit tool; "full-preview" for
 //                   ⌘\, its full preview; "undo" for ⌘Z, which puts the copy popup's last change back, else the project's Undo; "redo" for ⌘⇧Z, the project's Redo; "escape" for
 //                   Escape outside the Select tool, which leaves the full preview)
-//                 | { …, type: "area-drawn", rect } (a drag over the page while the Select tool is on: an area, in the
-//                   page's viewport px; the builder captures it and opens its prompt bar)
+//                 | { …, type: "layers", sections } (while watched: [{ instanceId, layers }], what each section is made of,
+//                   each layer { id: its place under the section, "0.2.1"; kind: "frame" | "stack" | "text" | "link" |
+//                   "image" | "component"; name; children? })
+//                 | { …, type: "pick-drag", on } (a drag in Select or Edit began or ended: the box that picks)
 //                 | { …, type: "text-selected", instanceId, slug, tag, text, before, prefix, suffix, index, count, rect }
 //                   (text selected in a section outside the Select tool, once the pointer or key lets go, and again as the
 //                   page scrolls: text the selection, whitespace-normalised; before the text it sits in (its one text node,
@@ -96,6 +132,7 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 
+import { type BuildPlayer, makeBuildPlayer, makeEditPlayer } from "./originkit-build";
 import { captureArea, prepareCapture } from "./originkit-capture";
 
 const SECTION = "[data-section-id]";
@@ -120,8 +157,15 @@ const nativeFrames = () =>
   motionGate()?.native ?? { request: (callback: FrameRequestCallback) => requestAnimationFrame(callback), cancel: (id: number) => cancelAnimationFrame(id) };
 const later = (callback: () => void, ms?: number) => (motionGate()?.native.setTimeout ?? window.setTimeout)(callback, ms);
 const cancelLater = (id: number) => (motionGate()?.native.clearTimeout ?? window.clearTimeout)(id);
-// A page path as site.json has them; anything else from the builder is ignored.
-const PAGE_PATH = /^\/([a-z0-9]+(-[a-z0-9]+)*)?$/;
+/** The timers and frames Claude's cursor (app/originkit-build.ts) runs on: the browser's, never the gate's. */
+const playerClock = {
+  later,
+  cancelLater,
+  frame: (callback: FrameRequestCallback) => nativeFrames().request(callback),
+  cancelFrame: (id: number) => nativeFrames().cancel(id),
+};
+// A page's path: one as site.json has them, or an imported codebase's ("/docs/intro"); anything else from the builder is ignored.
+const PAGE_PATH = /^\/(?:[\w.~%@-]+(?:\/[\w.~%@-]+)*)?$/;
 // Drawn over the founder's own colours, so it brings its own: an indigo line with a white-on-indigo tag.
 const LINE = "#6366f1";
 const BLOCKED_LINE = "#71717a";
@@ -158,11 +202,12 @@ const makeBox = (): Box => {
 };
 
 const place = (box: Box, element: Element | null, label: string, line: string = LINE) => {
-  if (element === null || !element.isConnected) {
+  const rect = element?.isConnected === true ? element.getBoundingClientRect() : undefined;
+  // Nothing to outline: no element, or one that takes no room (hidden).
+  if (element === null || rect === undefined || (rect.width === 0 && rect.height === 0)) {
     box.frame.style.display = "none";
     return;
   }
-  const rect = element.getBoundingClientRect();
   Object.assign(box.frame.style, {
     display: "block",
     left: `${rect.left}px`,
@@ -176,7 +221,71 @@ const place = (box: Box, element: Element | null, label: string, line: string = 
   box.tag.style.background = line;
 };
 
-type Veil = { readonly frame: HTMLDivElement; readonly pill: HTMLDivElement };
+// What Select and Edit have under the pointer: washed in the line's own colour, stronger at its left.
+const wash = (line: string) => `linear-gradient(100deg, ${line}5c, ${line}1a)`;
+/** The line's width: it's drawn outside the element, so it never lies on its words. */
+const LINE_PX = 2;
+/** How far a pick's number hangs out of its corner: half of its 18. */
+const BADGE_OUT = 9;
+/** Its tag's height and the space to it. */
+const TAG_ROOM = 22;
+
+/** An element's own corners, for a line round it: a button's or a picture's are followed, a square one's barely rounded. */
+const cornersOf = (element: Element) => {
+  const { borderTopLeftRadius, borderTopRightRadius, borderBottomRightRadius, borderBottomLeftRadius } = getComputedStyle(element);
+  return [borderTopLeftRadius, borderTopRightRadius, borderBottomRightRadius, borderBottomLeftRadius]
+    .map((corner) => (corner === "" || corner === "0px" ? "3px" : `calc(${corner.split(" ")[0]} + ${LINE_PX}px)`))
+    .join(" ");
+};
+
+/** Places the outline of a picked element round it, following its corners; at the page's edges it stays in view. */
+const placePick = (box: Box, element: Element | null, label: string, line: string) => {
+  place(box, element, label, line);
+  if (element === null || !element.isConnected) return;
+  const { left, top, right, bottom } = element.getBoundingClientRect();
+  const { clientWidth, clientHeight } = document.documentElement;
+  const x = Math.max(left - LINE_PX, Math.min(left, 0));
+  const y = Math.max(top - LINE_PX, Math.min(top, 0));
+  Object.assign(box.frame.style, {
+    left: `${x}px`,
+    top: `${y}px`,
+    width: `${Math.min(right + LINE_PX, Math.max(right, clientWidth)) - x}px`,
+    height: `${Math.min(bottom + LINE_PX, Math.max(bottom, clientHeight)) - y}px`,
+    borderRadius: cornersOf(element),
+  });
+  // A number is a round badge on the corner, clear of the words; at the page's edge, inside it.
+  Object.assign(box.tag.style, {
+    left: x >= BADGE_OUT ? `${-BADGE_OUT - LINE_PX}px` : "2px",
+    top: y >= BADGE_OUT ? `${-BADGE_OUT - LINE_PX}px` : "2px",
+    boxSizing: "border-box",
+    minWidth: "18px",
+    textAlign: "center",
+    borderRadius: "9px",
+  });
+};
+
+/**
+ * Places the highlight of the element under the pointer: a dotted edge round a wash, and its words, when it has any,
+ * outside it: over its right end, where a line above seldom reaches (its left when it's the narrower), else under it.
+ */
+const placeHover = (box: Box, element: Element | null, label: string, line: string) => {
+  placePick(box, element, label, line);
+  if (element === null || !element.isConnected) return;
+  box.frame.style.backgroundImage = wash(line);
+  if (label === "") return;
+  const { top, bottom, width } = element.getBoundingClientRect();
+  const over = top >= TAG_ROOM + LINE_PX;
+  const under = !over && bottom + TAG_ROOM + LINE_PX <= window.innerHeight;
+  const end = width > box.tag.offsetWidth;
+  Object.assign(box.tag.style, {
+    left: end ? "auto" : `${-LINE_PX}px`,
+    right: end ? (over || under ? `${-LINE_PX}px` : "4px") : "auto",
+    top: over ? `${-TAG_ROOM - LINE_PX}px` : under ? `calc(100% + ${LINE_PX + 4}px)` : "4px",
+    borderRadius: "4px",
+  });
+};
+
+type Veil = { readonly frame: HTMLDivElement; readonly sweep: HTMLDivElement; readonly pill: HTMLDivElement };
 
 const VEIL_STYLE_ID = "originkit-veil-style";
 // A press that moves this far is a drag (an area in the Select tool), not a click.
@@ -251,16 +360,34 @@ const makeVeil = (): Veil => {
   pill.append(dot, text);
   frame.append(sweep, pill);
   document.body.append(frame);
-  return { frame, pill };
+  return { frame, sweep, pill };
 };
 
-const placeVeil = (veil: Veil, element: Element | null, label: string) => {
+/**
+ * A veil's two looks: over a section being restyled, the wash, sweep and a big pill in its middle; round one Claude is
+ * writing (live), only a ring (dark and light, so it reads on any page) and the pill small in its top left corner, so
+ * the section is seen as it's built.
+ */
+const lookVeil = (veil: Veil, live: boolean) => {
+  if (veil.frame.hasAttribute("data-originkit-live") === live) return;
+  veil.frame.toggleAttribute("data-originkit-live", live);
+  Object.assign(veil.frame.style, {
+    background: live ? "transparent" : "rgba(128, 128, 128, 0.16)",
+    backdropFilter: live ? "none" : "blur(2px) saturate(0.6)",
+    boxShadow: live ? "inset 0 0 0 2px rgba(24, 24, 27, 0.7), inset 0 0 0 4px rgba(255, 255, 255, 0.7)" : "none",
+  });
+  veil.sweep.style.display = live ? "none" : "block";
+  Object.assign(veil.pill.style, live ? { left: "16px", transform: "none", padding: "6px 14px", font: "500 16px/20px ui-sans-serif, system-ui, sans-serif" } : { left: "50%", transform: "translateX(-50%)", padding: "10px 20px", font: "500 20px/24px ui-sans-serif, system-ui, sans-serif" });
+};
+
+const placeVeil = (veil: Veil, element: Element | null, label: string, live: boolean) => {
   if (element === null || !element.isConnected) {
     veil.frame.style.display = "none";
     return;
   }
   // Coming into sight (after its section's reveal, or once the section renders), it fades in.
   if (veil.frame.style.display === "none" && !reducedMotion()) veil.frame.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+  lookVeil(veil, live);
   const rect = element.getBoundingClientRect();
   Object.assign(veil.frame.style, {
     display: "block",
@@ -270,7 +397,8 @@ const placeVeil = (veil: Veil, element: Element | null, label: string) => {
     height: `${rect.height}px`,
   });
   // The pill stays in sight while the section scrolls past, within the section.
-  const top = Math.min(Math.max(24, 24 - rect.top), Math.max(24, rect.height - 68));
+  const inset = live ? 16 : 24;
+  const top = Math.min(Math.max(inset, inset - rect.top), Math.max(inset, rect.height - (live ? 52 : 68)));
   veil.pill.style.top = `${top}px`;
   const text = veil.pill.lastChild;
   if (text !== null && text.textContent !== label) text.textContent = label;
@@ -335,6 +463,114 @@ const post = (message: Record<string, unknown>) =>
   // The builder's own origin is file:// (opaque) in the app, so no target origin can name it; nothing here is secret.
   window.parent.postMessage({ source: "originkit-site", ...message }, "*");
 
+// A canvas design Claude is building ("draw"): as its file is saved, the parts that are new appear one after another and
+// the builder is told where, so it can outline them. Only animations: the page's markup and styles are never touched.
+const DRAWN_WHOLE = "img,svg,video,canvas,button,input,textarea,select,iframe";
+const MAX_PARTS = 40;
+// Each part waits while the builder's outline draws round it (the builder's PART_DRAW).
+const DRAW_LEAD_MS = 240;
+
+type Part = { readonly element: Element; readonly key: string };
+
+/** A design's visible parts, top down: pictures, controls and words whole; painted boxes, then what's inside them. */
+const partsOf = (design: Element): ReadonlyArray<Part> => {
+  const all = design.getBoundingClientRect();
+  const found: Array<Part> = [];
+  const walk = (element: Element) => {
+    if (found.length >= MAX_PARTS || element.tagName === "STYLE" || element.tagName === "SCRIPT") return;
+    const words = [...element.childNodes].some((node) => node.nodeType === Node.TEXT_NODE && (node.textContent ?? "").trim() !== "");
+    const whole = words || element.matches(DRAWN_WHOLE);
+    const style = whole ? null : window.getComputedStyle(element);
+    const painted =
+      style !== null && (style.backgroundImage !== "none" || style.backgroundColor !== "rgba(0, 0, 0, 0)" || Number.parseFloat(style.borderTopWidth) > 0);
+    const box = element.getBoundingClientRect();
+    // A box the design's own size is its ground: it shows with the frame.
+    if ((whole || (painted && box.width * box.height < all.width * all.height * 0.9)) && box.width > 1 && box.height > 1) {
+      const text = whole ? normalize(element.textContent ?? "") : "";
+      found.push({ element, key: [element.tagName, element.getAttribute("class"), element.getAttribute("src"), text].join("\n") });
+    }
+    if (!whole) for (const child of element.children) walk(child);
+  };
+  for (const child of design.children) walk(child);
+  return found;
+};
+
+const designRoot = () => document.querySelector("[data-canvas-design]");
+
+/** The parts that weren't there before, by how many of each there were; and what there is now. */
+const newParts = (parts: ReadonlyArray<Part>, seen: ReadonlyMap<string, number>) => {
+  const counted = new Map<string, number>();
+  const fresh = parts.filter((part) => {
+    const nth = (counted.get(part.key) ?? 0) + 1;
+    counted.set(part.key, nth);
+    return nth > (seen.get(part.key) ?? 0);
+  });
+  return { fresh, counted };
+};
+
+/** Uncovers the parts one after another, and tells the builder where each is and when. */
+const drawParts = (parts: ReadonlyArray<Part>, design: string): ReadonlyArray<Animation> => {
+  if (parts.length === 0) return [];
+  const animations: Array<Animation> = [];
+  const step = Math.min(240, Math.max(70, 3200 / parts.length));
+  const marks = parts.map((part, index) => {
+    const delay = Math.round(index * step);
+    const { x, y, width, height } = part.element.getBoundingClientRect();
+    if (!reducedMotion()) {
+      animations.push(
+        part.element.animate([{ opacity: 0, translate: "0 10px", filter: "blur(4px)", offset: 0 }], {
+          duration: 420,
+          delay: delay + DRAW_LEAD_MS,
+          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+          fill: "backwards",
+        }),
+      );
+    }
+    return { x, y, width, height, delay };
+  });
+  post({ type: "drawing", design, marks });
+  return animations;
+};
+
+/** Watches the design while it's built; `stop` ends it. */
+const watchDrawing = () => {
+  const first = designRoot();
+  let seen: ReadonlyMap<string, number> = newParts(first === null ? [] : partsOf(first), new Map()).counted;
+  let covered = false;
+  let timer = 0;
+  let playing: ReadonlyArray<Animation> = [];
+  const look = (everything: boolean) => {
+    const root = designRoot();
+    const id = root?.getAttribute("data-canvas-design");
+    if (root === null || root === undefined || id === null || id === undefined) return;
+    const parts = partsOf(root);
+    const { fresh, counted } = newParts(parts, seen);
+    seen = counted;
+    if (!everything && fresh.length === 0) return;
+    // The builder's frame was empty until now: all of it is new to whoever's watching.
+    playing = [...playing.filter((animation) => animation.playState !== "finished"), ...drawParts(everything || covered ? parts : fresh, id)];
+    covered = false;
+  };
+  const watch = new MutationObserver(() => {
+    cancelLater(timer);
+    timer = later(() => look(false), 150);
+  });
+  watch.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["class", "src"] });
+  return {
+    /** The builder's frame is still empty: the next change draws every part. */
+    cover: () => {
+      covered = true;
+    },
+    drawAll: () => look(true),
+    /** Everything shown at once (a paused frame's animations would otherwise keep parts hidden). */
+    stop: () => {
+      watch.disconnect();
+      cancelLater(timer);
+      for (const animation of playing) animation.finish();
+    },
+  };
+};
+
 const asRecord = (value: unknown): Record<string, unknown> =>
   typeof value === "object" && value !== null ? (value as Record<string, unknown>) : {};
 
@@ -350,6 +586,178 @@ const normalize = (text: string) => text.replace(/\s+/g, " ").trim();
 /** Text whose words are all its own (no child elements), so it can be typed over as plain text. */
 const isTextLeaf = (element: Element) => element.children.length === 0 && normalize(element.textContent ?? "") !== "";
 
+// The builder's Layers ("layers-watch"): what each section is made of, read from the page as a design tool names it.
+const MAX_LAYERS = 500;
+const MAX_LAYER_DEPTH = 8;
+const LAYER_NAME = 60;
+// A page that keeps changing (a ticker, a counter) is read this often at most.
+const LAYERS_EVERY_MS = 600;
+
+type LayerKind = "frame" | "stack" | "text" | "link" | "image" | "component";
+type Layer = { readonly id: string; readonly kind: LayerKind; readonly name: string; readonly children?: ReadonlyArray<Layer> };
+
+const PICTURES = "img,svg,video,canvas,picture,iframe";
+const INLINE_TEXT = "span,em,strong,b,i,u,br,wbr,mark,small,sup,sub,abbr,code";
+const UNLISTED = "script,style,template,noscript,source,track,br,[data-originkit-overlay],[data-originkit-kept]";
+const TAG_NAMES: Readonly<Record<string, string>> = {
+  header: "Header",
+  nav: "Navigation",
+  main: "Main",
+  aside: "Aside",
+  footer: "Footer",
+  section: "Section",
+  article: "Article",
+  form: "Form",
+  ul: "List",
+  ol: "List",
+  li: "Item",
+  figure: "Figure",
+  button: "Button",
+  table: "Table",
+  input: "Field",
+  textarea: "Field",
+  select: "Field",
+};
+// Names React gives what a framework or an animation library puts round an element: not the site's own components.
+const NOT_COMPONENTS = /^(Motion|Link|Image|Anonymous|ForwardRef|Fragment|Suspense|KeepSection|Slot|Primitive|Presence|AnimatePresence)|(Provider|Consumer|Context|Router|Boundary)$/;
+
+type Fiber = { readonly type?: unknown; readonly return?: Fiber | null };
+type ComponentType = { readonly displayName?: unknown; readonly name?: unknown; readonly render?: { readonly name?: unknown } } | null | undefined;
+
+/**
+ * The component of the site's that draws `element` as its own root, as React's development build knows it ("ProgressBar"
+ * → "Progress Bar"); none for a plain element, or one a server component drew (the browser never hears of those).
+ */
+const componentOf = (element: Element): string | undefined => {
+  const key = Object.keys(element).find((each) => each.startsWith("__reactFiber$"));
+  if (key === undefined) return undefined;
+  const host = (element as unknown as Record<string, Fiber | undefined>)[key];
+  for (let fiber = host?.return; fiber !== null && fiber !== undefined && typeof fiber.type !== "string"; fiber = fiber.return) {
+    const type = fiber.type as ComponentType;
+    const name = [type?.displayName, type?.name, type?.render?.name].find((each): each is string => typeof each === "string" && each !== "");
+    if (name !== undefined && /^[A-Z][A-Za-z0-9]*$/.test(name) && !NOT_COMPONENTS.test(name)) return name.replace(/([a-z0-9])([A-Z])/g, "$1 $2");
+  }
+  return undefined;
+};
+
+const isShown = (element: Element) => {
+  const style = window.getComputedStyle(element);
+  if (style.display === "none" || style.visibility === "hidden") return false;
+  if (style.display === "contents") return true;
+  const box = element.getBoundingClientRect();
+  return box.width > 0 || box.height > 0;
+};
+
+const layerWords = (element: Element) => normalize(element.textContent ?? "").slice(0, LAYER_NAME);
+const hasOwnText = (element: Element) => [...element.childNodes].some((node) => node.nodeType === Node.TEXT_NODE && normalize(node.textContent ?? "") !== "");
+
+/** An element that's its words: text, with nothing inside but what text is made of (a row of separate spans isn't). */
+const isWords = (element: Element) =>
+  !element.matches(PICTURES) &&
+  layerWords(element) !== "" &&
+  [...element.children].every((child) => child.matches(INLINE_TEXT)) &&
+  (hasOwnText(element) || element.children.length <= 1 || !/flex|grid/.test(window.getComputedStyle(element).display));
+
+const pictureName = (element: Element) => {
+  const said = element.getAttribute("alt") || element.getAttribute("aria-label") || element.querySelector(":scope > title")?.textContent;
+  if (said) return normalize(said).slice(0, LAYER_NAME);
+  if (element.matches("video")) return "Video";
+  if (element.matches("iframe")) return "Embed";
+  return element.matches("svg") && element.getBoundingClientRect().width <= 48 ? "Icon" : "Image";
+};
+
+/** The layers an element makes: itself, or, for a box that only wraps one thing, what's inside it. */
+const layersOf = (element: Element, id: string, depth: number, left: { count: number }): ReadonlyArray<Layer> => {
+  if (left.count <= 0 || element.matches(UNLISTED) || !isShown(element)) return [];
+  const listed = (kind: LayerKind, name: string, children: ReadonlyArray<Layer> = []): ReadonlyArray<Layer> => {
+    left.count -= 1;
+    return [{ id, kind, name, ...(children.length === 0 ? {} : { children }) }];
+  };
+  if (element.matches(PICTURES)) return listed("image", pictureName(element));
+  const component = componentOf(element);
+  const words = isWords(element);
+  const children = () => (words || depth >= MAX_LAYER_DEPTH ? [] : childLayers(element, id, depth + 1, left));
+  const label = element.getAttribute("aria-label") ?? undefined;
+  const tag = element.tagName.toLowerCase();
+  if (component !== undefined) return listed("component", component, children());
+  if (tag === "a") return listed("link", (words ? layerWords(element) : label) ?? "Link", children());
+  if (words) return listed("text", layerWords(element));
+  const inside = children();
+  const named = label ?? TAG_NAMES[tag];
+  if (named === undefined && !hasOwnText(element) && inside.length <= 1) return inside;
+  const stack = /flex|grid/.test(window.getComputedStyle(element).display);
+  return listed(stack ? "stack" : "frame", named ?? (stack ? "Stack" : "Frame"), inside);
+};
+
+const childLayers = (parent: Element, path: string, depth: number, left: { count: number }): ReadonlyArray<Layer> =>
+  [...parent.children].flatMap((child, index) => layersOf(child, path === "" ? String(index) : `${path}.${index}`, depth, left));
+
+/** What a section holds: inside the boxes that only wrap it all (the section's own root, a container). */
+const sectionLayers = (section: Element, left: { count: number }): ReadonlyArray<Layer> => {
+  let root = section;
+  let path = "";
+  for (;;) {
+    const shown = [...root.children].filter((child) => !child.matches(UNLISTED) && isShown(child));
+    const only = shown.length === 1 ? shown[0] : undefined;
+    if (only === undefined || only.matches(PICTURES) || only.matches("a") || isWords(only)) return childLayers(root, path, 1, left);
+    const index = [...root.children].indexOf(only);
+    path = path === "" ? String(index) : `${path}.${index}`;
+    root = only;
+  }
+};
+
+/** An element's place under its section, as a layer's id says it; none for the section itself. */
+const layerIdOf = (element: Element): string | undefined => {
+  const path: Array<number> = [];
+  for (let at: Element | null = element; at !== null && !at.matches(SECTION); at = at.parentElement) {
+    if (at.parentElement === null) return undefined;
+    path.unshift([...at.parentElement.children].indexOf(at));
+  }
+  return path.length === 0 || path.length > 64 ? undefined : path.join(".");
+};
+
+type Bring = "show" | "centre" | "stay";
+const bringOf = (value: unknown): Bring => (value === "show" || value === "stay" ? value : "centre");
+
+/** Whether enough of an element shows to find it: all of it, or a third of the view. */
+const inSight = (element: Element) => {
+  const { top, bottom, height } = element.getBoundingClientRect();
+  return Math.min(bottom, window.innerHeight) - Math.max(top, 0) >= Math.min(height, window.innerHeight / 3) - 1;
+};
+
+const bringIntoView = (element: Element | null | undefined, bring: Bring, block: "start" | "center") => {
+  if (element === null || element === undefined || bring === "stay" || (bring === "show" && inSight(element))) return;
+  element.scrollIntoView({ behavior: reducedMotion() ? "instant" : "smooth", block });
+};
+
+/** The layers a message names, as they come. */
+const layersIn = (value: unknown): ReadonlyArray<{ readonly instanceId: string; readonly id: string }> =>
+  (Array.isArray(value) ? value : []).slice(0, 200).flatMap((each: unknown) => {
+    const { instanceId, id } = asRecord(each);
+    return typeof instanceId === "string" && typeof id === "string" ? [{ instanceId, id }] : [];
+  });
+
+type Mark = { readonly instanceId: string; readonly id: string | undefined };
+
+/** The sections and layers the Layers' eye or lock names, as they come. */
+const marksIn = (value: unknown): ReadonlyArray<Mark> =>
+  (Array.isArray(value) ? value : []).slice(0, 500).flatMap((each: unknown) => {
+    const { instanceId, id } = asRecord(each);
+    if (typeof instanceId !== "string") return [];
+    return [{ instanceId, id: typeof id === "string" && /^\d+(\.\d+)*$/.test(id) ? id : undefined }];
+  });
+
+/** A mark's element by its place alone, so a page drawing itself again keeps it hidden. */
+const markSelector = ({ instanceId, id }: Mark) =>
+  [`[data-section-id="${CSS.escape(instanceId)}"]`, ...(id === undefined ? [] : id.split(".").map((index) => `:nth-child(${Number(index) + 1})`))].join(" > ");
+
+/** The element a layer's id names, walked down from its section. */
+const layerElement = (instanceId: string, id: string): Element | null =>
+  id.split(".").reduce<Element | null>(
+    (element, index) => element?.children[Number(index)] ?? null,
+    document.querySelector(`[data-section-id="${CSS.escape(instanceId)}"]`),
+  );
+
 type Pickable = HTMLElement | SVGElement;
 
 /**
@@ -362,6 +770,39 @@ const elementAt = (target: EventTarget | null): Pickable | null => {
   if (!(element instanceof HTMLElement || element instanceof SVGElement)) return null;
   if (element.matches(SECTION) || element.closest(SECTION) === null) return null;
   return element;
+};
+
+// What a drag in Select or Edit takes: each thing the sections show that the box touches (words, pictures, buttons and
+// fields), whole, never the boxes that only hold them. Words count where they are, not across their block's width.
+const DRAG_WHOLE = "a,button,input,textarea,select,label";
+const MAX_DRAG_PICKS = 30;
+type Area = { readonly left: number; readonly top: number; readonly right: number; readonly bottom: number };
+
+const touches = (area: Area, box: DOMRect) =>
+  box.width > 0 && box.height > 0 && box.left < area.right && box.right > area.left && box.top < area.bottom && box.bottom > area.top;
+
+const elementsIn = (area: Area): ReadonlyArray<Pickable> => {
+  const found: Array<Pickable> = [];
+  const walk = (element: Element) => {
+    if (found.length >= MAX_DRAG_PICKS || element.matches(UNLISTED) || !isShown(element)) return;
+    const whole = element.matches(PICTURES) || element.matches(DRAG_WHOLE);
+    if (!whole && !isWords(element)) {
+      for (const child of element.children) walk(child);
+      return;
+    }
+    let boxes: ReadonlyArray<DOMRect> = [element.getBoundingClientRect()];
+    if (!whole) {
+      const range = document.createRange();
+      range.selectNodeContents(element);
+      boxes = [...range.getClientRects()];
+    }
+    const pickable = elementAt(element);
+    if (pickable !== null && boxes.some((box) => touches(area, box))) found.push(pickable);
+  };
+  for (const section of document.querySelectorAll(SECTION)) {
+    if (touches(area, section.getBoundingClientRect())) for (const child of section.children) walk(child);
+  }
+  return found;
 };
 
 /** An image's src as the section's code has it: next/image serves `/_next/image?url=<src>&w=…`. */
@@ -464,7 +905,8 @@ const writeOver = (range: Range, text: string) => {
     const before = node.data;
     const after = before.slice(0, start) + (at === 0 ? `${lead}${text}${trail}` : "") + before.slice(end);
     node.data = after;
-    return { node, before, after };
+    // `from`–`to`: where the new words are in it.
+    return { node, before, after, from: start, to: after.length - (before.length - end) };
   });
 };
 
@@ -557,6 +999,7 @@ const selectedCopy = () => {
     message: {
       type: "text-selected",
       ...sectionOf(element),
+      ...sourceOf(element),
       tag: element.tagName.toLowerCase(),
       text,
       before,
@@ -567,6 +1010,15 @@ const selectedCopy = () => {
       rect: { x: box.x, y: box.y, width: box.width, height: box.height },
     },
   };
+};
+
+/**
+ * Where the code has an element, in a page of an imported codebase: apps/server/bridge/source.ts puts this here. A site of
+ * the app's has sections to say it.
+ */
+const sourceOf = (element: Element): { readonly from?: unknown } => {
+  const found = (window as { originkitSource?: (element: Element) => unknown }).originkitSource?.(element);
+  return found === undefined ? {} : { from: found };
 };
 
 const sectionOf = (element: Element) => {
@@ -623,12 +1075,24 @@ const briefOf = (element: Pickable) => {
   const rect = element.getBoundingClientRect();
   return {
     ...sectionOf(element),
+    ...sourceOf(element),
     tag: element.tagName.toLowerCase(),
     classes: [...element.classList],
     text: normalize(element.textContent ?? "").slice(0, 500),
     ...(element instanceof HTMLImageElement ? { src: sourceSrc(element) } : {}),
+    ...(layerIdOf(element) === undefined ? {} : { layer: layerIdOf(element) }),
     rect: { x: rect.x, y: rect.y, width: rect.width, height: rect.height },
   };
+};
+
+/** Each picked element's number, the same for as long as the element lives: the builder tells a new pick from the same one re-sent. */
+const pickIds = new WeakMap<Element, number>();
+let nextPickId = 1;
+const pickIdOf = (element: Element) => {
+  const known = pickIds.get(element);
+  if (known !== undefined) return known;
+  pickIds.set(element, nextPickId);
+  return nextPickId++;
 };
 
 /** The last pick in full (the Select bar sits by it, the inspector reads it), with the others in brief. */
@@ -637,6 +1101,7 @@ const describe = (element: Pickable, others: ReadonlyArray<Pickable>) => {
   return {
     type: "element-selected",
     ...briefOf(element),
+    pickId: pickIdOf(element),
     editable: element instanceof HTMLElement && isTextLeaf(element),
     style: {
       fontSize: Number.parseFloat(style.fontSize) || 16,
@@ -731,6 +1196,9 @@ const setSlowMotion = (on: boolean) => {
   slowRates.clear();
 };
 
+/** How soon after typing began a lost keyboard is taken back from the builder (ms). */
+const KEYBOARD_BACK_MS = 600;
+
 /**
  * A text being typed over: its element, its text when it started, and React's own text nodes with their values, which
  * go back in place when it ends (the browser may swap them for new ones while typing; React keeps updating its own).
@@ -741,6 +1209,8 @@ type Typing = {
   readonly before: string;
   readonly nodes: ReadonlyArray<ChildNode>;
   readonly values: ReadonlyArray<string | null>;
+  /** When the typing began, by the page's clock. */
+  readonly began: number;
 };
 
 const putBack = (typing: Typing, text: string | undefined) => {
@@ -770,15 +1240,19 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
 
   useEffect(() => {
     if (window.parent === window) return;
+    // React has the page: originkit-screen.ts may hold its inline styles.
+    window.dispatchEvent(new Event("originkit-hydrated"));
 
     const selected = makeBox();
     const editHover = makeBox();
     const editSelected = makeBox();
-    // The hovered element is a thin solid line (the picked one 2px): dashed edges are the Ask tool's area alone.
-    editHover.frame.style.borderWidth = "1px";
+    // The hovered element is dotted and washed, the picked one a solid line alone: a wash would tint what's being edited.
+    editHover.frame.style.borderStyle = "dotted";
     // The other picks' outlines, numbered as the builder's ask numbers them; made as more are picked.
     const otherBoxes: Array<Box> = [];
     let highlightId: string | null = null;
+    // More sections outlined with it, each with its own box.
+    const alsoBoxes = new Map<string, Box>();
     let editing = false;
     // Edit (the default) types text over; Select only picks.
     let typable = true;
@@ -796,6 +1270,9 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
     // The last text sent to the builder, which puts it back when the change can't be kept.
     let committed: Typing | null = null;
     let working: Readonly<Record<string, string>> = {};
+    let live = new Set<string>();
+    // Claude's cursor while a chat send changes the page (app/originkit-build.ts's edit player), from "claude-status".
+    let claudeCursor: BuildPlayer | null = null;
     let scrollTimer = 0;
     // The section the builder was last told is in view, and the frame that checks it again.
     let inView: string | null | undefined = undefined;
@@ -826,6 +1303,71 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
       });
     };
     let holdTimer = 0;
+    // The builder's Layers: watching the page for it while they're open, and the layer picked there, outlined.
+    let layersWatch: MutationObserver | null = null;
+    let layersTimer = 0;
+    let layersSent = "";
+    let shownLayers: ReadonlyArray<{ readonly instanceId: string; readonly id: string }> = [];
+    const layerBoxes: Array<Box> = [];
+    // Its eye and lock: what's hidden by a style of the builder's own, and what a tool can't pick.
+    let hiddenStyle: HTMLStyleElement | null = null;
+    let locked: ReadonlyArray<Mark> = [];
+    const isLocked = (element: Element) => {
+      const instanceId = element.closest<HTMLElement>(SECTION)?.dataset.sectionId;
+      const id = layerIdOf(element);
+      return locked.some((mark) => mark.instanceId === instanceId && (mark.id === undefined || mark.id === id || id?.startsWith(`${mark.id}.`) === true));
+    };
+    // What a tool takes at a point or in a box: never what's locked.
+    const pickableAt = (target: EventTarget | null) => {
+      const element = elementAt(target);
+      return element === null || isLocked(element) ? null : element;
+    };
+    const pickablesIn = (area: Area) => elementsIn(area).filter((element) => !isLocked(element));
+    // The row pointed at there: a layer, or (no id) a section.
+    let hoveredLayer: { readonly instanceId: string; readonly id: string | undefined } | null = null;
+    let hoverBox: Box | null = null;
+    // What the pointer is over while a tool picks, as last told to the builder.
+    let toldHover = "";
+    const tellHover = () => {
+      const section = editHovered === null ? null : editHovered.closest<HTMLElement>(SECTION);
+      const layer = editHovered === null ? undefined : layerIdOf(editHovered);
+      const key = section === null ? "" : `${section.dataset.sectionId ?? ""}/${layer ?? ""}`;
+      if (key === toldHover) return;
+      toldHover = key;
+      post({ type: "element-hovered", instanceId: section?.dataset.sectionId ?? null, ...(layer === undefined ? {} : { layer }) });
+    };
+    const reportLayers = () => {
+      layersTimer = 0;
+      const left = { count: MAX_LAYERS };
+      // Read as the site draws it: what the eye hides stays listed. Off and on again before the page paints.
+      if (hiddenStyle !== null) hiddenStyle.disabled = true;
+      const sections = [...document.querySelectorAll<HTMLElement>(SECTION)].map((section) => ({
+        instanceId: section.dataset.sectionId ?? "",
+        layers: sectionLayers(section, left),
+      }));
+      if (hiddenStyle !== null) hiddenStyle.disabled = false;
+      const key = JSON.stringify(sections);
+      if (key === layersSent) return;
+      layersSent = key;
+      post({ type: "layers", sections });
+    };
+    const checkLayers = () => {
+      if (layersTimer === 0) layersTimer = later(reportLayers, LAYERS_EVERY_MS);
+    };
+    const watchLayers = (on: boolean) => {
+      if (on === (layersWatch !== null)) return;
+      layersWatch?.disconnect();
+      layersWatch = null;
+      cancelLater(layersTimer);
+      layersTimer = 0;
+      layersSent = "";
+      window.removeEventListener("resize", checkLayers);
+      if (!on) return;
+      layersWatch = new MutationObserver(checkLayers);
+      layersWatch.observe(document.body, { childList: true, subtree: true, characterData: true });
+      window.addEventListener("resize", checkLayers);
+      reportLayers();
+    };
     const veils = new Map<string, Veil>();
     const arrivals = new Map<string, Arrival>();
     let ownScrollAt = 0;
@@ -833,16 +1375,64 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
     // A press in the Select tool, and whether it became a drag.
     let press: { readonly x: number; readonly y: number } | null = null;
     let dragging = false;
+    // The box being dragged, and the outlines of what it would take.
+    let dragArea: Area | null = null;
+    const dragBoxes: Array<Box> = [];
     let skipClick = false;
     // Copy selected outside the Select tool, told to the builder (which offers rewrites of it) until it goes.
     let copyShown = false;
     let copyFrame = 0;
-    // The selection last told, for a rewrite picked for it, and what the last rewrite changed, to put back.
-    let copyRange: Range | null = null;
+    // The selection last told (its ends kept apart from any Range, which a write to its text would collapse), the
+    // rewrite being tried on it, and the one kept, being written into the code.
+    let copyTold: { readonly ends: readonly [Text, number, Text, number]; readonly message: { readonly rect: { readonly x: number } } } | null = null;
+    let copyTrial: { readonly watch: ReturnType<typeof watchCopy>; readonly shown: ReturnType<typeof writeOver>[number] } | null = null;
     let copyWatch: ReturnType<typeof watchCopy> | null = null;
+    const dropTrial = () => {
+      copyTrial?.watch.revert();
+      copyTrial = null;
+    };
+    /**
+     * The popup goes by the tried words, which may take more or fewer lines than the ones they replaced; its left stays
+     * the selection's, so it doesn't slide under the pointer as one rewrite is tried after another.
+     */
+    const reportTrial = () => {
+      if (copyTrial === null || copyTold === null) return;
+      const { node, from, to } = copyTrial.shown;
+      if (!node.isConnected) {
+        dropTrial();
+        copyShown = false;
+        post({ type: "text-deselected" });
+        return;
+      }
+      const range = document.createRange();
+      range.setStart(node, Math.min(from, node.length));
+      range.setEnd(node, Math.min(to, node.length));
+      const box = range.getBoundingClientRect();
+      post({ ...copyTold.message, rect: { x: copyTold.message.rect.x, y: box.y, width: box.width, height: box.height } });
+    };
+    const tryCopy = (text: string) => {
+      dropTrial();
+      if (copyTold === null) return;
+      const [head, start, tail, end] = copyTold.ends;
+      if (!head.isConnected || !tail.isConnected || start > head.length || end > tail.length) return;
+      const range = document.createRange();
+      range.setStart(head, start);
+      range.setEnd(tail, end);
+      const written = writeOver(range, text);
+      const shown = written[0];
+      if (shown === undefined) return;
+      copyTrial = { watch: watchCopy(written), shown };
+      window.getSelection()?.removeAllRanges();
+      reportTrial();
+    };
     // `snap`: a pointer's selection grown to whole words shows grown (a key's doesn't, so Shift + Left still shrinks it).
     const reportCopy = (snap = false) => {
       if (editing) return;
+      if (copyTrial !== null) {
+        // With nothing selected the tried words stand; new words selected put them back first.
+        if (window.getSelection()?.isCollapsed ?? true) return;
+        dropTrial();
+      }
       const copy = selectedCopy();
       if (copy === null) {
         if (copyShown) post({ type: "text-deselected" });
@@ -855,7 +1445,9 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
         selection?.addRange(copy.range.cloneRange());
       }
       copyShown = true;
-      copyRange = copy.range;
+      const { startContainer, startOffset, endContainer, endOffset } = copy.range;
+      // A trimmed range's ends are in its text nodes.
+      copyTold = { ends: [startContainer as Text, startOffset, endContainer as Text, endOffset], message: copy.message };
       post(copy.message);
     };
     // A selection that collapsed (a click elsewhere, its text replaced) is gone at once; a new one waits for the
@@ -866,11 +1458,15 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
     const onCopyEnd = (event: Event) => {
       if (!editing) later(() => reportCopy(event.type === "pointerup"), 0);
     };
+    // A press in the page leaves a tried rewrite: the words go back before a new selection starts.
+    const onCopyPress = () => {
+      if (copyTrial === null) return;
+      dropTrial();
+      copyShown = false;
+      post({ type: "text-deselected" });
+    };
     const dragBox = makeBox();
-    Object.assign(dragBox.frame.style, {
-      border: "1px solid rgba(255, 255, 255, 0.9)",
-      boxShadow: "0 0 0 1px rgba(0, 0, 0, 0.4), 0 0 0 100vmax rgba(0, 0, 0, 0.28)",
-    });
+    Object.assign(dragBox.frame.style, { border: `1px solid ${LINE}`, background: `${LINE}14` });
     dragBox.tag.style.display = "none";
 
     const highlighted = () =>
@@ -881,8 +1477,7 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
     const hoverLabel = (element: Pickable) => {
       const reason = blockedReason(element);
       if (reason !== undefined) return reason;
-      if (element instanceof HTMLImageElement) return "Image";
-      return typable && element instanceof HTMLElement && isTextLeaf(element) ? "Double-click to edit" : element.tagName.toLowerCase();
+      return typable && element instanceof HTMLElement && isTextLeaf(element) ? "Double-click to edit" : "";
     };
     const isPicked = (element: Pickable | null) => element !== null && (element === picked || others.includes(element));
 
@@ -905,18 +1500,44 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
 
     // Sections move with scrolling, resizing and HMR, so the outlines follow every frame while one shows.
     const tick = () => {
-      place(selected, highlighted(), nameOf(highlighted()?.getAttribute("data-section-slug") ?? ""));
-      const target = editing && !isPicked(editHovered) ? editHovered : null;
-      place(editHover, target, target === null ? "" : hoverLabel(target), target !== null && blockedReason(target) !== undefined ? BLOCKED_LINE : LINE);
+      // While Claude's cursor works on the page, its own boxes are the only outlines: the section's and the picks'
+      // highlight outlines (and the hover's, with the pointer hidden) wait until it's done, then come back as they were.
+      const busy = claudeCursor !== null && claudeCursor.finished() === false;
+      place(selected, busy ? null : highlighted(), nameOf(highlighted()?.getAttribute("data-section-slug") ?? ""));
+      for (const [id, box] of alsoBoxes) {
+        const element = busy ? null : document.querySelector(`[data-section-id="${CSS.escape(id)}"]`);
+        place(box, element, nameOf(element?.getAttribute("data-section-slug") ?? ""));
+      }
+      const outlined = editing && !busy;
+      const target = outlined && !isPicked(editHovered) ? editHovered : null;
+      placeHover(editHover, target, target === null ? "" : hoverLabel(target), target !== null && blockedReason(target) !== undefined ? BLOCKED_LINE : LINE);
       const lineOf = (element: Pickable | null) => (element !== null && blockedReason(element) !== undefined ? BLOCKED_LINE : LINE);
       // Several picks are numbered in the order picked, the last one last.
-      place(editSelected, editing ? picked : null, others.length === 0 ? "" : String(others.length + 1), lineOf(picked));
+      placePick(editSelected, outlined ? picked : null, others.length === 0 ? "" : String(others.length + 1), lineOf(picked));
       others.forEach((element, index) => {
         const box = otherBoxes[index] ?? makeBox();
         otherBoxes[index] = box;
-        place(box, editing ? element : null, String(index + 1), lineOf(element));
+        placePick(box, outlined ? element : null, String(index + 1), lineOf(element));
       });
       for (const box of otherBoxes.slice(others.length)) box.frame.style.display = "none";
+      const caught = dragArea === null ? [] : pickablesIn(dragArea);
+      caught.forEach((element, index) => {
+        const box = dragBoxes[index] ?? makeBox();
+        dragBoxes[index] = box;
+        box.frame.style.borderStyle = "dotted";
+        placeHover(box, element, "", blockedReason(element) !== undefined ? BLOCKED_LINE : LINE);
+      });
+      for (const box of dragBoxes.slice(caught.length)) box.frame.style.display = "none";
+      shownLayers.forEach(({ instanceId, id }, index) => {
+        const box = layerBoxes[index] ?? makeBox();
+        layerBoxes[index] = box;
+        place(box, layerElement(instanceId, id), "");
+      });
+      for (const box of layerBoxes.slice(shownLayers.length)) box.frame.style.display = "none";
+      if (hoverBox !== null) {
+        const over = hoveredLayer === null ? null : hoveredLayer.id === undefined ? document.querySelector(`[data-section-id="${CSS.escape(hoveredLayer.instanceId)}"]`) : layerElement(hoveredLayer.instanceId, hoveredLayer.id);
+        place(hoverBox, over, "");
+      }
       // An edit landed (its classes changed by HMR): the previews made over the old classes go.
       if (previews.size > 0 && picked !== null && (picked.getAttribute("class") ?? "") !== previewedClasses) clearPreviews();
       if (editing) reportPicked();
@@ -928,7 +1549,9 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
           continue;
         }
         // A section being revealed shows plainly first: its veil waits until the reveal is done.
-        placeVeil(veil, arrivals.has(id) ? null : document.querySelector(`[data-section-id="${CSS.escape(id)}"]`), label);
+        placeVeil(veil, arrivals.has(id) ? null : document.querySelector(`[data-section-id="${CSS.escape(id)}"]`), label, live.has(id));
+        // Claude's cursor says what it's doing there: the ring stays, its corner tag goes.
+        veil.pill.style.visibility = claudeCursor !== null && claudeCursor.finished() === false && live.has(id) ? "hidden" : "";
       }
       for (const [id, arrival] of arrivals) {
         const element = document.querySelector(`[data-section-id="${CSS.escape(id)}"]`);
@@ -958,7 +1581,7 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
         }
       }
       frame =
-        editing || highlightId !== null || veils.size > 0 || arrivals.size > 0 ? nativeFrames().request(tick) : 0;
+        editing || highlightId !== null || shownLayers.length > 0 || hoveredLayer !== null || alsoBoxes.size > 0 || veils.size > 0 || arrivals.size > 0 ? nativeFrames().request(tick) : 0;
     };
     const redraw = () => {
       if (frame === 0) frame = nativeFrames().request(tick);
@@ -990,7 +1613,11 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
 
     /** A plain click: this element alone is picked (null: none is). */
     const pick = (element: Pickable | null) => {
-      if (element === picked && others.length === 0) return;
+      // The same one again: nothing about it changed, but the builder's bar takes the keyboard back.
+      if (element === picked && others.length === 0) {
+        if (element !== null) post({ type: "picked-again" });
+        return;
+      }
       clearPreviews();
       picked = element;
       others = [];
@@ -1014,6 +1641,17 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
       redraw();
     };
 
+    /** A drag's catch, in the page's order, the last one last; nothing caught lets the picks go. */
+    const pickAll = (elements: ReadonlyArray<Pickable>) => {
+      clearPreviews();
+      picked = elements.at(-1) ?? null;
+      others = elements.slice(0, -1);
+      lastPicked = "";
+      if (picked === null) post({ type: "element-deselected" });
+      else reportPicked();
+      redraw();
+    };
+
     /** One pick let go (its tag taken off the Select bar), by its place in the order picked: the rest stay, renumbered. */
     const unpick = (index: number) => {
       const all = picked === null ? others : [...others, picked];
@@ -1022,7 +1660,18 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
       togglePick(gone);
     };
 
-    const onTypingBlur = () => endTyping(true);
+    // A double-click's first click opens the builder's bar, whose field takes the keyboard. Landing just after the
+    // typing began, that isn't the founder leaving: the page takes the keyboard back.
+    const onTypingBlur = () => {
+      const current = typing;
+      if (current === null || performance.now() - current.began >= KEYBOARD_BACK_MS) return endTyping(true);
+      // A tick later: the element loses focus before the page knows the keyboard has left it.
+      window.setTimeout(() => {
+        if (typing !== current) return;
+        if (document.hasFocus()) endTyping(true);
+        else current.element.focus();
+      }, 0);
+    };
 
     /** Ends typing: Enter or leaving keeps the text and sends it; Escape (`keep` false) puts the old text back. */
     const endTyping = (keep: boolean) => {
@@ -1041,6 +1690,7 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
       post({
         type: "text-edit",
         ...sectionOf(current.element),
+        ...sourceOf(current.element),
         tag: current.element.tagName.toLowerCase(),
         before: current.before,
         after,
@@ -1054,10 +1704,12 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
       pick(element);
       const nodes = [...element.childNodes];
       const before = normalize(element.textContent ?? "");
-      typing = { element, before, occurrence: occurrenceOf(element, before), nodes, values: nodes.map((node) => node.nodeValue) };
+      typing = { element, before, occurrence: occurrenceOf(element, before), nodes, values: nodes.map((node) => node.nodeValue), began: performance.now() };
       element.contentEditable = "plaintext-only";
       element.spellcheck = false;
       element.addEventListener("blur", onTypingBlur);
+      // The builder leaves the keyboard here.
+      post({ type: "typing-started" });
       element.focus();
       const range = document.createRange();
       range.selectNodeContents(element);
@@ -1069,6 +1721,7 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
     const setEditing = (on: boolean) => {
       // The Select tool picks elements: a selection made before it goes.
       if (on && copyShown) {
+        dropTrial();
         copyShown = false;
         window.getSelection()?.removeAllRanges();
         post({ type: "text-deselected" });
@@ -1076,15 +1729,21 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
       if (!on) {
         endTyping(false);
         editHovered = null;
+        tellHover();
         press = null;
         dragging = false;
-        dragBox.frame.style.display = "none";
+        dragArea = null;
+        for (const box of [dragBox, ...dragBoxes]) box.frame.style.display = "none";
         pick(null);
       }
       editing = on;
       redraw();
     };
 
+    // A design being built on the Canvas (`watchDrawing`).
+    let drawing: ReturnType<typeof watchDrawing> | null = null;
+    // A first build's blueprint (app/originkit-build.ts), from the builder's first build-status; never with reduced motion.
+    let building: BuildPlayer | null = null;
     const onMessage = (event: MessageEvent) => {
       if (event.source !== window.parent) return;
       const data: unknown = event.data;
@@ -1099,15 +1758,32 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
         // A section that just became blocked can't be typed in any more.
         if (typing !== null && blockedReason(typing.element) !== undefined) endTyping(false);
       }
+      if (data.type === "draw" && "on" in data && typeof data.on === "boolean") {
+        if (!data.on) {
+          drawing?.stop();
+          drawing = null;
+        } else {
+          drawing ??= watchDrawing();
+          if ("fresh" in data && data.fresh === true) drawing.cover();
+          if ("now" in data && data.now === true) drawing.drawAll();
+        }
+      }
       if (data.type === "edit-picked" && editing && picked !== null && others.length === 0) startTyping(picked);
       if (data.type === "deselect") pick(null);
       if (data.type === "unpick" && "index" in data && typeof data.index === "number") unpick(data.index);
-      if (data.type === "clear-selection") window.getSelection()?.removeAllRanges();
-      if (data.type === "replace-copy" && "text" in data && typeof data.text === "string" && copyRange !== null) {
-        copyWatch?.settle();
-        copyWatch = copyRange.startContainer.isConnected ? watchCopy(writeOver(copyRange, data.text.slice(0, 2000))) : null;
-        copyRange = null;
+      if (data.type === "clear-selection") {
+        if (copyTrial !== null) copyShown = false;
+        dropTrial();
         window.getSelection()?.removeAllRanges();
+      }
+      if (data.type === "replace-copy" && "text" in data && typeof data.text === "string") tryCopy(data.text.slice(0, 2000));
+      if (data.type === "copy-untry") dropTrial();
+      if (data.type === "copy-keep" && copyTrial !== null) {
+        copyWatch?.settle();
+        copyWatch = copyTrial.watch;
+        copyTrial = null;
+        copyTold = null;
+        copyShown = false;
       }
       if (data.type === "copy-revert") {
         copyWatch?.revert();
@@ -1176,6 +1852,13 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
       }
       if (data.type === "highlight" && "instanceId" in data) {
         highlightId = typeof data.instanceId === "string" ? data.instanceId : null;
+        const also = new Set("also" in data && Array.isArray(data.also) ? data.also.filter((id): id is string => typeof id === "string" && id !== highlightId) : []);
+        for (const [id, box] of alsoBoxes) {
+          if (also.has(id)) continue;
+          box.frame.remove();
+          alsoBoxes.delete(id);
+        }
+        for (const id of also) if (!alsoBoxes.has(id)) alsoBoxes.set(id, makeBox());
         redraw();
       }
       if (data.type === "scroll-to" && "y" in data && typeof data.y === "number" && data.y > 0) holdScroll(data.y);
@@ -1183,10 +1866,59 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
         working = Object.fromEntries(
           Object.entries(asRecord(data.sections)).filter((entry): entry is [string, string] => typeof entry[1] === "string"),
         );
+        live = new Set("live" in data && Array.isArray(data.live) ? data.live.filter((id): id is string => typeof id === "string") : []);
         for (const id of Object.keys(working)) if (!veils.has(id)) veils.set(id, makeVeil());
         redraw();
       }
-      if (data.type === "arrived" && "instanceIds" in data && Array.isArray(data.instanceIds)) {
+      if (
+        data.type === "build-status" &&
+        "says" in data &&
+        typeof data.says === "string" &&
+        "done" in data &&
+        typeof data.done === "boolean" &&
+        !reducedMotion()
+      ) {
+        const status = {
+          says: data.says,
+          slug: "slug" in data && typeof data.slug === "string" ? data.slug : null,
+          done: data.done,
+          scale: "scale" in data && typeof data.scale === "number" && data.scale > 0 ? data.scale : 1,
+        };
+        // A build that ended before the page was there has nothing left to draw.
+        if (building === null && !status.done) building = makeBuildPlayer(playerClock);
+        building?.status(status);
+      }
+      if (
+        data.type === "claude-status" &&
+        "says" in data &&
+        typeof data.says === "string" &&
+        "done" in data &&
+        typeof data.done === "boolean" &&
+        !reducedMotion()
+      ) {
+        const status = {
+          says: data.says,
+          slug: "slug" in data && typeof data.slug === "string" ? data.slug : null,
+          done: data.done,
+          scale: "scale" in data && typeof data.scale === "number" && data.scale > 0 ? data.scale : 1,
+          live: [...live],
+          about: "about" in data && typeof data.about === "string" ? data.about : null,
+        };
+        // A send after one whose Done has gone gets a cursor of its own.
+        if (claudeCursor?.finished() === true && !status.done) {
+          claudeCursor.stop();
+          claudeCursor = null;
+        }
+        // It waits by what the founder picked: an element, else the section they selected.
+        if (claudeCursor === null && !status.done) {
+          claudeCursor = makeEditPlayer(playerClock, () => picked ?? (highlightId === null ? null : document.querySelector(`[data-section-id="${CSS.escape(highlightId)}"]`)));
+        }
+        claudeCursor?.status(status);
+        redraw();
+      }
+      if (data.type === "arrived" && "instanceIds" in data && Array.isArray(data.instanceIds) && building !== null) {
+        building.arrived(data.instanceIds.filter((id): id is string => typeof id === "string"));
+      } else if (data.type === "arrived" && "instanceIds" in data && Array.isArray(data.instanceIds)) {
         const follow = "follow" in data && data.follow === true;
         for (const id of data.instanceIds) {
           if (typeof id !== "string" || arrivals.has(id)) continue;
@@ -1208,9 +1940,69 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
       if (data.type === "motion-pause" && "paused" in data && typeof data.paused === "boolean") {
         motionGate()?.setPaused(data.paused, "hold" in data && data.hold === true);
       }
+      if (data.type === "layers-watch" && "on" in data && typeof data.on === "boolean") watchLayers(data.on);
+      if (data.type === "layer-show" && "layers" in data) {
+        shownLayers = layersIn(data.layers);
+        const last = shownLayers.at(-1);
+        if (last !== undefined) bringIntoView(layerElement(last.instanceId, last.id), bringOf("bring" in data ? data.bring : undefined), "center");
+        redraw();
+      }
+      if (data.type === "layer-marks" && "hidden" in data && "locked" in data) {
+        const hidden = marksIn(data.hidden);
+        locked = marksIn(data.locked);
+        if (hidden.length === 0) {
+          hiddenStyle?.remove();
+          hiddenStyle = null;
+        } else {
+          if (hiddenStyle === null) {
+            hiddenStyle = document.createElement("style");
+            hiddenStyle.dataset.originkitHidden = "";
+            document.head.append(hiddenStyle);
+          }
+          // A rule each, so one a browser can't read doesn't drop the others.
+          hiddenStyle.textContent = hidden.map((mark) => `${markSelector(mark)}{display:none!important}`).join("\n");
+        }
+        editHovered = null;
+        // A pick that's hidden now is let go: there's nothing left to act on.
+        if (picked !== null && [picked, ...others].some((element) => element.getClientRects().length === 0)) {
+          endTyping(false);
+          pick(null);
+        }
+        redraw();
+      }
+      if (data.type === "layer-hover" && "instanceId" in data) {
+        hoveredLayer = typeof data.instanceId === "string" ? { instanceId: data.instanceId, id: "id" in data && typeof data.id === "string" ? data.id : undefined } : null;
+        if (hoveredLayer !== null && hoverBox === null) {
+          hoverBox = makeBox();
+          hoverBox.frame.style.borderWidth = "1px";
+        }
+        redraw();
+      }
+      if (data.type === "pick-layers" && "layers" in data && editing) {
+        const elements = layersIn(data.layers).flatMap(({ instanceId, id }) => {
+          const element = layerElement(instanceId, id);
+          return (element instanceof HTMLElement || element instanceof SVGElement) && element.getClientRects().length > 0 ? [element] : [];
+        });
+        endTyping(true);
+        const last = elements.at(-1) ?? null;
+        pick(last);
+        if (last !== null && elements.length > 1) {
+          others = elements.slice(0, -1);
+          lastPicked = "";
+          reportPicked();
+        }
+        bringIntoView(last, bringOf("bring" in data ? data.bring : undefined), "center");
+        redraw();
+      }
       if (data.type === "scroll-to-section" && "instanceId" in data && typeof data.instanceId === "string") {
         const element = document.querySelector(`[data-section-id="${CSS.escape(data.instanceId)}"]`);
-        element?.scrollIntoView({ behavior: reducedMotion() ? "instant" : "smooth", block: "start" });
+        if ("follow" in data && data.follow === true) {
+          // Claude at work on it: to the middle of the screen (its top, when it's taller than one), only when it's out
+          // of sight and the visitor hasn't scrolled a moment ago.
+          if (element !== null && Date.now() - ownScrollAt > OWN_SCROLL_MS) {
+            bringIntoView(element, "show", element.getBoundingClientRect().height < window.innerHeight ? "center" : "start");
+          }
+        } else bringIntoView(element, bringOf("bring" in data ? data.bring : undefined), "start");
       }
     };
     // The visitor's own scrolling, so a section arriving doesn't pull the page away from where they are reading.
@@ -1224,7 +2016,8 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
       if (copyShown && copyFrame === 0) {
         copyFrame = nativeFrames().request(() => {
           copyFrame = 0;
-          reportCopy();
+          if (copyTrial === null) reportCopy();
+          else reportTrial();
         });
       }
       checkInView();
@@ -1254,40 +2047,68 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
       if (editing && press !== null && !dragging && Math.hypot(event.clientX - press.x, event.clientY - press.y) >= DRAG_PX) {
         dragging = true;
         editHovered = null;
+        tellHover();
+        // The builder's bar lets the pointer through while the box is out, or the drag would stop at its edge.
+        post({ type: "pick-drag", on: true });
+        // The drag stays the page's while the pointer is over the builder's bar or off the frame, release included.
+        try {
+          document.documentElement.setPointerCapture(event.pointerId);
+        } catch {
+          // A pointer already gone: the move below finds the button up.
+        }
       }
+      // Let go somewhere the page never heard of: the drag ends where it was.
+      if (dragging && (event.buttons & 1) === 0) return finishDrag(event.shiftKey);
       if (dragging && press !== null) {
         const x = Math.max(0, Math.min(event.clientX, window.innerWidth));
         const y = Math.max(0, Math.min(event.clientY, window.innerHeight));
+        dragArea = { left: Math.min(press.x, x), top: Math.min(press.y, y), right: Math.max(press.x, x), bottom: Math.max(press.y, y) };
         Object.assign(dragBox.frame.style, {
           display: "block",
-          left: `${Math.min(press.x, x)}px`,
-          top: `${Math.min(press.y, y)}px`,
-          width: `${Math.abs(x - press.x)}px`,
-          height: `${Math.abs(y - press.y)}px`,
+          left: `${dragArea.left}px`,
+          top: `${dragArea.top}px`,
+          width: `${dragArea.right - dragArea.left}px`,
+          height: `${dragArea.bottom - dragArea.top}px`,
         });
         redraw();
         return;
       }
       if (editing) {
-        editHovered = inTyping(event.target) ? null : elementAt(event.target);
+        editHovered = inTyping(event.target) ? null : pickableAt(event.target);
+        tellHover();
         redraw();
       }
     };
-    // A drag in the Select tool ends: the area goes to the builder, and the click it makes doesn't pick.
+    // The pointer gone off the page (onto the builder's bar or its menus over the frame, or out of the frame): nothing
+    // here is under it, so the hover outline goes rather than staying on the last element it crossed.
+    const onPointerOut = (event: PointerEvent) => {
+      if (!editing || dragging || event.relatedTarget !== null || editHovered === null) return;
+      editHovered = null;
+      tellHover();
+      redraw();
+    };
+    // A drag in Select or Edit ends: what the box touches is picked (Shift adds it to the picks), and the click the drag
+    // makes doesn't pick. The pointer taken away (pointercancel) picks nothing.
     const endDrag = (event: PointerEvent) => {
-      if (event.type !== "pointerup") return;
-      if (dragging && press !== null) {
-        const x = Math.max(0, Math.min(event.clientX, window.innerWidth));
-        const y = Math.max(0, Math.min(event.clientY, window.innerHeight));
-        post({
-          type: "area-drawn",
-          rect: { x: Math.min(press.x, x), y: Math.min(press.y, y), width: Math.abs(x - press.x), height: Math.abs(y - press.y) },
-        });
-        dragBox.frame.style.display = "none";
+      if (event.type === "pointerup") return finishDrag(event.shiftKey);
+      if (event.type === "pointercancel") stopDrag();
+    };
+    const finishDrag = (add: boolean) => {
+      if (dragging && dragArea !== null) {
+        const had = add ? [...others, ...(picked === null ? [] : [picked])] : [];
+        endTyping(true);
+        pickAll([...had, ...pickablesIn(dragArea).filter((element) => !had.includes(element))].slice(0, MAX_DRAG_PICKS));
         skipClick = true;
       }
+      stopDrag();
+    };
+    const stopDrag = () => {
+      if (dragging) post({ type: "pick-drag", on: false });
+      dragBox.frame.style.display = "none";
+      dragArea = null;
       dragging = false;
       press = null;
+      redraw();
     };
 
     // Capture on window runs before the page's own handlers, so a link or button inside a section doesn't act.
@@ -1295,7 +2116,11 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
       if (!editing || inTyping(event.target)) return;
       event.preventDefault();
       event.stopPropagation();
-      if (event.type === "pointerdown" && event instanceof PointerEvent && event.button === 0) press = { x: event.clientX, y: event.clientY };
+      if (event.type === "pointerdown" && event instanceof PointerEvent && event.button === 0) {
+        press = { x: event.clientX, y: event.clientY };
+        // A drag whose click never came doesn't take the next one.
+        skipClick = false;
+      }
       if (event instanceof PointerEvent) endDrag(event);
     };
     const onClick = (event: MouseEvent) => {
@@ -1306,7 +2131,7 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
         return;
       }
       endTyping(true);
-      const element = elementAt(event.target);
+      const element = pickableAt(event.target);
       // Shift-click adds to the picks or takes one off; a plain click (or one on nothing) starts over.
       if (event.shiftKey && element !== null) togglePick(element);
       else pick(element);
@@ -1314,7 +2139,7 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
     const onDoubleClick = (event: MouseEvent) => {
       if (!editing || inTyping(event.target)) return;
       swallow(event);
-      const element = elementAt(event.target);
+      const element = pickableAt(event.target);
       if (element !== null && !event.shiftKey) startTyping(element);
     };
     const onKeyDown = (event: KeyboardEvent) => {
@@ -1322,11 +2147,16 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
         if (editing && !event.repeat) post({ type: "shift-down" });
         return;
       }
-      // ⌘K (Ctrl+K off a Mac): the builder's command menu; ⌘B its Files sidebar. The app can't hear them while this
+      // ⌘K (Ctrl+K off a Mac): the builder's command menu; ⌘B its Files sidebar; ⌘⇧B its Database. The app can't hear them while this
       // page has the keyboard. Not while typing in a field.
       const target = event.target instanceof HTMLElement ? event.target : null;
       const typingIn = target !== null && (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
       const command = (event.metaKey || event.ctrlKey) && !event.altKey && !typingIn;
+      if ((event.metaKey || event.ctrlKey) && event.altKey && !event.shiftKey && !typingIn && event.code === "KeyB") {
+        event.preventDefault();
+        post({ type: "shortcut", name: "toggle-chat" });
+        return;
+      }
       if (command && event.code === "KeyK" && !event.shiftKey) {
         event.preventDefault();
         post({ type: "shortcut", name: "palette" });
@@ -1335,6 +2165,11 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
       if (command && event.code === "KeyB" && !event.shiftKey) {
         event.preventDefault();
         post({ type: "shortcut", name: "toggle-sidebar" });
+        return;
+      }
+      if (command && event.code === "KeyB" && event.shiftKey) {
+        event.preventDefault();
+        post({ type: "shortcut", name: "database" });
         return;
       }
       // ⌘\ (Figma's Show / Hide UI): the builder's full preview.
@@ -1350,7 +2185,7 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
         post({ type: "shortcut", name: event.shiftKey ? "redo" : "undo" });
         return;
       }
-      if (event.code === "KeyV" && !event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey && !typingIn && typing === null) {
+      if (event.code === "KeyS" && !event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey && !typingIn && typing === null) {
         event.preventDefault();
         post({ type: "shortcut", name: "select" });
         return;
@@ -1360,8 +2195,8 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
         post({ type: "shortcut", name: "edit" });
         return;
       }
-      // C: the builder's Ask about an area (Figma's Comment, beside V and T; ⌘K is its command menu).
-      if (event.code === "KeyC" && !event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey && !typingIn && typing === null) {
+      // A: the builder's Ask about an area (beside S, Select, and T, Edit; ⌘K is its command menu).
+      if (event.code === "KeyA" && !event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey && !typingIn && typing === null) {
         event.preventDefault();
         post({ type: "shortcut", name: "ask-area" });
         return;
@@ -1403,13 +2238,15 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
 
     window.addEventListener("message", onMessage);
     window.addEventListener("pointermove", onPointerMove, true);
+    window.addEventListener("pointerout", onPointerOut, true);
     window.addEventListener("click", onClick, true);
     window.addEventListener("dblclick", onDoubleClick, true);
-    for (const type of ["pointerdown", "mousedown", "pointerup", "mouseup", "submit"]) {
+    for (const type of ["pointerdown", "mousedown", "pointerup", "pointercancel", "mouseup", "submit"]) {
       window.addEventListener(type, swallow, true);
     }
     window.addEventListener("keydown", onKeyDown, true);
     window.addEventListener("keyup", onShiftUp, true);
+    window.addEventListener("pointerdown", onCopyPress, true);
     window.addEventListener("pointerup", onCopyEnd);
     window.addEventListener("keyup", onCopyEnd);
     document.addEventListener("selectionchange", onSelectionChange);
@@ -1417,7 +2254,10 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
     for (const type of ["wheel", "touchmove"]) window.addEventListener(type, onOwnScroll, { passive: true });
     // On the Canvas (the frame's address starts its motion paused), a pinch (a trackpad's wheel with ctrlKey) or ⌘-scroll
     // is the board's zoom, as it is over the board: passed on with where it was, and never this page's own zoom.
-    const onCanvas = new URLSearchParams(window.location.search).get("originkit-motion") === "paused";
+    // A frame's page (its address's flag), and a page a design is tried on (it plays, so it has none), never in a browser's own tab.
+    const onCanvas =
+      new URLSearchParams(window.location.search).get("originkit-motion") === "paused" ||
+      (window.parent !== window && window.location.pathname.startsWith("/originkit-canvas/try/"));
     const onBoardZoom = (event: WheelEvent) => {
       if (!event.ctrlKey && !event.metaKey) return;
       event.preventDefault();
@@ -1425,7 +2265,32 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
     };
     if (onCanvas) window.addEventListener("wheel", onBoardZoom, { passive: false });
     announced.current = window.location.pathname;
-    post({ type: "ready", path: window.location.pathname, design: document.querySelector("[data-canvas-design]")?.getAttribute("data-canvas-design") ?? null });
+    const designShown = designRoot()?.getAttribute("data-canvas-design") ?? null;
+    post({ type: "ready", path: window.location.pathname, design: designShown });
+    // A Canvas design's page says how big what it draws is, as it changes (a save, a picture loading), once settled.
+    let sizeTimer = 0;
+    let sizeSaid = "";
+    const saySize = () => {
+      cancelLater(sizeTimer);
+      sizeTimer = later(() => {
+        const page = document.documentElement;
+        const size = { width: Math.ceil(page.scrollWidth), height: Math.ceil(page.scrollHeight) };
+        const key = `${size.width}x${size.height}`;
+        if (designShown === null || key === sizeSaid) return;
+        sizeSaid = key;
+        post({ type: "design-size", design: designShown, ...size });
+      }, 400);
+    };
+    const sizeWatch = typeof ResizeObserver === "undefined" ? undefined : new ResizeObserver(saySize);
+    const drawnWatch = new MutationObserver(saySize);
+    const root = designRoot();
+    if (designShown !== null && root !== null) {
+      sizeWatch?.observe(root);
+      sizeWatch?.observe(document.body);
+      drawnWatch.observe(root, { childList: true, subtree: true, attributes: true });
+      window.addEventListener("load", saySize, true);
+      saySize();
+    }
     // Which section is in view: now, and again as the page resizes or its sections change (arrive, move, go).
     reportInView();
     window.addEventListener("resize", checkInView);
@@ -1433,18 +2298,31 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
     sectionsWatch.observe(document.body, { childList: true, subtree: true });
 
     return () => {
+      watchLayers(false);
+      for (const box of layerBoxes) box.frame.remove();
+      hoverBox?.frame.remove();
+      hiddenStyle?.remove();
+      drawing?.stop();
+      building?.stop();
+      claudeCursor?.stop();
       window.removeEventListener("resize", checkInView);
       sectionsWatch.disconnect();
+      sizeWatch?.disconnect();
+      drawnWatch.disconnect();
+      window.removeEventListener("load", saySize, true);
+      cancelLater(sizeTimer);
       if (inViewFrame !== 0) nativeFrames().cancel(inViewFrame);
       window.removeEventListener("message", onMessage);
       window.removeEventListener("pointermove", onPointerMove, true);
+      window.removeEventListener("pointerout", onPointerOut, true);
       window.removeEventListener("click", onClick, true);
       window.removeEventListener("dblclick", onDoubleClick, true);
-      for (const type of ["pointerdown", "mousedown", "pointerup", "mouseup", "submit"]) {
+      for (const type of ["pointerdown", "mousedown", "pointerup", "pointercancel", "mouseup", "submit"]) {
         window.removeEventListener(type, swallow, true);
       }
       window.removeEventListener("keydown", onKeyDown, true);
       window.removeEventListener("keyup", onShiftUp, true);
+      window.removeEventListener("pointerdown", onCopyPress, true);
       window.removeEventListener("pointerup", onCopyEnd);
       window.removeEventListener("keyup", onCopyEnd);
       document.removeEventListener("selectionchange", onSelectionChange);
@@ -1459,7 +2337,7 @@ export function OriginkitBridge(_props: { readonly appName: string }) {
       nativeFrames().cancel(frame);
       // As the page started: a Canvas frame's stays paused (React's dev remount runs this and mounts again at once).
       motionGate()?.setPaused(motionGate()?.startPaused === true, motionGate()?.startPaused === true);
-      for (const box of [selected, editHover, editSelected, dragBox, ...otherBoxes]) box.frame.remove();
+      for (const box of [selected, editHover, editSelected, dragBox, ...dragBoxes, ...otherBoxes, ...alsoBoxes.values()]) box.frame.remove();
       for (const veil of veils.values()) veil.frame.remove();
       for (const arrival of arrivals.values()) arrival.cover?.remove();
     };

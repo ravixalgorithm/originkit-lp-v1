@@ -1,0 +1,5 @@
+.os-sunset .wc-bg:where([data-originkit-take="n_yp3u0unh7z"] *){opacity:1!important}
+.os-sunset .wc-bg:where([data-originkit-take="n_yp3u0unh7z"] *)::after{display:none}
+.os-sunset-sky:where([data-originkit-take="n_yp3u0unh7z"] *){position:absolute;inset:0;overflow:hidden;background:linear-gradient(to top,#b8420f 0%,var(--accent) 14%,var(--accent-2) 34%,#5a2a0c 58%,#120804 78%,var(--bg) 100%)}
+.os-sunset-sky:where([data-originkit-take="n_yp3u0unh7z"] *)::after{content:"";position:absolute;inset:-20% 0;background:linear-gradient(to top,transparent 0%,rgba(255,173,47,.18) 30%,transparent 55%);animation:os-sunset-shimmer 18s ease-in-out infinite alternate}
+@keyframes os-sunset-shimmer{from{transform:translateY(8%);opacity:.5}to{transform:translateY(-8%);opacity:1}}

@@ -76,8 +76,8 @@ const css = `
   linear-gradient(180deg,#050505 0,rgba(5,5,5,.94) 12cqw,rgba(5,5,5,.84) 25cqw,rgba(5,5,5,.38) 32cqw,transparent 38cqw)}
 @media (max-width:900px){
   /* on phones the copy runs to three lines: the rows start below it, and the fade holds until they do */
-  .bwt--three .bwt-stage{--row:200px;--lift:280px}
-  .bwt--three .bwt-shade{background:linear-gradient(180deg,#050505 0,rgba(5,5,5,.96) 230px,rgba(5,5,5,.6) 280px,transparent 330px)}
+  .bwt--three .bwt-stage{--row:150px;--lift:270px}
+  .bwt--three .bwt-shade{background:linear-gradient(180deg,#050505 0,rgba(5,5,5,.96) 230px,rgba(5,5,5,.6) 270px,transparent 310px)}
   .bwt-sub{color:rgba(241,238,233,.8);max-width:30ch}
 }
 @media (prefers-reduced-motion:reduce){.bwt-row{animation:none}}
@@ -93,7 +93,7 @@ function Row({ dir, secs, index, count }: (typeof ROWS)[number] & { index: numbe
       {own.map((src, i) => (
         <div key={i} className="bwt-tile">
           {/* eager, since lazy would pop in as the rows drift into view; low priority so the hero loads first */}
-          <img src={src} alt="" loading="eager" decoding="async" fetchPriority="low" sizes="(max-width: 900px) 360px, clamp(460px, 48vw, 680px)" />
+          <img src={src} alt="" loading="eager" decoding="async" fetchPriority="low" />
         </div>
       ))}
     </div>

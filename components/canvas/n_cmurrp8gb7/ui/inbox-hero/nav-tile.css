@@ -1,0 +1,20 @@
+/* Navbar · logo in a dark tile: the warm translucent bar stays; the flame sits in a
+   near-black app-icon tile so its orange reads, and the menu button matches it. */
+.ih>.nav.nv-t .brand:where([data-originkit-take="n_cmurrp8gb7"] *){gap:11px;color:#fff;font:500 17px/1 var(--sans);letter-spacing:-.015em}
+.ih .ih-logo:where([data-originkit-take="n_cmurrp8gb7"] *){display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:8px;background:#0b0a09;
+  border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 6px 14px -6px rgba(0,0,0,.7);
+  transition:border-color .2s,transform .2s var(--ease)}
+.ih .ih-logo img:where([data-originkit-take="n_cmurrp8gb7"] *){width:19px;height:auto;display:block}
+@media (hover:hover){
+  .ih>.nav.nv-t .brand:hover .ih-logo:where([data-originkit-take="n_cmurrp8gb7"] *){border-color:rgba(253,90,30,.45)}
+}
+.ih>.nav.nv-t .brand:focus-visible:where([data-originkit-take="n_cmurrp8gb7"] *){outline:2px solid #fff;outline-offset:4px;border-radius:var(--r-tile)}
+
+.ih>.nav.nv-t .ih-menu:where([data-originkit-take="n_cmurrp8gb7"] *){width:36px;height:36px;margin-right:0;border-radius:8px;background:#0b0a09;color:#fff;
+  border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 6px 14px -6px rgba(0,0,0,.7)}
+@media (hover:hover){.ih>.nav.nv-t .ih-menu:hover:where([data-originkit-take="n_cmurrp8gb7"] *){background:#1a1816}}
+.ih>.nav.nv-t .ih-menu i:where([data-originkit-take="n_cmurrp8gb7"] *){right:9px;height:1.6px}
+.ih>.nav.nv-t .ih-menu i:first-child:where([data-originkit-take="n_cmurrp8gb7"] *){width:16px;transform:translateY(-3.5px)}
+.ih>.nav.nv-t .ih-menu i:last-child:where([data-originkit-take="n_cmurrp8gb7"] *){width:10px;transform:translateY(3.5px)}
+.ih>.nav.nv-t .ih-menu[aria-expanded="true"] i:first-child:where([data-originkit-take="n_cmurrp8gb7"] *){width:16px;transform:rotate(45deg)}
+.ih>.nav.nv-t .ih-menu[aria-expanded="true"] i:last-child:where([data-originkit-take="n_cmurrp8gb7"] *){width:16px;transform:rotate(-45deg)}

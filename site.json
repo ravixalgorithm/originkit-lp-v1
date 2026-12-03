@@ -39,11 +39,10 @@
           "name": "Wall · C Magnetic letters"
         },
         {
-          "id": "2ab87966-562b-4d3f-8f38-a5610a295da9",
-          "slug": "our-system-orange-smooth-curves",
+          "id": "046fd5fe-6901-486e-8a40-2d1b80d65ce1",
+          "slug": "softer-more-dark",
           "props": {},
-          "themeMatched": true,
-          "name": "Our system orange · smooth curves"
+          "themeMatched": true
         },
         {
           "id": "7cc115d2-e69f-4b2d-9acc-a571c058a607",
@@ -65,7 +64,56 @@
           "themeMatched": false
         }
       ],
-      "description": "OriginKit is a free Mac app that designs, builds and publishes marketing websites with your own AI, on a system we keep improving. Now in beta."
+      "description": "OriginKit is a free Mac app that designs, builds and publishes marketing websites with your own AI in one live session.",
+      "seoTitle": "OriginKit LP V1 — Home 3",
+      "seoDescription": "OriginKit is a free Mac app that designs, builds and publishes marketing websites with your own AI in one live session."
+    },
+    {
+      "id": "8f9b5254-478a-44ab-ae82-604ebeb5b9ec",
+      "path": "/home-3",
+      "title": "Home 3",
+      "sections": [
+        {
+          "id": "e6860e54-f52f-43ce-b80c-185d0ca5884d",
+          "slug": "inbox-hero",
+          "props": {},
+          "themeMatched": true
+        },
+        {
+          "id": "87398ed8-67c5-46ad-97db-0f43cd1e2086",
+          "slug": "wall-c-magnetic-letters",
+          "props": {},
+          "themeMatched": true
+        },
+        {
+          "id": "5ec41bea-d956-4e00-9e0e-cd7acc8bfb78",
+          "slug": "softer-more-dark",
+          "props": {},
+          "themeMatched": true,
+          "name": "Softer, more dark"
+        },
+        {
+          "id": "2332be9d-b64e-4e17-b9a2-22deb149968d",
+          "slug": "manifesto-a-inline-tiles",
+          "props": {},
+          "themeMatched": true
+        },
+        {
+          "id": "17b06dc4-f991-4c38-99a9-985126741f47",
+          "slug": "join-silk",
+          "props": {},
+          "themeMatched": true
+        },
+        {
+          "id": "c28683db-0410-4e9d-902e-8352a60d5fe7",
+          "slug": "site-footer",
+          "props": {},
+          "themeMatched": true
+        }
+      ],
+      "description": "OriginKit is a free Mac app that designs, builds and publishes marketing websites with your own AI in one live session.",
+      "seoTitle": "Home 3 – OriginKit LP V1",
+      "seoDescription": "OriginKit is a free Mac app that designs, builds and publishes marketing websites with your own AI in one live session."
     }
   ]
 }

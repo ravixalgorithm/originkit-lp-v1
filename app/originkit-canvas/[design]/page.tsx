@@ -68,7 +68,9 @@ const backdropOf = (node: SavedNode | undefined): Backdrop =>
 // the site's own background shows; color-scheme follows, for form controls and scrollbars. Site adds nothing.
 // The design's box, when it draws one element, is the frame's window at least: a component that fills its parent
 // (height: 100%, as React Bits' and most canvas or shader components do) gets the window's height instead of 0, so it
-// never draws into a box with no height (an empty frame); one with its own height keeps it, at the top.
+// never draws into a box with no height (an empty frame); one with its own height keeps it, at the top. The window's
+// height is 100dvb, not 100vh: the builder holds a design's vh at its device's screen (originkit-screen.ts, which
+// leaves dvb alone) so a box grown to fit its page doesn't grow the page, while a filler still fills the box it's in.
 const BACKDROP_CSS = `
 :root:has(main[data-canvas-backdrop="dark"]), :root:has(main[data-canvas-backdrop="dark"]) body,
 main[data-canvas-backdrop="dark"] { background: #0a0a0c !important; color-scheme: dark; }
@@ -76,7 +78,7 @@ main[data-canvas-backdrop="dark"] { color: #f4f4f5; }
 :root:has(main[data-canvas-backdrop="light"]), :root:has(main[data-canvas-backdrop="light"]) body,
 main[data-canvas-backdrop="light"] { background: #ffffff !important; color-scheme: light; }
 main[data-canvas-backdrop="light"] { color: #0a0a0c; }
-[data-canvas-design]:not(:has(> * + *)) { display: grid; grid-template-rows: minmax(100vh, auto); align-items: start; }
+[data-canvas-design]:not(:has(> * + *)) { display: grid; grid-template-rows: minmax(100dvb, auto); align-items: start; }
 `;
 
 /**
