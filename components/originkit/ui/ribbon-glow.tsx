@@ -407,6 +407,8 @@ export default function RibbonGlow(props: RibbonGlowProps) {
         let last = -1
         let clock = 0
 
+        // A phone's screen (touch, 3x) draws the soft ribbons at 1x: the same look for a ninth of the pixels.
+        const maxDpr = window.matchMedia?.("(pointer: coarse)").matches ? 1 : MAX_DPR
         const render = (now: number) => {
             raf = requestAnimationFrame(render)
             const dt = last < 0 ? 0 : clampN((now - last) / 1000, 0, 0.05)
@@ -414,7 +416,7 @@ export default function RibbonGlow(props: RibbonGlowProps) {
             const v = vRef.current
             clock = (clock + dt * v.speed) % 3600
 
-            const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR)
+            const dpr = Math.min(window.devicePixelRatio || 1, maxDpr)
             const cw = canvas.clientWidth || 1200
             const ch = canvas.clientHeight || 800
             const bw = Math.max(1, Math.round(cw * dpr))

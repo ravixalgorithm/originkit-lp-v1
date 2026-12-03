@@ -7,7 +7,6 @@ import type { ReactNode } from "react";
 import { preload } from "react-dom";
 
 import site from "../site.json";
-import { OriginkitBridge } from "./originkit-bridge";
 import { MotionGate } from "./originkit-motion-gate";
 import { CALM_MOTION_CSS, calmMotion, googleTag, metaPixel, readSeoSite, siteDirection, siteLanguage } from "./originkit-seo";
 import { fontsHref } from "./theme.generated";
@@ -33,6 +32,11 @@ const countsVisits =
 const google = process.env.NODE_ENV === "production" ? googleTag(readSeoSite()) : undefined;
 const pixel = process.env.NODE_ENV === "production" ? metaPixel(readSeoSite()) : undefined;
 const tagManager = google?.startsWith("GTM-") === true;
+
+// The builder's preview link (below) is for next dev alone: required only there, so a production build doesn't carry
+// its code (a static import shipped it to every visitor even though it never renders).
+const OriginkitBridge: typeof import("./originkit-bridge").OriginkitBridge | null =
+  process.env.NODE_ENV === "development" ? require("./originkit-bridge").OriginkitBridge : null;
 
 // A design system's runtime the site carries in public/taste/ (a build's design-taste-frontend): its page behaviour
 // (system.js) and motion layer, loaded once for every page, as its own pages load them.
@@ -182,7 +186,7 @@ export default function RootLayout({ children }: { readonly children: ReactNode 
           <Script key={file} src={`/${file}`} type="module" strategy="afterInteractive" />
         ))}
         {/* OriginKit Builder's preview link: section picking, outlines and annotating. Dev server only. */}
-        {process.env.NODE_ENV === "development" && <OriginkitBridge appName={site.name} />}
+        {OriginkitBridge !== null && <OriginkitBridge appName={site.name} />}
         {/* OriginKit Builder's way back to the app, in a tab its Open in browser opened (public/originkit-back.js). Dev server only. */}
         {process.env.NODE_ENV === "development" && <Script id="originkit-back" src="/originkit-back.js" strategy="afterInteractive" />}
       </body>

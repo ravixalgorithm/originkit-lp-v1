@@ -570,7 +570,7 @@ export default function AppWindow({ shown = 600 }: { shown?: number }) {
   }, []);
 
   return (
-    <div className="aw-fit" ref={fitRef} aria-hidden="true">
+    <div className="aw-fit" ref={fitRef} aria-hidden="true" style={{ aspectRatio: `1120 / ${shown}`, maxHeight: shown }}>
       <style>{css}</style>
       <div className="aw-in" ref={innRef} dangerouslySetInnerHTML={{ __html: app }} />
     </div>

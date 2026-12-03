@@ -93,7 +93,7 @@ function Row({ dir, secs, index, count }: (typeof ROWS)[number] & { index: numbe
       {own.map((src, i) => (
         <div key={i} className="bwt-tile">
           {/* eager, since lazy would pop in as the rows drift into view; low priority so the hero loads first */}
-          <img src={src} alt="" loading="eager" decoding="async" fetchPriority="low" />
+          <img src={src} alt="" loading="eager" decoding="async" fetchPriority="low" sizes="(max-width: 900px) 270px, clamp(460px, 48vw, 680px)" />
         </div>
       ))}
     </div>

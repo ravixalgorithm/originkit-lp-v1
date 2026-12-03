@@ -347,7 +347,8 @@ const TAG_WORDS = ["The", "Creative", "Engine"];
 function EngineTag() {
   let i = 0;
   return (
-    <span className="te-tag" aria-label="The Creative Engine">
+    <span className="te-tag">
+      <span className="sr-only">The Creative Engine</span>
       <span className="te-fire" aria-hidden="true">
         <span className="te-ember" /><span className="te-ember" /><span className="te-ember" />
         <svg className="te-flame" viewBox="0 0 12 14"><path fill="currentColor" d="M6 0c.5 2.6 4.5 4.3 4.5 8.3A4.5 4.5 0 0 1 1.5 8.3C1.5 6.5 2.6 5.4 3.4 4.6c0 1.6.8 2.4 1.6 2.6C4.5 5 5.4 2.4 6 0Z" /></svg>

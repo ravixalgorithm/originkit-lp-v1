@@ -45,8 +45,21 @@ void main(){
 // lift carry each word's slice with it, and at rest the field lines up across words and lines.
 function useFluidPhrase(pRef: { current: HTMLElement | null }, words: { current: (HTMLSpanElement | null)[] }, cvs: { current: (HTMLCanvasElement | null)[] }) {
   useEffect(() => {
-    const p = pRef.current;
-    if (!p) return;
+    const el = pRef.current;
+    if (!el) return;
+    // The field (a WebGL context and its shader) is made once the phrase is within a screen of view, not while the
+    // page loads: its words only show as it scrolls in.
+    let undo: (() => void) | undefined;
+    const near = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      near.disconnect();
+      undo = setup(el);
+    }, { rootMargin: "100% 0px" });
+    near.observe(el);
+    return () => { near.disconnect(); undo?.(); };
+  }, [pRef, words, cvs]);
+
+  function setup(p: HTMLElement): (() => void) | undefined {
     const glc = document.createElement("canvas");
     const gl = glc.getContext("webgl", { alpha: false, antialias: false, depth: false, preserveDrawingBuffer: true });
     if (!gl) return;
@@ -157,7 +170,7 @@ function useFluidPhrase(pRef: { current: HTMLElement | null }, words: { current:
       else start();
     }
     return () => { gone = true; stop(); ro.disconnect(); unwatch?.(); };
-  }, [pRef, words, cvs]);
+  }
 }
 
 const css = `
